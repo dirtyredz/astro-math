@@ -26,8 +26,58 @@ class GameViewModelTest {
 
     private val store = Guest()
     private var time = 0L
+    private var playing = false
     private fun session() = GameViewModel(store, { time }, Dispatchers.Unconfined,
-        CoroutineScope(Dispatchers.Unconfined))
+        CoroutineScope(Dispatchers.Unconfined), music = { playing = it })
+
+    @Test fun musicFollowsVisibilityScreenAndSavedChoice() {
+        val vm = session()
+        assertFalse(playing)
+        vm.visibility(true)
+        assertTrue(playing)
+        vm.locker()
+        assertFalse(playing)
+        vm.configure(vm.cadet.copy(music = false))
+        vm.hub()
+        assertFalse(playing)
+        val reopened = session()
+        reopened.visibility(true)
+        assertFalse(reopened.cadet.music)
+        assertFalse(playing)
+        reopened.start()
+        assertFalse(playing)
+        reopened.pause()
+        reopened.configure(reopened.cadet.copy(music = true))
+        assertFalse(playing)
+        reopened.resume()
+        assertTrue(playing)
+        reopened.visibility(false)
+        assertFalse(playing)
+        reopened.visibility(true)
+        assertTrue(playing)
+        reopened.pause()
+        assertFalse(playing)
+        reopened.visibility(false)
+        reopened.visibility(true)
+        assertFalse(playing)
+        reopened.hub()
+        assertTrue(playing)
+        playPatrol(reopened)
+        assertFalse(playing)
+    }
+
+    @Test fun olderBestsDisplayInWholeHitsWithinThePatrolCeiling() {
+        store.scores[1] = 72
+        store.scores[2] = 48
+        val vm = session()
+        assertEquals(60, vm.best)
+        vm.configure(vm.cadet.copy(grade = 2))
+        assertEquals(40, vm.best)
+        vm.visibility(true)
+        playPatrol(vm)
+        assertEquals(60, vm.best)
+        assertEquals(72, store.scores[1])
+    }
 
     @Test fun unavailableRecordsAllowPlayAndRetry() {
         store.scores[1] = 10
@@ -44,8 +94,8 @@ class GameViewModelTest {
         store.unavailable = false
         vm.save()
         assertEquals(Screen.RESULTS, vm.screen)
-        assertEquals(72, vm.best)
-        assertEquals(72, store.scores[1])
+        assertEquals(60, vm.best)
+        assertEquals(60, store.scores[1])
     }
 
     @Test fun mutedPatrolReplayAndReopen() {
@@ -58,7 +108,7 @@ class GameViewModelTest {
         assertEquals(Screen.HUB, vm.screen)
         playPatrol(vm)
         assertEquals(Screen.RESULTS, vm.screen)
-        assertEquals(72, store.scores[5])
+        assertEquals(60, store.scores[5])
         vm.start()
         assertEquals(Screen.FLIGHT, vm.screen)
         assertEquals(0, vm.flight.run.score)
@@ -66,7 +116,7 @@ class GameViewModelTest {
         vm.hub()
         val restored = session()
         assertEquals(pilot, restored.cadet)
-        assertEquals(72, restored.best)
+        assertEquals(60, restored.best)
         restored.configure(pilot.copy(grade = 0))
         assertNull(restored.best)
     }
@@ -75,14 +125,12 @@ class GameViewModelTest {
         vm.start()
         repeat(6) {
             val q = vm.flight.run.current
-            val lane = q.choices.indexOf(q.answer)
+            val choice = q.choices.indexOf(q.answer)
             vm.update {
-                down(1, (lane + .5f) / 3)
+                down(1, choice)
                 up(1)
             }
             time += 650
-            vm.update { down(2, if (lane == 0) 1f else 0f) }
-            time += 1820
             vm.update()
         }
     }

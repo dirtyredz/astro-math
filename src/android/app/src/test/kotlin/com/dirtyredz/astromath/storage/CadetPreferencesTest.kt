@@ -5,6 +5,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class CadetPreferencesTest {
+    @Test fun musicDefaultsOnAndIsIndependentOfEffects() {
+        assertEquals(true, readCadet(mapOf("muted" to true)).music)
+        assertEquals(Cadet(music = false), readCadet(mapOf("music" to false)))
+    }
+
     @Test fun oldEyeColorDoesNotChangeTheCadet() {
         val saved = mapOf("grade" to 4, "style" to 2, "hair" to 3, "skin" to 0,
             "emoji" to true, "muted" to true, "reduced" to true)

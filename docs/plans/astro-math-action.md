@@ -4,7 +4,7 @@
 
 | # | Owner's words (verbatim, with source) | Slice | Real-data acceptance check | Status |
 |---|---|---|---|---|
-| 1 | "Start a new project, working on makeing a game like the old Math Blasters game," — owner, MVP brief, 2026-12-25 | S1–S3 | A family member steers, shoots, dodges, completes a level and attempts another on the owner's phone. Review the original artwork and running game together. | kept |
+| 1 | "Start a new project, working on makeing a game like the old Math Blasters game," — owner, MVP brief, 2026-12-25 | S1–S3 | A family member shoots, completes a level and attempts another on the owner's phone. Review the original artwork and running game together. | kept |
 | 2 | "ensure it works for vertical devices like the board and phones not wide like desktops for which the game was originally made." — owner, same brief | S1–S4 | Complete actual rounds one-handed on the phone and standing at the mounted 22-inch board without rotating, stretching or obscuring answers. | kept |
 | 3 | "Its going to follow the same pattern for starsling for being used on the board" — owner, same brief | S3–S4 | Launch from Family HQ under kiosk restrictions, play and exercise all three return paths with completed scores retained. | kept |
 | 4 | "and having accounts" — owner, same brief | S5, S7 | Recover actual players and progress on a clean phone and revoke the original installation. | kept |
@@ -26,6 +26,7 @@
 | 20 | "Let's not use Dragon release let's tap the numbers instead and the part that shows the ship Patrol two out of six one out of six at the in the middle of the screen needs to be somewhere off to the side" — owner, S1 playtest 2026-12-25, relayed by Skippy | S1 | Tapping a number fires with no drag; progress sits to the side. | kept |
 | 21 | "This menu is confusing I don't know if it's on or off I'm also not hearing any sound or sound" — owner, S1 playtest 2026-12-25, relayed by Skippy | S1 | Sound and Motion show a clear ON or OFF switch. | kept |
 | 22 | "Correction I hear sound effects but no music" — owner, S1 playtest 2026-12-25, relayed by Skippy | S1 | Original music plays in the hub and Sum Patrol and has its own switch. | kept |
+| 23 | "I don't know what's happening after I select the right option there's an asteroid that flies at me and it happens too quickly to know what's happening I thought the point is I'm stopping me asteroids" — owner, S1 playtest 2026-12-25 | S1 | A correct tap destroys the numbered pod and advances. A miss hits the shield slowly and shows the solved equation. | kept |
 
 ## Goal
 
@@ -49,7 +50,7 @@ Completed missions restore light to sections of the distant station. The hub bec
 
 | Station | What the player does | What makes it different |
 |---|---|---|
-| **Pilot's chair — Sum Patrol** | Aim through the cockpit window, fire at the correct numbered cargo pod and steer clear of incoming debris. | First-person shooting, depth, impact and evasive movement. The flagship. |
+| **Pilot's chair — Sum Patrol** | Shoot the correct numbered pod. Only misses hit the shield. | First-person shooting, depth and shield impacts. The flagship. |
 | **Cargo hatch — Planet Catch** | The ship hovers above the surface displaying an equation. Slide the cadet along the ground to catch the correct falling energy cell in a magnetic basket. | Continuous horizontal movement and catching. Uncaught choices circle back until answered. |
 | **Lunar airlock — Moon Hop** | Read a target number and hop between floating rock platforms labelled with equations that equal it. Collect the indicated number of matching cells. | Low-gravity jumps, route selection and a remaining-match counter. A wrong landing bounces the cadet back safely. |
 | **Reactor — Reactor Repair** | Slide columns of numbers and operators into place to build a true equation that reconnects a circuit. Submit when ready, with undo and reset available. | A deliberate construction puzzle. Editing is free. Only submission counts as an attempt. An elapsed clock is informational. |
@@ -59,32 +60,31 @@ Each game needs its own movement, scenery, feedback and reason to replay. Share 
 
 ### Sum Patrol — the cockpit
 
-**The view.** The player looks out from behind the controls. The upper two-thirds of the portrait screen are a deep starfield framed by the ship's canopy. Asteroids tumble past, distant planets drift and numbered pods grow as they approach. The equation stays high and steady against a dark instrument strip. The centre of the window holds a bright open crosshair that never covers a numeral.
+**The view.** The player looks out from behind the controls. The upper two-thirds of the portrait screen are a deep starfield framed by the ship's canopy. Distant planets drift and numbered pods grow as they approach. The equation stays high and steady against a dark instrument strip.
 
 **The dashboard.** Build an original asymmetric console with a broad illuminated steering grip, the cadet's gloved hands, a large digital score, a segmented energy gauge for mission progress and a shield indicator for incoming impacts. The kettle robot peeks out beside the instruments to celebrate or explain. Instruments reflect real game state. No fuel depletion or lives system.
 
 **One turn**
 
 1. Show an equation such as **4 + 3 = ?** and three numbered pods approaching along distinct flight paths. They come into range over two seconds, remain shootable throughout and hover indefinitely. Keep their horizontal order stable.
-2. Touch or slide across the dashboard grip to swing the crosshair between targets. Illuminate the aligned pod and move the pilot's hands with the grip. Release to fire a single bolt. A tap aims and fires in one gesture.
-3. A first-try correct shot earns **10 points**. The pod bursts open, releasing energy towards the station. An asteroid tumbles towards the fired position. A striped warning and shrinking shield arc show where and when it will strike.
-4. Steer into either clear position before impact for **2 more points**. A successful dodge banks the view and sends the rock past the canopy. A collision flashes the shield and costs only the unearned bonus. Steering during this phase cannot fire.
-5. Present the next question after impact. Require a fresh gesture, ignore additional fingers and discard cancelled or stale releases. Pause elapsed play time while backgrounded.
+2. Tap a number to fire once. A correct shot destroys the pod and advances after the burst. A first-try hit earns **10 points**.
+3. On a miss, the chosen pod takes one second to reach the shield. Show the solved equation until the player taps Try again or Continue. The shield recharges and play continues even after repeated misses.
+4. Require a fresh gesture, ignore additional fingers and discard cancelled or stale releases. Pause elapsed play time while backgrounded.
 
-**Phone.** Keep the entire steering grip within one-thumb reach, above system insets, with three generous touch regions of at least 56 dp each. Use assisted horizontal targeting so the thumb can stay on the console while the eye follows the crosshair.
+**Phone.** Keep the number targets at least 56 dp across after scaling.
 
 **Standing wall.** Enlarge the grip and primary actions across the lower reachable portion of the display. Allow either hand to steer without reaching into the window. Keep the equation high, the targets above the player's hand and the persistent Family HQ return separate from the grip.
 
-**Tradeoff.** Three assisted aiming positions constrain free flight but give young players reliable aiming on a narrow phone and a large mounted screen. The moving crosshair, changing perspective, pilot's hands and incoming objects carry the feeling of being inside a ship.
+**Tradeoff.** Direct taps keep the action tied to solving the equation. The perspective, pilot's hands and approaching pods carry the feeling of being inside a ship.
 
 ### Learning and progression
 
-- **Teach every miss.** Freeze hazards, mark the incorrect choice and keep the equation visible. Show the two addend groups joining, then offer another attempt. After a second miss, illuminate the correct answer and demonstrate the solution. Corrections and reveals advance safely for zero points. Extend the illustrations to removal, equal arrays and sharing into groups.
-- **Keep thinking untimed.** No disappearing question, lost life or forced answer. Catchable objects return, platforms wait and puzzles stay editable. A bonus opportunity may expire after a correct answer. It never affects mathematical mastery.
-- **Score transparently.** Sum Patrol awards 10 + 2, with ceilings of 72 for six questions and 144 for twelve. Show first-answer accuracy and action bonuses separately. Other games retain first-answer credit and define their own bounded optional action bonus where appropriate. Keep Comet Rush rewards separate.
+- **Teach every miss.** Mark the incorrect choice and show the solved equation. Show the two addend groups joining, then offer another attempt. After a second miss, illuminate the correct answer and demonstrate the solution. Corrections and reveals advance safely for zero points. Extend the illustrations to removal, equal arrays and sharing into groups.
+- **Keep thinking untimed.** No disappearing question, lost life or forced answer. Catchable objects return, platforms wait and puzzles stay editable.
+- **Score transparently.** S1 Sum Patrol awards 10 per first hit, up to 60 for six questions. Show first-answer accuracy and questions with help. Other games retain first-answer credit and define their own bounded optional action bonus where appropriate. Keep Comet Rush rewards separate.
 - **Adapt per player and skill.** After ten first attempts, use the latest ten. Eight or more correct moves difficulty up one step, five or fewer moves it down one, otherwise hold. Apply at the next level start within the selected band. Never use motor speed, rank or bonus results. Allow replay and explicit easier choices.
 - **Teach progressively.** Begin with addition and subtraction within 10, then 20, larger whole-number sums and differences, multiplication families and exact division. Generate exact problems with plausible distinct choices and one intended answer. Exclude beginner negative results, zero divisors and unintended remainders. Confirm bands against the children's ages. Grade never establishes age eligibility.
-- **Keep levels short.** Start with three cockpit levels per band, containing six, twelve and twelve questions. Unlock at 5/6 or 9/12 first-answer successes. Retain previous unlocks. Use a 1.8-second dodge for younger players, adjustable up to 2.4 seconds, with a standard 1.2-second option.
+- **Keep levels short.** Start with three cockpit levels per band, containing six, twelve and twelve questions. Unlock at 5/6 or 9/12 first-answer successes. Retain previous unlocks.
 - **Reward streaks in Sum Patrol.** Consecutive first-try hits illuminate the console. A wrong answer resets the chain. Every third hit automatically arms the next counterattack with alternating time warp (+600 ms) and a one-impact magnetic shield. A shield prevents the impact animation without granting a free bonus. No multipliers.
 - **Boss every third cockpit level.** A two-clawed salvage rig blocks the station. Each first-try hit breaks one of nine armour fasteners. Twin warnings leave one clearly marked escape route. Resolve all twelve questions. Nine hits restore power, otherwise show progress and offer replay.
 
@@ -110,7 +110,7 @@ No game or server implementation exists yet. `A/` means `src/android/app/src/mai
 | `A/{MainActivity,MathApp}.kt`, `A/hub/{ShipHub,StationCatalog,ShipArt}.kt` | Activity lifecycle, navigation, available stations and original ship interior. |
 | `A/game/{RunEngine,RunRules,RunScore,LevelCatalog}.kt` | Shared question lifecycle, attempt rules, bounded scoring and progression. Keep individual game movement out of this package. |
 | `A/math/{SkillCatalog,ProblemGenerator,Distractors,Mastery}.kt` | Curriculum, exact problems, answer choices and adaptation. |
-| `A/cockpit/{CockpitEngine,Encounter,FlightGeometry}.kt` | Aim, fire, dodge, boss patterns and shared projection geometry. |
+| `A/cockpit/{CockpitEngine,Encounter,FlightGeometry}.kt` | Aim, fire, shield impacts, boss patterns and shared projection geometry. |
 | `A/cockpit/{CockpitScreen,FlightCanvas,Dashboard,SpaceArt,TargetArt}.kt` | Input, window rendering, console controls and original artwork. |
 | `A/{catching,moon,reactor,bonus}/` | Each later game's own engine, screen, geometry and artwork, introduced separately. Extract shared behaviour only where actual duplication appears. |
 | `A/learning/CorrectionView.kt`, `A/audio/{GameAudio,SoundCues}.kt`, `src/android/app/src/main/res/raw/` | Visual explanations, lifecycle-aware playback and original effects. |
@@ -121,13 +121,15 @@ No game or server implementation exists yet. `A/` means `src/android/app/src/mai
 
 Use Kotlin and **Compose Canvas** for the first-person pseudo-3D view. Project original sprites from a vanishing point, scaling and depth-sorting them as they approach. Combine parallax stars, rotating rocks, occasional near passes and a fixed foreground canopy. Keep answer labels upright at a readable minimum size.
 
-Use one resumed elapsed-time clock for simulation, projection, input and impacts. Cache reusable artwork, bound effects and read frame state during drawing. Keep Compose controls separate from the continuously drawn window. Reduced motion uses fixed target positions, outlines and a segmented countdown.
+Use one resumed elapsed-time clock for simulation, projection, input and impacts. Cache reusable artwork, bound effects and read frame state during drawing. Keep Compose controls separate from the continuously drawn window. Reduced motion uses fixed target positions, outlines and static shield feedback.
 
 Canvas keeps the app small and the game logic testable. It limits camera freedom, which this design does not require. Stay with Canvas unless the physical-device check fails after profiling and optimization. Only then evaluate a 3D engine.
 
 ## Chosen scope
 
-**Playtest changes (rows 20-22, win over every drag-to-aim or release-to-fire description below):** tap a number to fire at it; tap a clear lane to dodge; progress is a small chip to the side; Sound, Music and Motion are clear ON/OFF switches; original background music in the hub and Sum Patrol.
+**Playtest change (row 23).** The dodge is removed from S1. The answer pods are the asteroids to stop. Only misses hit the shield. Six first hits earn 60 points.
+
+**Playtest changes (rows 20-22, win over every drag-to-aim or release-to-fire description below):** tap a number to fire at it; progress is a small chip to the side; Sound, Music and Motion are clear ON/OFF switches; original background music in the hub and Sum Patrol.
 
 **Owner approval (2026-12-25 1:59 PM CT, Mailbox): "Approve with changes".** S1 may be built, and **this note wins over the S1 text below** (supervisor direction on the same answer). S1 is the hub plus Sum Patrol, local only, plus:
 - **Grade pick** on the one local player, Kindergarten to 5. It sets the question set: K addition within 5; 1 addition and subtraction within 10; 2 addition and subtraction within 20; 3 multiplication by 2, 5 and 10; 4 multiplication to 10 x 10 and exact division; 5 two-digit addition and subtraction with multiplication and division facts. Adaptation beyond the grade stays in S2.
@@ -137,7 +139,7 @@ Canvas keeps the app small and the game logic testable. It limits camera freedom
 - **S2 adds a points shop:** earned points are spent to unlock more sidekicks and extras (glasses, piercings, hats on top of the helmet).
 Multiple players stay in S2.
 
-**S1 is a tiny, local-only ship hub and cockpit shooter on one phone.** One guest, one ship interior, one cockpit view, three answer targets, six addition questions within 10, one asteroid pattern, correction, results, replay and a saved best. No accounts, networking, player management, other playable games, boss, power-ups or wall implementation.
+**S1 is a tiny, local-only ship hub and cockpit shooter on one phone.** One guest, one ship interior, one cockpit view, three answer targets, six grade-based questions, correction, results, replay and a saved best. No accounts, networking, player management, other playable games, boss, power-ups or wall implementation.
 
 The first review shows the complete five-game vision and both portrait layouts. S1 implements only the pilot's chair. The other stations are illustrated and clearly marked as coming later. Add each game individually after the cockpit works. Preserve the S2b moon commitment.
 
@@ -171,8 +173,8 @@ Record owner approval of the reviewed revisions, interaction, visual direction a
 
 1. Establish the MVP Android debug setup, SDK 36/JDK 21 ANU profile, minimum SDK 26 and JVM 17 baseline. Add `fastCheck` and `androidDebug`.
 2. Open `MathApp` into `ShipHub`. The illuminated pilot's chair starts guest play immediately. Use a brief animated grip hint on the first question.
-3. Connect `CockpitScreen` through `GameViewModel` to `RunEngine` and `CockpitEngine`. Deliver the six-question loop with a 1.2-second dodge, first-person perspective, untimed arithmetic, correction, original shot and completion cues, mute and reduced motion.
-4. Save the guest best before showing results. Display the score out of 72, accuracy and bonus breakdown. Offer one-tap replay and return to the ship.
+3. Connect `CockpitScreen` through `GameViewModel` to `RunEngine` and `CockpitEngine`. Deliver the six-question loop with direct taps, first-person perspective, untimed arithmetic, correction, original shot and completion cues, mute and reduced motion.
+4. Save the guest best before showing results. Display the score out of 60, accuracy and questions with help. Offer one-tap replay and return to the ship.
 
 Exit on a real offline phone run and replay. The APK has no network permission, endpoint, registration, credential prompt or account flow.
 
@@ -235,10 +237,10 @@ The independent `validator` agent owns measurement under `agents/validator.md`. 
 ### S1 — immediate cockpit play
 
 - Claim: A child can independently enter the ship, pilot the shooter, answer questions and replay offline.
-- Metric: Start taps, question of first independent successful dodge, resolved questions, replay taps, clipped or unreachable controls and lost saved bests.
-- Method: On the owner's phone in airplane mode, give a family member familiar with addition within 10 the fresh guest launch without gesture coaching. Observe entry through the hub, aiming, firing, dodging and a complete run. Replay, deliberately miss an answer and a dodge, wait on a question, then reopen the app and compare the saved best.
+- Metric: Start taps, question of first independent correct shot, resolved questions, replay taps, clipped or unreachable controls and lost saved bests.
+- Method: On the owner's phone in airplane mode, give a family member familiar with addition within 10 the fresh guest launch without gesture coaching. Observe entry through the hub, target selection, firing and a complete run. Replay, deliberately miss an answer and observe the shield, wait on a question, then reopen the app and compare the saved best.
 - Runs: One first-exposure observation per participant and one deterministic completion check per SHA.
-- Target: At most two taps to start, independent successful dodge by question three, six resolved questions, one replay tap, zero clipped or unreachable controls, zero lost bests and no arithmetic timeout.
+- Target: At most two taps to start, independent correct shot by question three, six resolved questions, one replay tap, zero clipped or unreachable controls, zero lost bests and no arithmetic timeout.
 - Baseline: pending
 
 ### S1 and S3 — Canvas performance

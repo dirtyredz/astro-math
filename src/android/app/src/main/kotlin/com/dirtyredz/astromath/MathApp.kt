@@ -81,7 +81,10 @@ private fun Menu(vm: GameViewModel) {
                 else -> "Saving score…"
             }, 206f, 272f, 33f, GOLD)
             if (paused) {
-                button(330f, if (p.muted) "Sound off" else "Sound on")
+                box(46f, 330f, 154f, 58f, 18f, GLASS, STEEL, bottom = INK)
+                box(212f, 330f, 154f, 58f, 18f, GLASS, STEEL, bottom = INK)
+                label(if (p.muted) "Sound off" else "Sound on", 123f, 359f, 22f, ICE, 142f)
+                label(if (p.music) "Music on" else "Music off", 289f, 359f, 22f, ICE, 142f)
                 button(420f, if (p.reduced) "Reduced motion" else "Full motion")
                 button(530f, "Resume", true)
             }
@@ -89,7 +92,8 @@ private fun Menu(vm: GameViewModel) {
             if (paused || failed) button(625f, if (paused) "Leave patrol" else "Leave without saving")
         }
         if (paused) {
-            Control(46, 330, 320, 58, "Sound, muted ${p.muted}") { vm.configure(p.copy(muted = !p.muted)) }
+            Control(46, 330, 154, 58, "Sound, muted ${p.muted}") { vm.configure(p.copy(muted = !p.muted)) }
+            Control(212, 330, 154, 58, "Music, on ${p.music}") { vm.configure(p.copy(music = !p.music)) }
             Control(46, 420, 320, 58, "Reduced motion ${p.reduced}") { vm.configure(p.copy(reduced = !p.reduced)) }
             Control(46, 530, 320, 58, "Resume", vm::resume)
         }

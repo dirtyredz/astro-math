@@ -15,17 +15,7 @@ class GameAudio {
     fun play(cue: Cue) {
         if (!enabled) return
         val track = tracks.getOrPut(cue) {
-            val data = cue.samples()
-            AudioTrack.Builder()
-                .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-                .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .setBufferSizeInBytes(data.size * 2).build().apply {
-                    write(data, 0, data.size)
-                }
+            staticTrack(cue.samples(), AudioAttributes.CONTENT_TYPE_SONIFICATION)
         }
         track.stop()
         track.reloadStaticData()
@@ -37,3 +27,15 @@ class GameAudio {
         tracks.clear()
     }
 }
+
+internal fun staticTrack(data: ShortArray, content: Int): AudioTrack =
+    AudioTrack.Builder()
+        .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
+            .setContentType(content).build())
+        .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+        .setTransferMode(AudioTrack.MODE_STATIC)
+        .setBufferSizeInBytes(data.size * 2).build().apply {
+            write(data, 0, data.size)
+        }

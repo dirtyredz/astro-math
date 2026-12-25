@@ -23,9 +23,10 @@ and use small, single-colour emoji eyes. Other sidekicks and accessories wait fo
 
 ## 2026-12-25 - S1 cockpit
 
-Three assisted steering positions keep answers above the hand. Release fires once.
-Arithmetic waits indefinitely. Only a first hit starts a timed dodge, so motor speed affects
-the optional bonus alone. Compose Canvas provides the pseudo-3D flight view. Profile the
+Phone playtests led to direct taps on numbers. A second obstacle after a correct shot
+confused the player, so the numbered pods are the only threats. Arithmetic is untimed.
+Only first answers score. A miss shows the solved equation before the retry.
+Compose Canvas provides the pseudo-3D flight view. Profile the
 phone before reconsidering the renderer. See the [approved scope](plans/astro-math-action.md#chosen-scope).
 
 Grade sets the question mix and separates local records. Default to grade 1 for instant play.

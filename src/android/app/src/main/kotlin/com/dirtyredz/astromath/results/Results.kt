@@ -16,7 +16,7 @@ fun Results(vm: GameViewModel) {
     val run = vm.flight.run
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Illustration(Modifier.fillMaxSize().semantics {
-            contentDescription = "Patrol complete. ${run.score} of ${RunEngine.MAX_SCORE}, ${run.hits} first answers correct, ${run.bonus} bonus, best ${vm.best}"
+            contentDescription = "Patrol complete. ${run.score} of ${RunEngine.MAX_SCORE}, ${run.hits} first answers correct, ${run.assisted} with help, best ${vm.best}"
         }) {
             sky()
             city()
@@ -30,8 +30,8 @@ fun Results(vm: GameViewModel) {
             label("SUM PATROL  /  ${vm.cadet.level.uppercase()}  /  BEST ${vm.best}", 206f, 488f, 15f, MINT, 338f)
             pixel(run.score, 96f, 515f, 10f)
             label("/ ${RunEngine.MAX_SCORE}", 293f, 546f, 23f, SOFT)
-            label("${run.hits} / ${RunEngine.QUESTION_COUNT} first answers correct   +${run.hitPoints}", 206f, 601f, 18f)
-            label("${run.dodges} dodged   +${run.bonus}    •    ${run.assisted} with help", 206f, 636f, 17f, GOLD)
+            label("${run.hits} / ${RunEngine.QUESTION_COUNT} first answers correct   +${run.score}", 206f, 601f, 18f)
+            label("${run.assisted} with help", 206f, 636f, 17f, GOLD)
             label("✓ Saved on this device  •  Offline", 206f, 679f, 16f, MINT)
             button(728f, "Replay ↻", true)
             button(809f, "Ship hub")

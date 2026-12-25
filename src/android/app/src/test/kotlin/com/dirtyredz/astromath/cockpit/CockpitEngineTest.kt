@@ -13,64 +13,96 @@ class CockpitEngineTest {
 
     @Test fun perfectPatrol() = with(engine) {
         repeat(6) {
-            down(1, .5f)
+            down(1, 1)
             up(1)
+            assertEquals(Phase.HIT, phase)
             tick(elapsed + 650)
-            down(2, .1f)
-            tick(elapsed + 1200)
-            assertEquals(Phase.EVADED, phase)
-            tick(elapsed + 620)
-            up(2)
+            assertEquals(it + 1, run.index)
+            assertEquals(if (it == 5) Phase.DONE else Phase.AIM, phase)
         }
-        assertEquals(Phase.DONE, phase)
-        assertEquals(72, run.score)
-        assertEquals(12, run.bonus)
+        assertEquals(60, RunEngine.MAX_SCORE)
+        assertEquals(RunEngine.MAX_SCORE, run.score)
+        assertEquals(0, run.assisted)
     }
 
-    @Test fun retryThenRevealOrCorrect() = with(engine) {
-        for (lane in listOf(0f, .5f)) {
-            down(1, 0f)
-            up(1)
-            assertEquals(Phase.RETRY, phase)
-            proceed()
-            down(2, lane)
-            up(2)
-            if (lane == 0f) {
-                assertEquals(Phase.REVEAL, phase)
+    @Test fun missesHitShieldThenWaitForRetryOrContinue() = with(engine) {
+        repeat(6) {
+            repeat(2) { miss ->
+                down(1, 0)
+                up(1)
+                assertEquals(Phase.MISS, phase)
+                assertEquals("Missed! 3 + 4 = 7", missMessage)
+                tick(elapsed + 999)
                 proceed()
-            } else {
-                assertEquals(Phase.CORRECTED, phase)
-                tick(900)
+                assertEquals(Phase.MISS, phase)
+                tick(elapsed + 1)
+                assertEquals(0, shield)
+                tick(elapsed + 5000)
+                assertEquals(6, shield)
+                assertEquals(if (miss == 0) Phase.RETRY else Phase.REVEAL, phase)
+                assertEquals(it, run.index)
+                proceed()
             }
         }
-        assertEquals(2, run.index)
+        assertEquals(Phase.DONE, phase)
+        assertEquals(6, run.assisted)
+        assertEquals(0, run.score)
+    }
+
+    @Test fun correctedShotDestroysTargetWithoutPoints() = with(engine) {
+        down(1, 0)
+        up(1)
+        tick(1000)
+        proceed()
+        down(2, 1)
+        up(2)
+        assertEquals(Phase.CORRECTED, phase)
+        tick(1900)
+        assertEquals(Phase.AIM, phase)
+        assertEquals(1, run.index)
         assertEquals(0, run.score)
     }
 
     @Test fun boundaryAndStaleGestures() = with(engine) {
         tick(900000)
-        down(1, 0f)
+        down(1, 0)
         cancel()
         up(1)
-        down(2, 0f)
-        move(2, .5f)
-        down(3, 1f)
+        down(2, 0)
+        cancel()
+        down(2, 1)
+        down(3, 2)
         up(3)
         assertEquals(Phase.AIM, phase)
         up(2)
         up(2)
-        tick(901849)
-        assertEquals(Phase.DODGE, phase)
+        tick(900649)
+        assertEquals(Phase.HIT, phase)
         pause()
         tick(990000)
         resume(990000)
+        down(4, 2)
         tick(990001)
-        down(4, 1f)
-        assertEquals(Phase.IMPACT, phase)
-        tick(990621)
         up(4)
         assertEquals(Phase.AIM, phase)
+        assertEquals(1, run.index)
         assertEquals(10, run.score)
+    }
+
+    @Test fun targetsFollowProjectionAndHaveRoomForFingerPads() {
+        for (width in listOf(240f, 320f, 412f, 768f)) {
+            val height = width * 1.8f
+            for (age in listOf(0L, 1000L, 3000L)) for (reduced in listOf(false, true)) {
+                for (i in 0..2) {
+                    val p = project(i, age, reduced)
+                    for (dx in listOf(-28f, 28f)) for (dy in listOf(-28f, 28f)) {
+                        assertEquals(i, targetAt(p.x * width / 412 + dx, p.y * height / 915 + dy,
+                            width, height, age, reduced))
+                    }
+                }
+                assertNull(targetAt(width / 2, height * .9f, width, height, age, reduced))
+            }
+        }
     }
 
     @Test fun stableProjection() {

@@ -43,6 +43,6 @@ fun Art.correction(p: Problem, wrong: Int, reveal: Boolean, progress: Float) {
         Op.DIV -> "Share ${p.a} into ${p.b} rows"
     }
     label(hint, 206f, 420f, 18f, SOFT)
-    label("${p.prompt} = ${if (reveal) p.answer.toString() else "?"}", 206f, 455f, 29f)
-    if (reveal) group(206f, 537f, .63f) { pod(p.answer, true) }
+    label("${p.prompt} = ${p.answer}", 206f, 455f, 29f)
+    if (reveal) group(206f, 537f, .63f) { pod(p.answer) }
 }
