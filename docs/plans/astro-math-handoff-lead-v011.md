@@ -6,12 +6,11 @@
 
 ## State
 - Local `main` holds the app (0.1.1) and mockups. ANU project `astro-math`: `fastCheck`, `androidDebug`. No Gradle on Valhalla; nothing has run on an emulator. The owner playtests on their phone.
-- GitHub `dirtyredz/astro-math` is **public**, no license (owner-facing note sent by Skippy). It holds a README and pre-releases only: **source not pushed**.
+- GitHub `dirtyredz/astro-math` is **public**, no license (owner-facing note sent by Skippy). **Source pushed** (cd657d2) after sign-off PASS.
 - Releases: `v0.1.0-s1` (debug APK). `v0.1.1-s1`: see "Running / pending".
-- Its `main` has its own two README commits: before the first push, `git merge --allow-unrelated-histories origin/main` and keep the local README, mentioning Releases.
 
-## Source push gate
-- Review lenses: only P2s, all fixed or filed. Sign-off round 1 FAIL (Motion switch, validation). Round 2 FAIL: needs Skippy's recorded approval of the revised S1 validation gate (asked 3:21 PM CT). On approval: record it in the plan, `gate-cli.js retake`, one sign-off (`.tmp/signoff-prompt.md`), `clear`, merge origin/main, push.
+## Review
+- S1 sign-off PASS on round 3 (Skippy approved the S1 validation gate).
 
 ## Running / pending
 - ANU check of `0aeb87b` (0.1.1) by a watcher agent of the old lead; then publish `v0.1.1-s1` pre-release with the debug APK.
