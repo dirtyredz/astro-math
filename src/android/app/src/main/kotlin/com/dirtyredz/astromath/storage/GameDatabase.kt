@@ -1,6 +1,7 @@
 package com.dirtyredz.astromath.storage
 
 import android.content.Context
+import android.database.SQLException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.dirtyredz.astromath.players.Cadet
@@ -8,8 +9,12 @@ import com.dirtyredz.astromath.players.Cadet
 interface GuestStore : AutoCloseable {
     fun cadet(): Cadet
     fun save(c: Cadet)
-    fun records(): Map<Int, Int>
-    fun complete(grade: Int, score: Int): Int
+
+    /** Returns null if the records could not be read. */
+    fun records(): Map<Int, Int>?
+
+    /** Returns the grade best, or null if the score could not be saved. */
+    fun complete(grade: Int, score: Int): Int?
 }
 
 internal fun readCadet(saved: Map<String, *>) = Cadet(
@@ -42,25 +47,35 @@ class GameDatabase(context: Context) : SQLiteOpenHelper(context, "patrol.db", nu
         error("Missing migration from $oldVersion to $newVersion")
     }
 
-    override fun records(): Map<Int, Int> = readableDatabase.rawQuery("SELECT grade, points FROM best", null).use {
-        buildMap {
-            while (it.moveToNext()) put(it.getInt(0), it.getInt(1))
+    private inline fun <T> recordOperation(block: () -> T): T? = try {
+        block()
+    } catch (_: SQLException) {
+        null
+    }
+
+    override fun records(): Map<Int, Int>? = recordOperation {
+        readableDatabase.rawQuery("SELECT grade, points FROM best", null).use {
+            buildMap {
+                while (it.moveToNext()) put(it.getInt(0), it.getInt(1))
+            }
         }
     }
 
-    override fun complete(grade: Int, score: Int): Int = with(writableDatabase) {
-        beginTransaction()
-        try {
-            execSQL("INSERT OR IGNORE INTO best VALUES(?, ?)", arrayOf<Any>(grade, score))
-            execSQL("UPDATE best SET points = max(points, ?) WHERE grade = ?", arrayOf<Any>(score, grade))
-            val best = rawQuery("SELECT points FROM best WHERE grade = ?", arrayOf(grade.toString())).use {
-                check(it.moveToFirst())
-                it.getInt(0)
+    override fun complete(grade: Int, score: Int): Int? = recordOperation {
+        with(writableDatabase) {
+            beginTransaction()
+            try {
+                execSQL("INSERT OR IGNORE INTO best VALUES(?, ?)", arrayOf<Any>(grade, score))
+                execSQL("UPDATE best SET points = max(points, ?) WHERE grade = ?", arrayOf<Any>(score, grade))
+                val best = rawQuery("SELECT points FROM best WHERE grade = ?", arrayOf(grade.toString())).use {
+                    check(it.moveToFirst())
+                    it.getInt(0)
+                }
+                setTransactionSuccessful()
+                best
+            } finally {
+                endTransaction()
             }
-            setTransactionSuccessful()
-            best
-        } finally {
-            endTransaction()
         }
     }
 }

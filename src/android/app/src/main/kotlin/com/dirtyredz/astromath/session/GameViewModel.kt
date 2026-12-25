@@ -1,6 +1,5 @@
 package com.dirtyredz.astromath.session
 
-import android.database.SQLException
 import android.os.SystemClock
 import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
@@ -38,11 +37,7 @@ class GameViewModel(
 
     init {
         viewModelScope.launch {
-            val saved = try {
-                withContext(io) { store.records() }
-            } catch (_: SQLException) {
-                return@launch
-            }
+            val saved = withContext(io) { store.records() } ?: return@launch
             saved.forEach { (grade, value) -> records.getOrPut(grade) { value } }
         }
     }
@@ -104,13 +99,14 @@ class GameViewModel(
         val grade = cadet.grade
         val score = flight.run.score
         viewModelScope.launch {
-            try {
-                records[grade] = withContext(io) { store.complete(grade, score) }
-                screen = Screen.RESULTS
-                audio.play(Cue.COMPLETE)
-            } catch (_: SQLException) {
+            val best = withContext(io) { store.complete(grade, score) }
+            if (best == null) {
                 screen = Screen.FAILED
+                return@launch
             }
+            records[grade] = best
+            screen = Screen.RESULTS
+            audio.play(Cue.COMPLETE)
         }
     }
 
