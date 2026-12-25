@@ -6,9 +6,9 @@
   folder (read only), verifies and unpacks the runner, and registers it as an automatic Windows service.
   Writes only under G:\astro-math-runner, outside anu-mcp's G:\astro-math-ci, which its project purge deletes.
   The registration token is read from stdin; the account password lives only in memory.
-  ssh stdin does not reach a nested powershell on its own, so forward it (from Git Bash):
+  Run directly in the ssh shell so the script can read stdin (from Git Bash):
     gh api -X POST repos/dirtyredz/astro-math/actions/runners/registration-token --jq .token |
-      ssh anu '[Console]::In.ReadLine() | powershell -NoProfile -ExecutionPolicy Bypass -File G:\astro-math-runner\stage\setup-runner.ps1 -Apply -TokenFromStdin'
+      ssh anu 'Set-ExecutionPolicy -Scope Process Bypass -Force; & G:\astro-math-runner\stage\setup-runner.ps1 -Apply -TokenFromStdin'
   (Copy this folder's .ps1 files to its stage\ first.)
 #>
 [CmdletBinding()]
