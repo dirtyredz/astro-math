@@ -1,3 +1,25 @@
+## Chosen scope (overrides everything below)
+
+Trimmed 2026-12-25. Nothing in the Owner asks table is cut. Each visual slice needs owner-approved mockups (phone and board; compact only for crowded sheets) before building.
+
+Build order:
+1. **S2-P local pilots:** guest, nicknames, pictures, switching, grade and appearance per pilot, cockpit portrait, SQLite v2 with safe import, results bound to the pilot.
+2. **S2-S companion shop:** balance is completed-run receipts minus purchases.
+3. **S2-E wearables.**
+4. **S2-L longer missions:** a 6 and a 12 mission, both open, with side progress.
+5. **S2-M adaptation, small:** one step up or down within the grade from the last 10 first answers. No pending-assessment machinery or progress summary.
+6. **S2a to S2d**, one game at a time. Comet Rush stars show on its result only.
+7. **Later, still S2:** S2-X streaks and assists, S2-B boss with third mission, unlock thresholds and restoration. Their shield and escape decisions wait until then. Moving them after the five games is for the owner to confirm; the plan does not drop them.
+
+Simplifications:
+- Place files as each slice actually grows; the placement table below is guidance, not a required layout. `GameDatabase` plus one or two stores, not six. No `LegacyCadet` or `LocalStore` split, no separate migration marker (`SQLiteOpenHelper` upgrade transaction), no concurrent-purchase handling beyond one transaction and a disabled button.
+- Defer the `SpaceArt` split to S2a (`dk-2dde3ea1`) and the `ui/`, `settings/` extractions until a second game needs them.
+- Keep `PlayerSession`, `RunCommit`, the Android SQLite test environment, and at S2a `ActiveGame`/`GameSession`. Tests cover shipped behaviour only.
+- Validator blocks: S2-P and S2-S only. Other slices are `Validation: none` (new features with no baseline; covered by tests and family play).
+- The Node fast gate runs from `CLAUDE.md` as written; ANU offers only `fastCheck` and `androidDebug`.
+
+Deferred: S2-R presentation, recent-player ordering.
+
 ## Owner asks (verbatim)
 
 **Approval required before implementation.** The existing approval covers S1. Obtain owner approval for S2 scope, the product decisions flagged below, and each slice’s revised phone and portrait-board mockups before building its visual changes.
