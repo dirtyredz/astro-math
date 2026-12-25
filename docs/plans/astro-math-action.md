@@ -232,6 +232,8 @@ Mirror production packages in `T/`. Use deterministic clocks and generators for 
 
 ## Validation
 
+**Gate approval:** APPROVED by Skippy, 3:21 PM CT 2026-12-25 (answer 5bab3acd-8544-4070-a379-67e9e1e578b3): S1 is "Validation: none (first playable prototype, no pre-change app; the owner's phone playtest is the acceptance check)" and the Canvas frame-rate measurement moves to S3 under dk-55a7241f.
+
 For later slices, the independent `validator` agent owns measurement under `agents/validator.md`. The orchestrator records the pre-change baseline before developer dispatch.
 
 ### S1 — immediate cockpit play
