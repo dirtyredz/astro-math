@@ -8,28 +8,37 @@ import com.dirtyredz.astromath.audio.*
 import com.dirtyredz.astromath.cockpit.*
 import com.dirtyredz.astromath.game.RunEngine
 import com.dirtyredz.astromath.math.ProblemGenerator
-import com.dirtyredz.astromath.players.Cadet
-import com.dirtyredz.astromath.storage.GuestStore
+import com.dirtyredz.astromath.players.*
+import com.dirtyredz.astromath.storage.PlayerStore
 import kotlinx.coroutines.*
 
-enum class Screen { HUB, LOCKER, FLIGHT, PAUSE, SAVING, FAILED, RESULTS }
+enum class Screen { LOADING, LOAD_FAILED, HUB, LOCKER, PILOTS, ADD, EDIT, CUSTOMIZE, BESTS, FLIGHT, PAUSE, SAVING, FAILED, RESULTS }
 
 class GameViewModel(
-    private val store: GuestStore,
+    private val store: PlayerStore,
     private val now: () -> Long = SystemClock::elapsedRealtime,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
 ) : ViewModel(scope) {
     private val audio = GameAudio()
     private var foreground = false
-    var cadet by mutableStateOf(store.cadet())
+    var settings by mutableStateOf(store.settings())
         private set
-    var screen by mutableStateOf(Screen.HUB)
+    var screen by mutableStateOf(Screen.LOADING)
         private set
-    private val records = mutableStateMapOf<Int, Int>()
-    val best get() = records[cadet.grade]?.let { points ->
-        points.coerceAtMost(RunEngine.MAX_SCORE) / RunEngine.HIT_POINTS * RunEngine.HIT_POINTS
-    }
+    private var current by mutableStateOf<PlayerSession?>(null)
+    val session get() = checkNotNull(current)
+    val player get() = session.active
+    val cadet get() = player.cadet
+    val best get() = session.best(player)
+    private lateinit var retryLoad: () -> Unit
+    private lateinit var patrol: PatrolLaunch
+    lateinit var pending: RunCommit
+        private set
+    lateinit var result: CommittedRun
+        private set
+    var loadingPlayer by mutableStateOf<Player?>(null)
+        private set
     var phase by mutableStateOf(Phase.AIM)
         private set
     var frame by mutableLongStateOf(0)
@@ -38,42 +47,113 @@ class GameViewModel(
         private set
 
     init {
+        load(null, Screen.HUB, store::load)
+    }
+
+    // Navigation stays locked until the selected ID and its grade records arrive together.
+    private fun load(target: Player?, destination: Screen, operation: () -> PlayerSession?) {
+        loadingPlayer = target
+        retryLoad = { load(target, destination, operation) }
+        screen = Screen.LOADING
         viewModelScope.launch {
-            val saved = withContext(io) { store.records() } ?: return@launch
-            saved.forEach { (grade, value) -> records.getOrPut(grade) { value } }
+            val loaded = withContext(io) { operation() }
+            if (loaded == null) {
+                screen = Screen.LOAD_FAILED
+            } else {
+                current = loaded
+                if (destination == Screen.FLIGHT) beginPatrol() else screen = destination
+            }
         }
     }
 
-    fun configure(value: Cadet) {
-        cadet = value
-        store.save(value)
+    fun retry() {
+        when (screen) {
+            Screen.LOAD_FAILED -> retryLoad()
+            Screen.FAILED -> save()
+            else -> Unit
+        }
+    }
+
+    fun configure(value: DeviceSettings) {
+        settings = value
+        store.configure(value)
         audio.enabled = foreground && !value.muted
     }
 
     fun visibility(active: Boolean) {
         foreground = active
-        audio.enabled = active && !cadet.muted
+        audio.enabled = active && !settings.muted
         if (screen == Screen.FLIGHT) {
             if (active) flight.resume(now()) else flight.pause()
         }
     }
 
-    fun locker() { screen = Screen.LOCKER }
-    fun hub() { screen = Screen.HUB }
+    fun navigate(destination: Screen) {
+        val allowed = when (screen) {
+            Screen.HUB -> setOf(Screen.PILOTS, Screen.LOCKER, Screen.BESTS)
+            Screen.LOCKER -> setOf(Screen.EDIT, Screen.CUSTOMIZE, Screen.PILOTS, Screen.HUB)
+            Screen.PILOTS -> setOf(Screen.ADD, Screen.HUB)
+            Screen.ADD -> setOf(Screen.PILOTS)
+            Screen.CUSTOMIZE, Screen.EDIT -> setOf(Screen.LOCKER)
+            Screen.RESULTS -> setOf(Screen.BESTS, Screen.HUB)
+            Screen.BESTS, Screen.PAUSE -> setOf(Screen.HUB)
+            else -> emptySet()
+        }
+        if (destination in allowed) screen = destination
+    }
+
+    fun hub() = navigate(Screen.HUB)
+
+    fun back() {
+        when (screen) {
+            Screen.FLIGHT -> pause()
+            Screen.PAUSE -> resume()
+            Screen.ADD -> navigate(Screen.PILOTS)
+            Screen.EDIT, Screen.CUSTOMIZE -> navigate(Screen.LOCKER)
+            else -> hub()
+        }
+    }
+
+    fun select(target: Player, fly: Boolean) {
+        if (screen != Screen.PILOTS || target !in session.pilots) return
+        load(target, if (fly) Screen.FLIGHT else Screen.HUB) { store.select(target.id) }
+    }
+
+    fun savePilot(target: Player) {
+        if (target.nickname.isBlank()) return
+        when (screen) {
+            Screen.ADD -> if (session.pilots.any { it.id == target.id }) return
+            Screen.EDIT, Screen.CUSTOMIZE -> if (target.id != player.id) return
+            else -> return
+        }
+        load(target, if (screen == Screen.ADD) Screen.HUB else Screen.LOCKER) { store.save(target) }
+    }
 
     fun start() {
-        flight = CockpitEngine(RunEngine(ProblemGenerator().patrol(cadet.grade)), cadet.grade)
+        if (screen != Screen.HUB && screen != Screen.RESULTS) return
+        beginPatrol()
+    }
+
+    private fun beginPatrol() {
+        patrol = PatrolLaunch(player)
+        flight = CockpitEngine(RunEngine(ProblemGenerator().patrol(patrol.grade)), patrol.grade)
         phase = Phase.AIM
-        resume()
+        enterFlight()
         audio.play(Cue.START)
     }
 
     fun pause() {
+        if (screen != Screen.FLIGHT) return
         flight.pause()
         screen = Screen.PAUSE
     }
 
     fun resume() {
+        if (screen != Screen.PAUSE) return
+        enterFlight()
+    }
+
+    private fun enterFlight() {
         screen = Screen.FLIGHT
         if (foreground) flight.resume(now())
     }
@@ -89,22 +169,25 @@ class GameViewModel(
             Phase.HIT, Phase.CORRECTED -> audio.play(Cue.BOLT)
             Phase.MISS -> audio.play(Cue.MISS)
             Phase.RETRY, Phase.REVEAL, Phase.GAME_OVER -> audio.play(Cue.KNOCK)
-            Phase.DONE -> save()
+            Phase.DONE -> {
+                pending = RunCommit(patrol, flight.run.score)
+                save()
+            }
             Phase.AIM -> Unit
         }
     }
 
-    fun save() {
+    private fun save() {
         screen = Screen.SAVING
-        val grade = cadet.grade
-        val score = flight.run.score
+        val receipt = pending
         viewModelScope.launch {
-            val best = withContext(io) { store.complete(grade, score) }
-            if (best == null) {
+            val saved = withContext(io) { store.complete(receipt) }
+            if (saved == null) {
                 screen = Screen.FAILED
                 return@launch
             }
-            records[grade] = best
+            result = saved
+            current = session.completed(saved)
             screen = Screen.RESULTS
             audio.play(Cue.COMPLETE)
         }
