@@ -16,6 +16,11 @@
 The owner chose Math Hyperdrive for now. The package identifier remains provisional.
 **Rejected:** copying or imitating the original.
 
+## 2026-12-25 - S1 crew
+
+The owner chose Tempo (concept 8) as the starting sidekick. Keep hair inside the helmet
+and use small, single-colour emoji eyes. Other sidekicks and accessories wait for S2.
+
 ## 2026-12-25 - S1 cockpit
 
 Three assisted steering positions keep answers above the hand. Release fires once.

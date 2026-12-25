@@ -73,5 +73,6 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     }
     label(title, 206f, 214f, 19f, INK)
     if (hint) dot(206 + sin(f.age / 350f) * 148, 190f, 8f, ICE)
+    group(360f, -52f, .68f, 9f) { sidekickSlot() }
     group(52f, -52f, .8f) { helmet(p) }
 }

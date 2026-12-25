@@ -16,7 +16,7 @@ fun ShipHub(vm: GameViewModel) {
             canopy()
             group(96f, 272f, .4f) { rock() }
             station(Station.PATROL, p)
-            sidekickSlot()
+            group(321f, 309f, .75f, 10f) { sidekickSlot() }
             box(16f, 24f, 380f, 66f, 18f, GLASS, STEEL, 3f, INK)
             group(55f, 57f, .77f) { helmet(p) }
             label("Cadet  ▾", 133f, 56f, 19f)

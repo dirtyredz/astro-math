@@ -2,7 +2,8 @@
 
 - **Math Blaster is off limits** -> this is an original game -> take no name, character, art, music,
   level or look from it.
-- The action plan's Chosen scope overrides older review sheets. Leave the sidekick slot empty.
+- Tempo occupies the S1 sidekick slot. Ignore the old `eyes` colour preference.
+  The `emoji` flag still selects hearts instead of dots.
   Steer away from the rock. Six first hits and six dodges earn 72.
 - Math Hyperdrive uses provisional ID `com.dirtyredz.astromath` with debug suffix `.debug`.
   Reconfirm before signed distribution.

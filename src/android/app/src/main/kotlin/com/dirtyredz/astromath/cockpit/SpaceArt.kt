@@ -166,7 +166,26 @@ fun Art.burst(color: Int = GOLD) {
     }
 }
 
-fun Art.sidekickSlot() = Unit
+fun Art.sidekickSlot() {
+    for (sign in listOf(-1f, 1f)) group(0f, 0f) {
+        c.scale(sign, 1f)
+        val fin = "M20 -1L39 -36L43 -14L29 7Z"
+        path(fin, HOT)
+        path(fin, INK, 2.6f)
+        box(29f, -11f, 14f, 33f, 6f, MINT, INK, 3f, BLUE)
+        path("M36 -4v11", ICE, 3f)
+    }
+    val shell = "M-32 5Q-31 -32 0 -32Q31 -32 32 5V13L19 30H-19L-32 13Z"
+    path(shell, ICE)
+    path("M-32 5H32V13L19 30H-19L-32 13Z", 0xff86bcff.toInt())
+    path(shell, INK, 2.6f)
+    box(-28f, -12f, 56f, 34f, 13f, INK)
+    path("M-20 4l6 -6 6 6M8 4l6 -6 6 6", MINT, 4f)
+    path("M-4 12Q0 17 4 12", HOT, 3f)
+    path("M-8 -21h16", HOT, 5f)
+    path("M-27 32h3M-16 37h7M9 37h7M24 32h3", MINT, 3f)
+    path("M0 37v6", GOLD, 3f)
+}
 
 fun Art.button(y: Float, title: String, primary: Boolean = false) {
     box(46f, y, 320f, 58f, 18f, if (primary) 0xfffff99d.toInt() else GLASS,
