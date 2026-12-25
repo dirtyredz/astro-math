@@ -10,38 +10,34 @@ import {
   mint,
   path,
   repeat,
-  sky,
   soft,
   txt,
   use,
 } from './art.mjs'
 
 const skin = 'var(--skin)',
-  hair = 'var(--hair)',
-  iris = 'var(--iris)'
+  hair = 'var(--hair)'
 const styles = [
   '',
   path('M-34 0Q-37 -37 0 -37T34 0L26 -14Q0 -24 -26 -14Z', hair),
   path('M-34 6Q-48 -41 -4 -38L21 -45L16 -36L36 -40L29 -30Q41 -22 32 6L23 -13Q-4 -6 -14 -17Z', hair),
-  repeat(9, (i) => dot(-31 + i * 7.8, -10 - 20 * Math.sin((i * Math.PI) / 8), 12, hair)),
+  repeat(9, (i) => dot(-30 + i * 7.5, -14 - 14 * Math.sin((i * Math.PI) / 8), 11, hair)),
   dot(-32, -27, 18, hair) +
     dot(32, -27, 18, hair) +
     path('M-34 0Q-38 -39 0 -39T34 0Q10 -7 0 -22Q-10 -7 -34 0', hair) +
     line('M-36 -13l9 -6M36 -13l-9 -6', gold, 4),
   path('M-34 18L-43 23Q-48 -40 0 -40T43 23L34 18L27 -10H8L5 -19L3 -10H-26Z', hair),
 ]
-const eye =
-  dot(0, 0, 10, ice, ink, 1.8) + dot(0, 0, 8, iris) + dot(0, 0, 4, ink) + dot(-2, -3, 2.6, ice)
-const arc = line('M-8 2Q0 -10 8 2', ink, 4)
+const eye = box(-4, -6, 8, 12, ink, 4)
+const arc = line('M-6 2Q0 -7 6 2', ink, 3.5)
 const pair = (a, b = a) => group(-15, 3, 1, a) + group(15, 3, 1, b)
 const expressions = [
   pair(eye),
   pair(eye, arc),
   pair(arc),
-  pair(path('M0 10C-21 -3 -6 -15 0 -6C6 -15 21 -3 0 10', hot, ink, 2)),
-  pair(path('M0 -11L4 -4L11 -3L6 3L7 11L0 7L-7 11L-6 3L-11 -3L-4 -4Z', gold, ink, 2)),
-  pair(box(-14, -7, 28, 17, ink, 6) + line('M-7 1l4 -4M-2 4l7 -7', mint, 2)) +
-    line('M-3 2h6', ink, 3),
+  pair(line('M-5 -5L2 0L-5 5', ink, 3.5), line('M5 -5L-2 0L5 5', ink, 3.5)),
+  pair(line('M-6 0h12', ink, 4)),
+  pair(path('M0 7C-14 -2 -5 -10 0 -5C5 -10 14 -2 0 7', hot, ink, 1.5)),
 ]
 const head =
   dot(-32, 7, 7, skin, ink, 2) +
@@ -62,36 +58,48 @@ const rows = [
     4,
   ],
   ['Eye style', 'eyes', expressions, 0],
-  [
-    'Eye colour',
-    'iris',
-    ['#402123', '#925028', '#d69529', '#50966a', '#28d5d4', '#3992fc', '#9866ff', '#788fa7'],
-    4,
-  ],
   ['Grade', 'grade', ['K', '1', '2', '3', '4', '5'], 1],
 ]
-function preview() {
-  const layers = (key, items) =>
-    items
+const vars = rows
+  .filter((row) => row[2][0].startsWith('#'))
+  .map(([, key, items, i]) => '--' + key + ':' + items[i])
+  .join(';')
+function helmet(interactive = false) {
+  const layers = (key, items) => {
+    const selected = rows.find((row) => row[1] === key)[3]
+    if (!interactive) return items[selected]
+    return items
       .map(
         (art, i) =>
-          `<g data-part="${key}" data-index="${i}" visibility="${rows.find((row) => row[1] === key)[3] === i ? 'visible' : 'hidden'}">${art}</g>`,
+          `<g data-part="${key}" data-index="${i}" visibility="${selected === i ? 'visible' : 'hidden'}">${art}</g>`,
       )
       .join('')
+  }
   return (
-    dot(0, 0, 65, '#111b53', mint, 2) +
     box(-64, -6, 128, 34, '#4c66bc', 9, ink, 4) +
     dot(0, 0, 57, 'url(#shell)', ink, 4) +
     path('M-16 -55L-11 -43H11L16 -55Z', hot) +
     box(-49, -40, 98, 83, ink, 37, '#487dca', 3) +
+    '<g clip-path="url(#visor)">' +
     head +
     layers('style', styles) +
+    '</g>' +
     layers('eyes', expressions) +
     path('M-9 18H9Q0 33 -9 18', hot, ink, 2) +
     line('M-6 19h12', ice, 2) +
     box(-14, 45, 28, 6, '#3578c7', 3)
   )
 }
+export const cadetDefs =
+  '<defs><clipPath id="visor">' +
+  box(-47, -38, 94, 79, ice, 35) +
+  '</clipPath><g id="helmet" style="' +
+  vars +
+  '">' +
+  helmet() +
+  '</g><g id="cadet">' +
+  use('helmet', 0, 0, 0.54) +
+  '</g></defs>'
 function options([label, key, items, selected], y) {
   const step = 360 / items.length
   return (
@@ -102,7 +110,7 @@ function options([label, key, items, selected], y) {
           key === 'style'
             ? group(0, 2, 0.43, head + value)
             : key === 'eyes'
-              ? group(0, 0, 0.78, value)
+              ? box(-22, -15, 44, 30, gold, 14) + group(0, -2, 0.78, value)
               : key === 'grade'
                 ? txt(0, 7, value, 20)
                 : dot(0, 0, 15, value, soft, 1.3)
@@ -127,23 +135,23 @@ function options([label, key, items, selected], y) {
 }
 export function customize(h) {
   const wall = h < 800
-  const vars = rows
-    .filter((row) => row[2][0].startsWith('#'))
-    .map(([, key, items, i]) => '--' + key + ':' + items[i])
-    .join(';')
   return (
-    sky(h) +
     `<g id="setup" style="${vars}"><style>
  [data-choice]{cursor:pointer}
  [aria-pressed=false]>g:last-child{display:none}
  [aria-pressed=true]>rect:first-child{stroke:#52ffeb;stroke-width:3;fill:#165279}
  </style>` +
     txt(206, wall ? 87 : 52, 'CUSTOMIZE', 32, gold) +
-    group(206, wall ? 162 : 165, wall ? 0.96 : 1.38, preview()) +
+    group(
+      206,
+      wall ? 191 : 194,
+      wall ? 1.29 : 1.8,
+      dot(0, 0, 65, '#111b53', mint, 2) + helmet(true),
+    ) +
     use('star', 84, 168, 1) +
     use('star', 313, 131, 0.72) +
-    box(12, wall ? 237 : 276, 388, wall ? 419 : 541, '#0a1234ed', 22, '#465797', 2) +
-    rows.map((row, i) => options(row, wall ? 291 + i * 67 : 342 + i * 87)).join('') +
+    box(12, wall ? 290 : 332, 388, wall ? 365 : 485, '#0a1234ed', 22, '#465797', 2) +
+    rows.map((row, i) => options(row, wall ? 344 + i * 71 : 400 + i * 95)).join('') +
     box(46, h - 72, 320, 54, 'url(#brass)', 17, ice, 3) +
     txt(206, h - 37, 'SAVE CADET', 22, ink) +
     '</g>' +

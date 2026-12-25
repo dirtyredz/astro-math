@@ -23,28 +23,6 @@ const grad = (id, a, b) =>
 const flare = (id, c) =>
   `<radialGradient id="${id}"><stop stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`
 const star = path('M0 -10L2 -2L8 0L2 2L0 10L-2 2L-8 0L-2 -2Z', ice)
-const cadet =
-  box(-36, -7, 72, 26, '#5961d5', 8, ink, 3) +
-  dot(0, 0, 31, 'url(#shell)', ink, 3) +
-  path('M-9 -30L-7 -21H7L9 -30', hot) +
-  box(-27, -19, 54, 40, ink, 18, '#4395c1', 2) +
-  path('M-22 1Q-16 1 -9 -11Q0 -3 20 -6Q27 16 1 17Q-24 17 -22 1', '#ee9863') +
-  pair(() => box(9, -3, 5, 10, ink, 3) + dot(11, -1, 1, ice) + line('M15 8h3', '#ee6352', 3)) +
-  path('M-6 8H6Q1 18 -6 8', ink) +
-  line('M-3 10h6', ice, 2) +
-  line('M-18 -15l-6 7', mint, 3) +
-  box(-8, 23, 16, 4, '#3676c1', 2)
-const kettle =
-  path('M15 -11Q44 -26 33 4L21 12M-15 -2L-37 -16L-31 2L-17 11', 'none', ink, 10) +
-  line('M15 -11Q44 -26 33 4L21 12M-15 -2L-37 -16L-31 2L-17 11', gold, 5) +
-  path('M-17 -15Q-38 24 0 22Q33 24 22 0L16 -4L17 -15Z', 'url(#brass)', ink, 3) +
-  box(-17, -24, 32, 10, gold, 5, ink, 3) +
-  dot(0, -27, 5, hot, ink, 2) +
-  box(-21, -10, 38, 22, ink, 9) +
-  box(-14, -6, 5, 12, mint, 3) +
-  line('M10 -4L4 0L10 2', mint, 3) +
-  line('M-6 5q3 4 6 0', mint, 2) +
-  line('M-8 28h16M-4 33h8', mint, 3)
 const ship =
   pair(
     () =>
@@ -74,7 +52,7 @@ const pod =
 export const defs = `<defs>${grad('sky', '#070b29', '#322083')}${grad('shell', ice, '#86bcff')}${grad('orange', '#ffb235', '#ff4737')}${grad('brass', '#fff99d', '#ff961a')}${grad('aqua', mint, '#0693d8')}${grad('glass', '#253475', '#0a1234')}${grad('rock', '#fc95ed', '#4832b4')}${flare('cloud', '#743cff')}${flare('glow', '#00ebff')}
 <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">${box(0, 0, 4, 1, '#03053233')}</pattern>
 <clipPath id="disc">${dot(0, 0, 90, ice)}</clipPath>
-${Object.entries({ cadet, kettle, ship, pirate, pod, star })
+${Object.entries({ ship, pirate, pod, star })
   .map(([id, v]) => `<g id="${id}">${v}</g>`)
   .join('')}</defs>`
 export function sky(h, lit = false) {

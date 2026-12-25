@@ -136,7 +136,7 @@ function target(x, y, s, n) {
       txt(0, 17, n, 48),
   )
 }
-export function cockpit(h, mode, buddy = 'kettle') {
+export function cockpit(h, mode, buddy = 'tempo') {
   const top = h < 800 ? 64 : 25,
     base = h - 250,
     center = top + (base - top) * 0.55
@@ -202,7 +202,7 @@ export function cockpit(h, mode, buddy = 'kettle') {
 }
 const starCoin =
   dot(0, 0, 30, brass, ink, 4) + dot(0, 0, 22, '#dd721e', gold, 3) + use('star', 0, 0, 1.8)
-export function hub(h, buddy = 'kettle') {
+export function hub(h, buddy = 'tempo') {
   const y = h - 335,
     top = h < 800 ? 65 : 27
   const stations = [

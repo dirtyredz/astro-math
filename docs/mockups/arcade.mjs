@@ -101,7 +101,7 @@ function catchGame(h, t) {
       1,
       path('M-50 4L-90 153H90L50 4Z', '#62fffb33') +
         use('ship', 0, 0, 1.17) +
-        use('kettle', 100, -12, 0.79) +
+        use('tempo', 100, -12, 0.79) +
         box(-96, 42, 192, 57, ink, 14, mint, 3) +
         txt(0, 82, '5 + 3 = ?', 34),
     ) +
@@ -162,7 +162,7 @@ function moon(h, t) {
       )
       .join('') +
     group(159, h - 216, 1.04, jumper, -10) +
-    use('kettle', 63, h - 258, 0.79, -15)
+    use('tempo', 63, h - 258, 0.79, -15)
   )
 }
 function repair(h, t) {
@@ -180,7 +180,7 @@ function repair(h, t) {
         dot(0, -149, 58, ink, mint, 4) +
         txt(0, -158, 'MAKE', 14, mint) +
         txt(0, -111, '9', 50) +
-        use('kettle', -132, -150, 0.93, -13) +
+        use('tempo', -132, -150, 0.93, -13) +
         box(-155, -58, 310, 57, ink, 13, gold, 3) +
         txt(0, -18, '6   +   ?   =   9', 32) +
         [6, '+', 3, 4, '−', 2, 8, '+', 5]
@@ -234,7 +234,7 @@ function rush(h, t) {
         path('M-189 -208L-132 -220H132L189 -208L172 -177H-172Z', 'url(#orange)', ink, 4) +
         txt(0, -187, '★   BONUS STAGE   ★', 21, ink) +
         group(-20, 169, 1.2, jumper, -19) +
-        use('kettle', 92, 180, 0.95, 12),
+        use('tempo', 92, 180, 0.95, 12),
     )
   )
 }

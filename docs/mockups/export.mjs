@@ -4,7 +4,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { names, sheet } from './sidekicks.mjs'
+import { cadetDefs } from './customize.mjs'
+import { names, sheet, tempoDef } from './sidekicks.mjs'
 import { defs } from './art.mjs'
 import { title, screen } from './screens.mjs'
 
@@ -15,7 +16,7 @@ const sheets = [
     'sidekicks All eight',
     ...names.map((name, i) => 'sidekick-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
   ],
-  ['Player setup', 'customize Customize cadet and grade'],
+  ['Player setup', 'customize Customize cadet and grade', 'shop Points shop'],
   ['Ship hub', 'hub Choose a station'],
   [
     'Sum Patrol · cockpit',
@@ -61,7 +62,7 @@ function frame(device, state) {
   if (!frames.has(id)) {
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
 <style>body{margin:0;background:#070b29}svg{display:block;margin:auto;width:min(100vw,${(100 * w) / h}vh);height:auto;font:900 16px 'Arial Black',Arial,sans-serif;stroke-linejoin:round;stroke-linecap:round}</style>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${device ? screen((412 * h) / w, mode) : sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)}</svg>`
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${cadetDefs}${tempoDef}${device ? screen((412 * h) / w, mode) : sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)}</svg>`
     writeFileSync(id + '.html', source)
     frames.set(id, [w, h])
   }
@@ -93,7 +94,7 @@ body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;f
 h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
 section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
 figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
-</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 04 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
+</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 05 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
 <p>First flight · Local play · Addition within 10. Open any frame for the full vector view. PNG links show the native export.</p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
 )
