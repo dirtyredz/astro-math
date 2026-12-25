@@ -232,22 +232,17 @@ Mirror production packages in `T/`. Use deterministic clocks and generators for 
 
 ## Validation
 
-The independent `validator` agent owns measurement under `agents/validator.md`. The orchestrator records the pre-change baseline before developer dispatch. Before S1, there was no playable app.
+For later slices, the independent `validator` agent owns measurement under `agents/validator.md`. The orchestrator records the pre-change baseline before developer dispatch.
 
 ### S1 — immediate cockpit play
 
-- Claim: A child can independently enter the ship, pilot the shooter, answer questions and replay offline.
-- Metric: Start taps, question of first independent correct shot, resolved questions, replay taps, clipped or unreachable controls and lost saved bests.
-- Method: On the owner's phone in airplane mode, give a family member familiar with addition within 10 the fresh guest launch without gesture coaching. Observe entry through the hub, target selection, firing and a complete run. Replay, deliberately miss an answer and observe the shield, wait on a question, then reopen the app and compare the saved best.
-- Runs: One first-exposure observation per participant and one deterministic completion check per SHA.
-- Target: At most two taps to start, independent correct shot by question three, six resolved questions, one replay tap, zero clipped or unreachable controls, zero lost bests and no arithmetic timeout.
-- Baseline: pending
+Validation: none (first playable prototype: no pre-change app to compare against; the owner's phone playtest, rows 20-23, is the acceptance check)
 
-### S1 and S3 — Canvas performance
+### S3 — Canvas performance ([dk-86b5d952](../items/dk-86b5d952.md))
 
 - Claim: The cockpit sustains responsive first-person play on the target hardware.
 - Metric: Percentage of active-play frames Android reports as janky.
-- Method: Use the owner's phone in S1 and both the phone and mounted 1080 × 1920 board in S3. Run `adb -s <serial> shell dumpsys gfxinfo <package> reset`, play continuously through the six-question cockpit in S1 or twelve-question boss in S3, then collect `adb -s <serial> shell dumpsys gfxinfo <package>`. Record build, device, refresh rate and frame counts.
+- Method: Use the owner's phone and mounted 1080 × 1920 board in S3. Run `adb -s <serial> shell dumpsys gfxinfo <package> reset`, play continuously through the twelve-question boss, then collect `adb -s <serial> shell dumpsys gfxinfo <package>`. Record build, device, refresh rate and frame counts.
 - Runs: Three per SHA per available target device.
 - Target: Median janky frames at most 5% on each device. If exceeded, profile drawing and allocations, optimize and repeat before considering another renderer.
 - Baseline: pending
