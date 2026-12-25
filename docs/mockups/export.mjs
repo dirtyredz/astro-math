@@ -62,7 +62,7 @@ const gallery = sheets
     const row = (name, device, items) =>
       `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
     return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
- ${i === 8 ? '' : row('Phone · 412 × 915', 'phone', states)}
+${i === 8 ? '' : row('Phone · 412 × 915', 'phone', states)}
  ${row(
    'Wall · 1080 × 1920',
    'board',
