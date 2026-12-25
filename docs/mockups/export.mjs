@@ -1,0 +1,164 @@
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { defs } from './art.mjs'
+import { title, screen } from './screens.mjs'
+
+process.chdir(fileURLToPath(new URL('.', import.meta.url)))
+const sheets = [
+  ['Ship hub', 'hub Choose a station'],
+  [
+    'Sum Patrol · cockpit',
+    'aim Aim',
+    'bolt Fire',
+    'hit Hit',
+    'miss Wrong answer',
+    'hazard Asteroid',
+    'results Debrief',
+  ],
+  [
+    'Coming soon · concept art',
+    'catch Planet Catch',
+    'moon Moon Hop',
+    'repair Reactor Repair',
+    'bonus Comet Rush',
+  ],
+  [
+    'Start and players',
+    'title Launch',
+    'alt Alternate lockup',
+    'switch Switch pilot',
+    'new Add pilot',
+    'edit Edit picture',
+  ],
+  ['Pause and scores', 'pause Controls', 'scores Device bests'],
+  [
+    'Family HQ',
+    'tile Launch tile',
+    'aim Standing play',
+    'pause Restricted settings',
+    'idle Idle warning',
+    'exit Returned',
+  ],
+  ['Connected preview', 'family Private family', 'world Eligible phone'],
+]
+const frames = new Map()
+function frame(device, state) {
+  const [mode, ...words] = state.split(' ')
+  const id = device + '-' + mode
+  const [w, h] = device === 'board' ? [1080, 1920] : [412, 915]
+  const label = words.join(' ')
+  if (!frames.has(id)) {
+    const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
+<style>body{margin:0;background:#070b29}svg{display:block;margin:auto;width:min(100vw,${(100 * w) / h}vh);height:auto;font:900 16px 'Arial Black',Arial,sans-serif;stroke-linejoin:round;stroke-linecap:round}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${screen((412 * h) / w, mode)}</svg>`
+    writeFileSync(id + '.html', source)
+    frames.set(id, [w, h])
+  }
+  return `<figure><a href="${id}.html"><img loading="lazy" src="${id}.png" width="${w}" height="${h}" alt="${label}"></a><figcaption>${label} · <a href="${id}.png">PNG</a></figcaption></figure>`
+}
+const gallery = sheets
+  .map(([heading, ...states], i) => {
+    const row = (name, device, items) =>
+      `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
+    return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
+${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
+ ${row(
+   'Wall · 1080 × 1920',
+   'board',
+   states.filter((s) => !s.startsWith('world')),
+ )}
+</section>`
+  })
+  .join('')
+writeFileSync(
+  'index.html',
+  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} • Ship arcade review</title><style>
+body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;font:16px/1.5 'Segoe UI',sans-serif}
+h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
+section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
+figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
+</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 03 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
+<p>First flight · Local play · Addition within 10. Open any frame for the full vector view. PNG links show the native export.</p></header>
+<nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
+)
+
+const browser = [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+].find(existsSync)
+if (!browser) throw Error('Install path for Chrome or Edge required')
+const profile = mkdtempSync(resolve('.capture-'))
+const child = spawn(
+  browser,
+  [
+    '--headless',
+    '--disable-background-networking',
+    '--disable-component-update',
+    '--disable-features=OptimizationHints,OptimizationGuideModelDownloading,OptimizationTargetPrediction',
+    '--disable-sync',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-gpu',
+    '--remote-debugging-port=0',
+    '--user-data-dir=' + profile,
+    'about:blank',
+  ],
+  { windowsHide: true, stdio: 'ignore' },
+)
+const stopped = once(child, 'exit')
+let ws
+try {
+  const portFile = resolve(profile, 'DevToolsActivePort')
+  for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(50)
+  const port = readFileSync(portFile, 'utf8').split('\n')[0]
+  const tabs = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json()
+  ws = new WebSocket(tabs.find((t) => t.type === 'page').webSocketDebuggerUrl)
+  await once(ws, 'open')
+  let seq = 0
+  async function send(method, params = {}) {
+    const id = ++seq
+    ws.send(JSON.stringify({ id, method, params }))
+    for (;;) {
+      const [event] = await once(ws, 'message')
+      const data = JSON.parse(event.data)
+      if (data.id !== id) continue
+      if (data.error) throw Error(data.error.message)
+      return data.result
+    }
+  }
+  for (const [id, [width, height]] of frames) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    })
+    await send('Page.navigate', {
+      url: pathToFileURL(resolve(id + '.html')).href,
+    })
+    const expression = `document.URL.endsWith('/${id}.html') && document.readyState==='complete' && Array.from(document.querySelectorAll('text')).filter(t=>{const b=t.getBoundingClientRect();return b.left<0||b.right>innerWidth||b.bottom>innerHeight||b.top<0}).map(t=>t.textContent)`
+    let check
+    for (let i = 0; i < 100 && !check; i++) {
+      await sleep(15)
+      check = (await send('Runtime.evaluate', { expression, returnByValue: true })).result.value
+    }
+    if (!check || check.length) throw Error(id + ' bounds ' + JSON.stringify(check))
+    const png = Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64')
+    if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height)
+      throw Error(id + ' dimensions')
+    writeFileSync(id + '.png', png)
+  }
+  await send('Page.navigate', { url: 'about:blank' })
+  console.log(frames.size + ' frames exported')
+} finally {
+  if (ws?.readyState === 1) ws.send(JSON.stringify({ id: 0, method: 'Browser.close' }))
+  const timer = setTimeout(() => child.kill(), 15000)
+  await stopped
+  clearTimeout(timer)
+  rmSync(profile, { recursive: true, maxRetries: 8, retryDelay: 250 })
+}

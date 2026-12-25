@@ -11,6 +11,7 @@ server, following the sibling project Star Sling. See [docs/ARCHITECTURE.md](doc
 
 ```
 docs/             living docs, plans and Docket items
+docs/mockups/     static portrait review sheets, SVG sources and headless PNG exporter
 scripts/owner/    owner-run PowerShell steps
 src/script-run/   Node script wrapper (copied template)
 ```
@@ -27,6 +28,7 @@ Homes for the Worker, its database migrations and the Android app get declared w
 ## Where to find things
 
 - Product plan: [docs/plans/astro-math-mvp.md](docs/plans/astro-math-mvp.md)
+- Space arcade design: [action plan](docs/plans/astro-math-action.md) and [mockup review](docs/mockups/README.md)
 - Work items: `dk list` (see [AGENTS.md](AGENTS.md))
 - Commands and fast gate: [CLAUDE.md](CLAUDE.md)
 
