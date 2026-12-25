@@ -32,34 +32,6 @@ const spark = (x, y, s, c = ice) =>
 
 const concepts = [
   [
-    'Zip',
-    'A scarf for the solar wind',
-    orange,
-    mirror(
-      shape('M10 -13Q22 -39 39 -40L32 -10Z', orange) +
-        path('M22 -15L34 -32L29 -12Z', '#84325d') +
-        shape('M5 23Q35 16 37 34Q24 42 9 33Z', sun),
-    ) +
-      shape('M5 23Q34 5 48 14L40 19L45 27Q31 21 17 32Z', hot) +
-      shape(
-        'M-31 12Q-38 -23 -12 -27L-17 -35L1 -28L12 -35L10 -27Q38 -23 31 12Q0 40 -31 12',
-        orange,
-      ) +
-      shape('M-31 -1Q-15 -7 0 8Q15 -7 31 -1L39 6L32 7L38 12Q0 40 -38 12L-32 7L-39 6Z', shell) +
-      eyes(16, -4) +
-      shape('M-5 6Q0 4 5 6L0 10Z', ink) +
-      line('M-7 12Q-4 16 0 11Q4 16 7 12', ink, 2) +
-      shape('M-22 21Q0 30 22 21L20 31Q0 40 -20 31Z', hot) +
-      dot(0, 30, 6, gold, ink, 2) +
-      spark(0, 30, 0.55) +
-      mirror(
-        shape('M30 29Q28 22 33 23L36 26Q46 22 45 32Q43 41 34 37Q27 35 30 29Z', shell) +
-          line('M36 26l-1 3', ink, 2) +
-          shape('M6 45Q6 35 14 36Q22 36 24 45Q25 51 10 49Q5 49 6 45Z', shell) +
-          line('M17 48v-3', ink, 2),
-      ),
-  ],
-  [
     'Ripple',
     'A kite from the star sea',
     aqua,
@@ -203,7 +175,7 @@ export function sheet(index) {
   body += txt(
     206,
     34,
-    overview ? 'FLIGHT CREW   /   01 – 08' : 'FLIGHT CREW   /   0' + (index + 1),
+    overview ? 'FLIGHT CREW   /   01 – 07' : 'FLIGHT CREW   /   0' + (index + 1),
     14,
     mint,
   )
@@ -211,18 +183,20 @@ export function sheet(index) {
   if (overview)
     return (
       body +
-      repeat(8, (i) => {
+      repeat(concepts.length, (i) => {
         const [name, , color] = concepts[i]
+        const starter = name === 'Tempo'
         return group(
           110 + (i % 2) * 192,
           196 + Math.floor(i / 2) * 202,
           1,
-          box(-89, -94, 178, 190, '#0c1644', 22, '#42559a', 2) +
-            dot(0, -19, 72, 'url(#cloud)') +
+          box(-89, -94, starter ? 370 : 178, 190, '#0c1644', 22, '#42559a', 2) +
+            dot(0, starter ? 0 : -19, 72, 'url(#cloud)') +
             spark(-63, -58, 0.6, color) +
             spark(64, 19, 0.7) +
-            group(0, -17, 1.39, companion(i)) +
-            txt(0, 79, i + 1 + '  ' + name, 21, ice),
+            group(0, starter ? 0 : -17, 1.39, companion(i)) +
+            txt(starter ? 179 : 0, starter ? -15 : 79, i + 1 + '  ' + name, 21, ice) +
+            (starter ? txt(179, 19, 'Starting sidekick', 16, mint) : ''),
         )
       })
     )

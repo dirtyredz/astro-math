@@ -29,7 +29,6 @@ function cost(price, y) {
 
 const prices = {
   Tempo: 0,
-  Zip: 120,
   Ripple: 140,
   Purl: 160,
   Fizz: 180,
@@ -45,6 +44,7 @@ export function shop(h) {
   const extrasY = start + 2 * row + (wall ? 44 : 65)
   const height = h - extrasY - (wall ? 103 : 150)
   const balance = 320
+  const choice = 'Ripple'
   return (
     txt(18, top, 'POINTS SHOP', 26, gold, 'start') +
     box(273, top - 29, 122, 38, ink, 19, gold, 2) +
@@ -54,9 +54,9 @@ export function shop(h) {
     txt(18, start - 13, 'Sidekicks', 19, ice, 'start') +
     Object.entries(prices)
       .map(([name, price], slot) => {
-        const selected = name === 'Zip'
+        const selected = name === choice
         return group(
-          66 + (slot % 4) * 94,
+          (slot < 4 ? 65 : 112) + (slot % 4) * 94,
           start + Math.floor(slot / 4) * row,
           1,
           box(
@@ -92,8 +92,8 @@ export function shop(h) {
       .join('') +
     (wall
       ? ''
-      : txt(206, h - 106, balance - prices.Zip + ' points left after unlocking Zip', 16, mint)) +
+      : txt(206, h - 106, balance - prices[choice] + ' points left after unlocking ' + choice, 16, mint)) +
     box(33, h - 80, 346, 59, 'url(#brass)', 19, ice, 3) +
-    txt(206, h - 43, 'Unlock Zip  •  ' + prices.Zip + ' pts', 21, ink)
+    txt(206, h - 43, 'Unlock ' + choice + '  •  ' + prices[choice] + ' pts', 21, ink)
   )
 }

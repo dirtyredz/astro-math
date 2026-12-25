@@ -13,7 +13,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const sheets = [
   [
     'Sidekicks',
-    'sidekicks All eight',
+    'sidekicks All seven',
     ...names.map((name, i) => 'sidekick-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
   ],
   ['Player setup', 'customize Customize cadet and grade', 'shop Points shop'],
