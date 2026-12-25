@@ -17,6 +17,10 @@
 | 11 | "Some ability to chose the style of hair and eye color and skin color or emoji eyes for the face." — owner, Mailbox answer 2026-12-25 1:59 PM CT | S2 (mockup now) | A family member builds their own cadet (hair style, eye colour, skin colour, or emoji eyes), sees it in the hub and cockpit, and it survives a restart. | kept |
 | 12 | "the yellow thing that looks like a flying robot looks like trash lets get some mockups of that individual item," — owner, same answer | mockup now; art in S1 once picked | The owner picks a new sidekick from several standalone options. | kept |
 | 13 | "use grades" — owner, same answer (to "Kids' ages or grades (sets the starting math)") | S2 | Each player picks a school grade and the starting math matches it. | kept |
+| 14 | "We should be able to unlock new sidekicks through spending points, starting with tempo." — owner, Mailbox answer 2026-12-25 2:16 PM CT | S1 (Tempo), S2 (unlocks) | S1 shows Tempo in the hub and cockpit. Later, a player spends earned points to unlock another sidekick and it survives a restart. | kept |
+| 15 | "Zip needs feet and hands so its not just a floating head." — owner, Mailbox answer 2026-12-25 2:16 PM CT | mockup now; art in S2 | The owner sees Zip with a body, hands and feet. | kept |
+| 16 | "hair shouldent be sticking out of the helmet, No girly lashes, lose the bug eye effect, no eye color think emoji eyes" — owner, Mailbox answer 2026-12-25 2:16 PM CT | S1 | On the phone every hair style stays inside the helmet, eyes are emoji style without lashes, and there is no eye colour choice. | kept |
+| 17 | "further customization like glasses or pericings or hats that sit ontop of the helmet can be for points" — owner, Mailbox answer 2026-12-25 2:16 PM CT | S2 | A player buys glasses, a piercing or a helmet-top hat with points and wears it. | kept |
 
 ## Goal
 
@@ -120,8 +124,10 @@ Canvas keeps the app small and the game logic testable. It limits camera freedom
 
 **Owner approval (2026-12-25 1:59 PM CT, Mailbox): "Approve with changes".** S1 may be built, and **this note wins over the S1 text below** (supervisor direction on the same answer). S1 is the hub plus Sum Patrol, local only, plus:
 - **Grade pick** on the one local player, Kindergarten to 5. It sets the question set: K addition within 5; 1 addition and subtraction within 10; 2 addition and subtraction within 20; 3 multiplication by 2, 5 and 10; 4 multiplication to 10 x 10 and exact division; 5 two-digit addition and subtraction with multiplication and division facts. Adaptation beyond the grade stays in S2.
-- **Basic cadet customization**: hair style, hair colour, eye colour, skin tone and optional emoji-style eyes, saved on the local player and shown wherever the cadet or their hands appear.
-- **No sidekick yet.** The kettle robot is rejected. S1 keeps one drawing slot for the sidekick; the owner picks from a new concept sheet.
+- **Basic cadet customization**: hair style, hair colour, skin tone and emoji-style eyes, saved on the local player and shown wherever the cadet or their hands appear.
+- **Sidekick: Tempo** (robot head with headphones), in the hub and cockpit.
+- **Cadet face (replaces the eye-colour choice above):** emoji-style eyes only, no eye colour, no lashes, no oversized eyes; hair stays inside the helmet.
+- **S2 adds a points shop:** earned points are spent to unlock more sidekicks and extras (glasses, piercings, hats on top of the helmet).
 Multiple players stay in S2.
 
 **S1 is a tiny, local-only ship hub and cockpit shooter on one phone.** One guest, one ship interior, one cockpit view, three answer targets, six addition questions within 10, one asteroid pattern, correction, results, replay and a saved best. No accounts, networking, player management, other playable games, boss, power-ups or wall implementation.
