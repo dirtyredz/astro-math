@@ -11,4 +11,6 @@ data class Cadet(
     val reduced: Boolean = false,
 ) {
     val level get() = if (grade == 0) "Kindergarten" else "Grade $grade"
+    val motionOn get() = !reduced
+    fun withMotion(on: Boolean) = copy(reduced = !on)
 }
