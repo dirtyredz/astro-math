@@ -23,6 +23,9 @@
 | 17 | "further customization like glasses or pericings or hats that sit ontop of the helmet can be for points" — owner, Mailbox answer 2026-12-25 2:16 PM CT | S2 | A player buys glasses, a piercing or a helmet-top hat with points and wears it. | kept |
 | 18 | "NO NO NO, you added body to all of them i just wanted feet and hands on ZIP the rest were perfectly fine" — owner, 2026-12-25 ~2:25 PM CT, relayed by Skippy | S1 (Tempo), mockups | Sidekicks 2–8 look exactly as first drawn; only Zip gained small hands and feet; the app shows the original floating-head Tempo. | kept |
 | 19 | "i dont like how zip looks at all lets opt to remove it completly" — owner, 2026-12-25 2:32 PM CT, relayed by Skippy (replaces row 15) | mockups | Zip is gone from the gallery and app; the roster is Ripple, Purl, Fizz, Bud, Prism, Nimbus and Tempo, with no replacement. | kept |
+| 20 | "Let's not use Dragon release let's tap the numbers instead and the part that shows the ship Patrol two out of six one out of six at the in the middle of the screen needs to be somewhere off to the side" — owner, S1 playtest 2026-12-25, relayed by Skippy | S1 | Tapping a number fires with no drag; progress sits to the side. | kept |
+| 21 | "This menu is confusing I don't know if it's on or off I'm also not hearing any sound or sound" — owner, S1 playtest 2026-12-25, relayed by Skippy | S1 | Sound and Motion show a clear ON or OFF switch. | kept |
+| 22 | "Correction I hear sound effects but no music" — owner, S1 playtest 2026-12-25, relayed by Skippy | S1 | Original music plays in the hub and Sum Patrol and has its own switch. | kept |
 
 ## Goal
 
@@ -123,6 +126,8 @@ Use one resumed elapsed-time clock for simulation, projection, input and impacts
 Canvas keeps the app small and the game logic testable. It limits camera freedom, which this design does not require. Stay with Canvas unless the physical-device check fails after profiling and optimization. Only then evaluate a 3D engine.
 
 ## Chosen scope
+
+**Playtest changes (rows 20-22, win over every drag-to-aim or release-to-fire description below):** tap a number to fire at it; tap a clear lane to dodge; progress is a small chip to the side; Sound, Music and Motion are clear ON/OFF switches; original background music in the hub and Sum Patrol.
 
 **Owner approval (2026-12-25 1:59 PM CT, Mailbox): "Approve with changes".** S1 may be built, and **this note wins over the S1 text below** (supervisor direction on the same answer). S1 is the hub plus Sum Patrol, local only, plus:
 - **Grade pick** on the one local player, Kindergarten to 5. It sets the question set: K addition within 5; 1 addition and subtraction within 10; 2 addition and subtraction within 20; 3 multiplication by 2, 5 and 10; 4 multiplication to 10 x 10 and exact division; 5 two-digit addition and subtraction with multiplication and division facts. Adaptation beyond the grade stays in S2.
