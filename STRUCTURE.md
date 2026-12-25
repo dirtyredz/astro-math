@@ -13,6 +13,7 @@ server, following the sibling project Star Sling. See [docs/ARCHITECTURE.md](doc
 docs/             living docs, plans and Docket items
 docs/mockups/     static portrait review sheets, SVG sources and headless PNG exporter
 anu.commands.json ANU Android gates
+knip.json         unused-code check configuration
 src/android/      Gradle setup, catalog and wrapper
   app/            application build and version
     src/main/     manifest and resources

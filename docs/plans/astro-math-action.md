@@ -225,7 +225,7 @@ Mirror production packages in `T/`. Use deterministic clocks and generators for 
 
 ## Validation
 
-The independent `validator` agent owns measurement under `agents/validator.md`. The orchestrator records the pre-change baseline before developer dispatch. There is currently no playable app.
+The independent `validator` agent owns measurement under `agents/validator.md`. The orchestrator records the pre-change baseline before developer dispatch. Before S1, there was no playable app.
 
 ### S1 — immediate cockpit play
 
@@ -256,7 +256,5 @@ Retain the MVP validator's later checks for a familiar player's twelve-question 
 
 ## Open questions / assumptions
 
-- **Owner approval pending.** Review the five-station ship, first-person cockpit, assisted grip controls and both portrait mockup sets together before implementation.
 - **Game order.** Assume Planet Catch follows the cockpit, then Moon Hop, Reactor Repair and Comet Rush. All five remain in scope.
-- **Player ages.** Addition within 10 is sufficient for S1. Confirm actual grade coverage before S2.
 - **Service dependency.** Assume Star Sling's lead accepts the shared deployment contract. Continue local releases independently if it is delayed. Return any proposed separate service to the owner for a decision.
