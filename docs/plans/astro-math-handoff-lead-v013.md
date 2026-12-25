@@ -33,3 +33,7 @@
 
 ## Running jobs
 - None (no ANU jobs, agents or Codex runs). Only the LAN gallery server above.
+
+## Unpushed (read before the next push)
+- Local main is ahead of origin: merge c258732 (approach mockups, docs/mockups/*.mjs) and this handoff. The push gate counts the three mockup scripts as unreviewed code, so they go out with the next reviewed slice (release signing). Nothing in the released builds depends on them.
+- Published releases are on origin (v0.1.3-s1 targets 084e09f).
