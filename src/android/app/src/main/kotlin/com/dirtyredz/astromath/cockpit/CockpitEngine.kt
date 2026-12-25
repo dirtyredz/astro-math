@@ -22,7 +22,7 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
         private set
     val deadline = approachDuration(grade)
     private var shotAge = 0L
-    val approachAge get() = if (phase == Phase.AIM) age else shotAge
+    private val approachAge get() = if (phase == Phase.AIM) age else shotAge
     val approach get() = approachAge.toFloat() / deadline
     var elapsed = 0L
         private set

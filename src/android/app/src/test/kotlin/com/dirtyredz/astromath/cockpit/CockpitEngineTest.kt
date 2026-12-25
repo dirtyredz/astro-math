@@ -92,6 +92,10 @@ class CockpitEngineTest {
         down(2, 1)
         up(2)
         assertEquals(Phase.CORRECTED, phase)
+        tick(1600)
+        assertEquals(Chain.CLEAR, chain())
+        assertEquals(0, displayScore)
+        assertEquals(1, energy)
         tick(1900)
         assertEquals(Phase.AIM, phase)
         assertEquals(1, run.index)
@@ -115,7 +119,7 @@ class CockpitEngineTest {
         assertEquals(Phase.HIT, phase)
         pause()
         tick(99_000)
-        resume(990000)
+        resume(99_000)
         down(4, 2)
         tick(99_001)
         up(4)
@@ -165,24 +169,48 @@ class CockpitEngineTest {
     @Test fun targetsFollowProjectionAndHaveRoomForFingerPads() {
         for (width in listOf(240f, 320f, 412f, 768f)) {
             val height = width * 1.8f
-            for (age in listOf(0L, 1000L, 3000L)) for (reduced in listOf(false, true)) {
+            val view = FlightGeometry(width, height)
+            for (step in 0..100) for (reduced in listOf(false, true)) {
+                val t = step / 100f
                 for (i in 0..2) {
-                    val p = project(i, age, reduced)
+                    val p = view.project(i, t, reduced)
                     for (dx in listOf(-28f, 28f)) for (dy in listOf(-28f, 28f)) {
-                        assertEquals(i, targetAt(p.x * width / 412 + dx, p.y * height / 915 + dy,
-                            width, height, age, reduced))
+                        assertEquals(i, view.targetAt(p.x * width / 412 + dx,
+                            p.y * height / 915 + dy, t, reduced))
                     }
                 }
-                assertNull(targetAt(width / 2, height * .9f, width, height, age, reduced))
+                assertNull(view.targetAt(width / 2, height * .9f, t, reduced))
             }
         }
     }
 
-    @Test fun stableProjection() {
-        for (age in listOf(0L, 1000L, 2000L, 999999L)) {
-            val pods = (0..2).map { project(it, age, false) }
-            assertTrue(pods.zipWithNext().all { (a, b) -> b.x - a.x > 80 })
-            assertEquals(project(0, 0, true), project(0, age, true))
+    @Test fun stableProjection() = with(FlightGeometry(412f, 915f)) {
+        assertEquals(Asteroid(125f, 328f, .5f), project(0, -1f, false))
+        assertEquals(Asteroid(206f, 423.5f, .74f), project(1, .5f, false))
+        assertEquals(Asteroid(331f, 342f, .98f), project(2, 2f, false))
+        for (t in listOf(0f, .5f, .99996f, 1f)) {
+            val rocks = (0..2).map { project(it, t, false) }
+            assertTrue(rocks.zipWithNext().all { (a, b) -> b.x - a.x > a.radius + b.radius })
+            for (i in 0..2) assertEquals(project(i, 1f, false), project(i, t, true))
         }
+    }
+
+    @Test fun singleBeamSplitsToBothOtherFrozenTargets() = with(engine) {
+        for (i in 0..2) {
+            assertEquals(setOf(0, 1, 2) - i, setOf(fragmentTarget(i, 0), fragmentTarget(i, 1)))
+        }
+        tick(12_500)
+        down(1, 1)
+        up(1)
+        assertEquals(Chain.BEAM, chain())
+        tick(12_800)
+        assertEquals(Chain.SPLIT, chain())
+        assertEquals(0, displayScore)
+        assertEquals(0, energy)
+        tick(13_000)
+        assertEquals(10, displayScore)
+        assertEquals(1, energy)
+        assertEquals(Chain.CLEAR, chain())
+        assertEquals(.5f, approach, 0f)
     }
 }

@@ -1,9 +1,6 @@
 package com.dirtyredz.astromath.cockpit
 
-import com.dirtyredz.astromath.hub.helmet
-import com.dirtyredz.astromath.players.Cadet
-
-fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
+fun Art.dashboard(f: CockpitEngine, impact: Boolean) = group(0f, 665f) {
     val help = f.phase == Phase.RETRY || f.phase == Phase.REVEAL
     path("M-6 -31L100 0L124 -17H288L312 0L418 -31V260H-6Z", GLASS)
     mirror {
@@ -12,9 +9,12 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
         path("M0 89L67 76L108 93L149 183H0Z", STEEL)
         repeat(3) { box(7f + 18 * it, 98f - 3 * it, 12f, 10f, 3f, if (it == 1) GOLD else MINT, INK, 2f) }
     }
-    box(122f, 0f, 168f, 75f, 14f, INK, STEEL)
-    label("S C O R E", 206f, 13f, 13f, SOFT)
-    pixel(f.run.score, 146f, 25f, 8f)
+    val edge = if (impact) HOT else MINT
+    val question = f.run.current
+    val result = if (f.phase == Phase.AIM) "?" else question.answer.toString()
+    box(122f, 0f, 168f, 75f, 14f, GLASS, edge, 3f, INK)
+    label("SUM PATROL", 206f, 16f, 13f, edge)
+    label("${question.prompt} = $result", 206f, 47f, 31f, ICE, 152f)
     label("SHIELDS", 61f, 26f, 14f, if (f.shield <= 1) HOT else MINT)
     box(14f, 38f, 94f, 32f, 8f, INK, STEEL, 2f)
     repeat(f.shield) { i ->
@@ -24,10 +24,10 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
             path("M-7 0L-7 -5L-2 -7", ICE, 2f)
         }
     }
-    val energy = f.run.index + when (f.phase) {
-        Phase.AIM, Phase.MISS, Phase.RETRY, Phase.GAME_OVER -> 0
-        else -> 1
+    for (i in f.shield until CockpitEngine.MAX_SHIELDS) {
+        group(32f + i * 29f, 54f) { path("M-6 -6L6 6M-6 6L6 -6", HOT, 4f) }
     }
+    val energy = f.energy
     label("ENERGY", 351f, 26f, 14f, GOLD)
     box(304f, 40f, 94f, 27f, 8f, INK, STEEL, 2f)
     repeat(6) { box(309f + it * 14.3f, 45f, 12f, 17f, 3f, if (it < energy) GOLD else STEEL) }
@@ -44,6 +44,4 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
         else -> "Sum Patrol"
     }
     label(title, 206f, 214f, 19f, INK)
-    group(360f, -52f, .68f, 9f) { sidekickSlot() }
-    group(52f, -52f, .8f) { helmet(p) }
 }
