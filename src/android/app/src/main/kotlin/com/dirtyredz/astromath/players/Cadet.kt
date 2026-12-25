@@ -7,7 +7,6 @@ data class Cadet(
     val skin: Int = 1,
     val hearts: Boolean = false,
     val muted: Boolean = false,
-    val music: Boolean = true,
     val reduced: Boolean = false,
 ) {
     val level get() = if (grade == 0) "Kindergarten" else "Grade $grade"

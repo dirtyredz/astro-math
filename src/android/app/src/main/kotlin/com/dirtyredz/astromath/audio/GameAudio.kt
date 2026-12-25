@@ -15,7 +15,7 @@ class GameAudio {
     fun play(cue: Cue) {
         if (!enabled) return
         val track = tracks.getOrPut(cue) {
-            staticTrack(cue.samples(), AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            effectTrack(cue.samples())
         }
         track.stop()
         track.reloadStaticData()
@@ -28,10 +28,10 @@ class GameAudio {
     }
 }
 
-internal fun staticTrack(data: ShortArray, content: Int): AudioTrack =
+private fun effectTrack(data: ShortArray): AudioTrack =
     AudioTrack.Builder()
         .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
-            .setContentType(content).build())
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
         .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE)
             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())

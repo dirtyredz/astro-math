@@ -24,8 +24,10 @@ and use small, single-colour emoji eyes. Other sidekicks and accessories wait fo
 ## 2026-12-25 - S1 cockpit
 
 Phone playtests led to direct taps on numbers. A second obstacle after a correct shot
-confused the player, so the numbered pods are the only threats. Arithmetic is untimed.
-Only first answers score. A miss shows the solved equation before the retry.
+confused the player, so a correct shot advances immediately after the burst. Arithmetic is untimed.
+Only first answers score. A wrong tap sends an asteroid from the selected pod.
+The v0.1.1 playtest supersedes the action plan's recharge and music rules. Three impacts
+restart the patrol. Keep sound effects and leave background music for a later design.
 Compose Canvas provides the pseudo-3D flight view. Profile the
 phone before reconsidering the renderer. See the [approved scope](plans/astro-math-action.md#chosen-scope).
 

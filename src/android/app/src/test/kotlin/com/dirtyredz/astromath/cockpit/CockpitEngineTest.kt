@@ -25,28 +25,62 @@ class CockpitEngineTest {
         assertEquals(0, run.assisted)
     }
 
-    @Test fun missesHitShieldThenWaitForRetryOrContinue() = with(engine) {
-        repeat(6) {
-            repeat(2) { miss ->
-                down(1, 0)
-                up(1)
-                assertEquals(Phase.MISS, phase)
-                assertEquals("Missed! 3 + 4 = 7", missMessage)
-                tick(elapsed + 999)
-                proceed()
-                assertEquals(Phase.MISS, phase)
-                tick(elapsed + 1)
-                assertEquals(0, shield)
-                tick(elapsed + 5000)
-                assertEquals(6, shield)
-                assertEquals(if (miss == 0) Phase.RETRY else Phase.REVEAL, phase)
-                assertEquals(it, run.index)
-                proceed()
-            }
+    @Test fun eachImpactCostsOneShieldWithoutRecharging() = with(engine) {
+        repeat(2) { miss ->
+            down(1, 0)
+            up(1)
+            assertEquals("Missed! 3 + 4 = 7", missMessage)
+            tick(elapsed + 999)
+            proceed()
+            assertEquals(Phase.MISS, phase)
+            assertEquals(3 - miss, shield)
+            tick(elapsed + 1)
+            assertEquals(2 - miss, shield)
+            tick(elapsed + 5000)
+            assertEquals(2 - miss, shield)
+            assertEquals(if (miss == 0) Phase.RETRY else Phase.REVEAL, phase)
+            assertEquals(0, run.index)
+            proceed()
+            assertEquals(2 - miss, shield)
         }
-        assertEquals(Phase.DONE, phase)
-        assertEquals(6, run.assisted)
+        assertEquals(1, run.index)
+        down(1, 1)
+        up(1)
+        tick(elapsed + 650)
+        assertEquals(2, run.index)
+        assertEquals(1, shield)
+    }
+
+    @Test fun thirdImpactEndsPatrolAndRestartsSameLevel() = with(engine) {
+        val first = run.current
+        down(1, 1)
+        up(1)
+        tick(650)
+        repeat(3) {
+            down(1, 0)
+            up(1)
+            tick(elapsed + 1000)
+            proceed()
+        }
+        assertEquals(Phase.GAME_OVER, phase)
+        assertEquals(0, shield)
+        assertEquals(2, run.index)
+        assertEquals(10, run.score)
+        down(2, 1)
+        tick(elapsed + 1499)
+        assertEquals(Phase.GAME_OVER, phase)
+        tick(elapsed + 1)
+        up(2)
+        assertEquals(Phase.AIM, phase)
+        assertEquals(3, shield)
+        assertEquals(0, run.index)
+        assertSame(first, run.current)
         assertEquals(0, run.score)
+        assertNull(run.wrong)
+        down(3, 1)
+        up(3)
+        assertEquals(Phase.HIT, phase)
+        assertEquals(10, run.score)
     }
 
     @Test fun correctedShotDestroysTargetWithoutPoints() = with(engine) {

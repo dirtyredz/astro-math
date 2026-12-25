@@ -52,6 +52,8 @@ fun CockpitScreen(vm: GameViewModel) {
             if (flight.phase == Phase.AIM) {
                 val question = flight.run.current
                 contentDescription = "${question.prompt}. Tap a number to fire. ${question.choices.joinToString()}"
+            } else if (flight.phase == Phase.GAME_OVER) {
+                contentDescription = "Shields down! Restarting Sum Patrol."
             } else if (flight.phase in listOf(Phase.MISS, Phase.RETRY, Phase.REVEAL)) {
                 contentDescription = flight.missMessage
             }

@@ -5,10 +5,12 @@ import com.dirtyredz.astromath.game.RunEngine
 
 enum class Phase(val duration: Long = Long.MAX_VALUE) {
     AIM, HIT(650), MISS(1000),
-    RETRY, REVEAL, CORRECTED(900), DONE
+    RETRY, REVEAL, CORRECTED(900), GAME_OVER(1500), DONE
 }
 
 class CockpitEngine(val run: RunEngine) {
+    companion object { const val MAX_SHIELDS = 3 }
+
     var phase = Phase.AIM
         private set
     var fired = 1
@@ -20,10 +22,8 @@ class CockpitEngine(val run: RunEngine) {
     private var since = 0L
     val age get() = elapsed - since
     val missMessage get() = with(run.current) { "Missed! $prompt = $answer" }
-    val shield get() = when (phase) {
-        Phase.RETRY, Phase.REVEAL -> (age / 325).coerceAtMost(6).toInt()
-        else -> 6
-    }
+    var shield = MAX_SHIELDS
+        private set
     private var last: Long? = null
     private var target = 0
     private var pointer: Long? = null
@@ -51,7 +51,19 @@ class CockpitEngine(val run: RunEngine) {
         while (age >= phase.duration) {
             val next = when (phase) {
                 Phase.HIT, Phase.CORRECTED -> if (run.advance()) Phase.DONE else Phase.AIM
-                Phase.MISS -> if (run.canRetry) Phase.RETRY else Phase.REVEAL
+                Phase.MISS -> {
+                    shield--
+                    when {
+                        shield == 0 -> Phase.GAME_OVER
+                        run.canRetry -> Phase.RETRY
+                        else -> Phase.REVEAL
+                    }
+                }
+                Phase.GAME_OVER -> {
+                    run.restart()
+                    shield = MAX_SHIELDS
+                    Phase.AIM
+                }
                 else -> return
             }
             enter(next, since + phase.duration)

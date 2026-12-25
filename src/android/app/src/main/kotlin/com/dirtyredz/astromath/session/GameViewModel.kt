@@ -19,7 +19,6 @@ class GameViewModel(
     private val now: () -> Long = SystemClock::elapsedRealtime,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
-    private val music: MusicPlayer = PatrolPlayer(scope),
 ) : ViewModel(scope) {
     private val audio = GameAudio()
     private var foreground = false
@@ -45,33 +44,22 @@ class GameViewModel(
         }
     }
 
-    private fun navigate(destination: Screen) {
-        screen = destination
-        syncMusic()
-    }
-
-    private fun syncMusic() {
-        music.setPlaying(foreground && cadet.music && (screen == Screen.HUB || screen == Screen.FLIGHT))
-    }
-
     fun configure(value: Cadet) {
         cadet = value
         store.save(value)
         audio.enabled = foreground && !value.muted
-        syncMusic()
     }
 
     fun visibility(active: Boolean) {
         foreground = active
         audio.enabled = active && !cadet.muted
-        syncMusic()
         if (screen == Screen.FLIGHT) {
             if (active) flight.resume(now()) else flight.pause()
         }
     }
 
-    fun locker() { navigate(Screen.LOCKER) }
-    fun hub() { navigate(Screen.HUB) }
+    fun locker() { screen = Screen.LOCKER }
+    fun hub() { screen = Screen.HUB }
 
     fun start() {
         flight = CockpitEngine(RunEngine(ProblemGenerator().patrol(cadet.grade)))
@@ -82,11 +70,11 @@ class GameViewModel(
 
     fun pause() {
         flight.pause()
-        navigate(Screen.PAUSE)
+        screen = Screen.PAUSE
     }
 
     fun resume() {
-        navigate(Screen.FLIGHT)
+        screen = Screen.FLIGHT
         if (foreground) flight.resume(now())
     }
 
@@ -100,30 +88,29 @@ class GameViewModel(
         when (phase) {
             Phase.HIT, Phase.CORRECTED -> audio.play(Cue.BOLT)
             Phase.MISS -> audio.play(Cue.MISS)
-            Phase.RETRY, Phase.REVEAL -> audio.play(Cue.KNOCK)
+            Phase.RETRY, Phase.REVEAL, Phase.GAME_OVER -> audio.play(Cue.KNOCK)
             Phase.DONE -> save()
             Phase.AIM -> Unit
         }
     }
 
     fun save() {
-        navigate(Screen.SAVING)
+        screen = Screen.SAVING
         val grade = cadet.grade
         val score = flight.run.score
         viewModelScope.launch {
             val best = withContext(io) { store.complete(grade, score) }
             if (best == null) {
-                navigate(Screen.FAILED)
+                screen = Screen.FAILED
                 return@launch
             }
             records[grade] = best
-            navigate(Screen.RESULTS)
+            screen = Screen.RESULTS
             audio.play(Cue.COMPLETE)
         }
     }
 
     override fun onCleared() {
-        music.close()
         audio.release()
         store.close()
     }

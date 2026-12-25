@@ -24,7 +24,6 @@ internal fun readCadet(saved: Map<String, *>) = Cadet(
     skin = saved["skin"] as? Int ?: 1,
     hearts = saved["emoji"] == true,
     muted = saved["muted"] == true,
-    music = saved["music"] != false,
     reduced = saved["reduced"] == true,
 )
 
@@ -37,7 +36,7 @@ class GameDatabase(context: Context) : SQLiteOpenHelper(context, "patrol.db", nu
         prefs.edit().putInt("grade", c.grade).putInt("style", c.style)
             .putInt("hair", c.hair).putInt("skin", c.skin)
             .putBoolean("emoji", c.hearts).putBoolean("muted", c.muted)
-            .putBoolean("music", c.music).putBoolean("reduced", c.reduced).apply()
+            .putBoolean("reduced", c.reduced).apply()
     }
 
     override fun onCreate(db: SQLiteDatabase) {
