@@ -6,17 +6,31 @@ import test from "node:test";
 const app = (name) => readFileSync(new URL(name, import.meta.url));
 const gradle = app("build.gradle.kts").toString();
 
-test("debug updates advance beyond 0.1.2", () => {
+test("release updates advance beyond 0.1.3", () => {
   const version = app("version.properties").toString();
   const code = Number(/^versionCode=(\d+)$/m.exec(version)?.[1]);
   assert.ok(
-    Number.isSafeInteger(code) && code > 3,
-    "versionCode must exceed 3",
+    Number.isSafeInteger(code) && code > 4,
+    "versionCode must exceed 4",
   );
   assert.match(
     gradle,
     /versionCode = appVersion\.getProperty\("versionCode"\)\.toInt\(\)/,
   );
+});
+
+test("API 28 releases keep the published package and debug installs separately", () => {
+  assert.match(gradle, /^\s*minSdk = 28\s*$/m);
+  const base = /applicationId = "([^"]+)"/.exec(gradle)[1];
+  for (const [variant, expected] of [
+    ["release", "com.dirtyredz.astromath.debug"],
+    ["debug", "com.dirtyredz.astromath.dev"],
+  ]) {
+    const block = new RegExp(variant + "\\s*\\{([^}]*)\\}").exec(gradle)[1];
+    const suffix = /applicationIdSuffix = "([^"]+)"/.exec(block)[1];
+    assert.equal(base + suffix, expected);
+    if (variant === "release") assert.doesNotMatch(block, /signingConfig/);
+  }
 });
 
 test("debug builds use the shared project signer", () => {

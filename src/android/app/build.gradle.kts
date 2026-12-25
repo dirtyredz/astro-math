@@ -14,7 +14,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "com.dirtyredz.astromath"
-        minSdk = 26
+        minSdk = 28
         targetSdk = 36
         versionCode = appVersion.getProperty("versionCode").toInt()
         versionName = appVersion.getProperty("versionName")
@@ -30,8 +30,11 @@ android {
     }
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = ".dev"
             signingConfig = signingConfigs.getByName("debug")
+        }
+        release {
+            applicationIdSuffix = ".debug"
         }
     }
     buildFeatures {

@@ -39,6 +39,7 @@ function Invoke-Case([string]$Title, [string]$Script, [string[]]$Arguments, [int
   else { Write-Host "PASS: $Title" -ForegroundColor Green }
 }
 
+Invoke-Case 'signing -DryRun' 'provision-signing.ps1' @('-DryRun') 0 'OK'
 Invoke-Case 'example -DryRun' 'example-owner-step.ps1' @('-DryRun') 0 'OK'
 Invoke-Case 'example executes git --version' 'example-owner-step.ps1' @() 0 'OK'
 Invoke-Case 'example reports a missing tool as exit 1' 'example-owner-step.ps1' @('-Tool', 'no-such-tool-xyz') 1 'FAILED'

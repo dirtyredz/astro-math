@@ -20,6 +20,20 @@
   maximum per grade in a transaction on an IO dispatcher. A failed save offers a retry.
   Only completed scores persist across process death.
 
+## Android releases
+
+On a `v*` tag push, the Windows `astro-math-ci` runner checks the tag, main ancestry and
+version, runs fastCheck and builds an unsigned APK. The Actions artifact and GitHub draft
+carry the same APK and run-specific provenance. The runner receives no signing key.
+
+After reviewing the tagged publisher and successful run, the supervisor invokes
+`sign_android_release_profile` with `profile=astro-math`, the tag and numeric `runId`.
+The publisher matches the draft to the run, checks previous signed versions, aligns and
+signs with v3, checks the active signer and predecessor, and verifies downloaded outputs
+before removing unsigned inputs. Retry the same run after an interrupted asset replacement.
+
+## Product direction
+
 The [action plan](plans/astro-math-action.md) supersedes the original garden design.
 Later slices use Star Sling's shared Worker and D1 service for accounts, family boards and World.
 

@@ -8,7 +8,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:unused": "knip",
-    "test": "node --test src/script-run/script-run.test.mjs src/android/app/packaging.test.mjs"
+    "test": "node --test src/script-run/script-run.test.mjs src/android/app/packaging.test.mjs tests/releases/*.test.mjs"
   },
   "devDependencies": {
     "knip": "6.45.1",

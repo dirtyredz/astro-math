@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-25 - Preserve family installs through v3 rotation
+
+Keep `com.dirtyredz.astromath.debug` permanently for releases so Android can update the
+existing installation and retain its data. Raise minSdk to 28 for v3 rotation and isolate
+development builds under `.dev`. API 26 and 27 cannot follow this migration.
+
+The owner chose a dedicated self-hosted Windows runner for unsigned builds on reviewed
+release tags. Keep fork workflow approval enabled and restrict tag creation to trusted
+maintainers. A persistent runner can be compromised by untrusted workflow code even with
+a tag filter. Never approve untrusted jobs on it. Signing stays with the vault broker.
+
 ## 2026-12-25 - Follow the Star Sling pattern
 
 **Why:** Owner ask: same pattern for the board, accounts, family boards and worldwide scoreboard.
