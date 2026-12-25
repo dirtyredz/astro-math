@@ -1,13 +1,13 @@
 # Astro Math (working title)
 
-Portrait-first kids' math arcade game. Nothing is built yet; a native Android app and a Cloudflare
-Worker + D1 server are planned, following `~/projects/star-sling`.
+Math Hyperdrive is a portrait-first kids' math arcade game. S1 is an offline native Android app.
+Later slices will use Star Sling's shared Worker and D1 service.
 See `STRUCTURE.md`, `docs/`. Work items: Docket (`dk`); the rules are in `AGENTS.md`:
 
 @AGENTS.md
 
 - Original game: nothing from Math Blaster.
-- Nothing is built before the owner approves the plan and mockups.
+- The approval under Chosen scope in docs/plans/astro-math-action.md covers S1.
 
 ## Fast gate
 
@@ -26,3 +26,7 @@ dk check
 Add typecheck (and `typescript`) with the first TypeScript file.
 
 knip ignores unused exports in `script-run.mjs` only: it is a verbatim template copy whose API is wider than this repo uses.
+
+Android checks run on ANU only. Use `anu_sync`, await success with `anu_job`, then submit
+`fastCheck` and `androidDebug` serially with `anu_run`. Check revision, reports and APK.
+Never run Gradle, an emulator or windowed tests on Valhalla.

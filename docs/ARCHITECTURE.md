@@ -1,13 +1,17 @@
 # Architecture
 
-Nothing is built yet. This is the intended shape; the design lives in
-[plans/astro-math-mvp.md](plans/astro-math-mvp.md) and needs owner approval.
+## Offline Android client
 
-- **Client (planned):** native Android app, portrait-first, for phones and the family wall board.
-- **Server (planned):** Cloudflare Worker with D1, for accounts, private family boards and a
-  worldwide leaderboard.
-- **Pattern to follow:** the sibling project Star Sling (`~/projects/star-sling`).
+- MainActivity hosts MathApp. GameViewModel routes the hub, locker, flight, pause, save and results.
+  The resumed lifecycle gates input, elapsed time and synthesized AudioTrack cues.
+- ProblemGenerator creates six distinct prompts by grade. RunEngine owns answers and points.
+  CockpitEngine owns gestures, deadlines and phase transitions. Compose Canvas draws the flight
+  using the same clock and projected lanes as the grip.
+- The single cadet and settings live in private preferences. GameDatabase updates the SQLite
+  maximum per grade in a transaction on an IO dispatcher. A failed save offers a retry.
+  Only completed scores persist across process death.
 
-Data model, flows and interfaces: not designed here yet.
+The [action plan](plans/astro-math-action.md) supersedes the original garden design.
+Later slices use Star Sling's shared Worker and D1 service for accounts, family boards and World.
 
 _Living doc - refresh with /project-docs when it drifts._

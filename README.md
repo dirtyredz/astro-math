@@ -1,11 +1,9 @@
-# Astro Math (working title)
+# Math Hyperdrive
 
 An original math arcade game for kids, built portrait-first for the family wall board and phones.
 
-**Status:** planning. Nothing is built yet.
-
-Planned: a native Android app and a Cloudflare Worker + D1 server following the Star Sling pattern,
-with accounts, private family boards and a worldwide leaderboard. The final name is not chosen.
+The [first Android slice](docs/FEATURES.md) includes the ship hub, one local cadet and Sum Patrol.
+Android build and physical phone validation are pending. Accounts, family boards and World are later slices.
 
 ## Tooling
 
