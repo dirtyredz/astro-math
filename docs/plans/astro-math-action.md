@@ -10,6 +10,18 @@
 | 4 | "and having accounts" — owner, same brief | S5, S7 | Recover actual players and progress on a clean phone and revoke the original installation. | kept |
 | 5 | "family boards" — owner, same brief | S5–S7 | Exchange earned scores between installations on the occupied family board and exercise shared membership powers. | kept |
 | 6 | "and world wide scoreboard." — owner, same brief | S5, S7–S9 | Eligible players from separate households compare accepted scores. Verify that restricted installations cannot read or submit them. | kept |
+| 7 | "Also i want it to be a modern math blasters so millenial patents will get some nostalgia out of it" — owner, 2026-12-25 ~1:25 PM CT, relayed by Skippy | S1–S3 | A millennial parent in the family plays it and says it feels like the 90s edutainment space games, while the review finds nothing copied from any one of them. | kept |
+
+## Space theme and nostalgia (wins over the underwater theme below)
+
+Owner direction of 1:25 PM CT. Mechanics, lanes, scoring, teaching, slices and validation below are unchanged; only the skin and tone change.
+
+- **Fiction.** A young space cadet flies a small rounded skiff with a cheeky robot sidekick (a dented, kettle-shaped drone, original design). Scrap-pirate robots have stolen a star station's power. Their winch drones lower numbered cargo pods; a correct shot cracks a pod and its iron core drops down the lane to dodge. The boss is a two-clawed salvage rig. Restored power lights up the station.
+- **Mapping.** Ray → cadet skiff; crabs → pirate robots; diving bells → cargo pods; shells → iron cores; reef and city → star station; bubbles → sparks; slow-current bubble → time-warp field.
+- **Art nostalgia cues (genre and era only).** Mission briefing framing with cadet rank and mission numbers; chunky bevelled UI buttons; pixel-font score readout and light CRT scanline accents on title and results only; neon starfields and parallax planets mixed with clean modern vector characters. Numerals stay crisp.
+- **Sound nostalgia cues.** Original chiptune-flavoured synth effects and jingles, a "mission complete" fanfare, short robot chirps for the sidekick (no voice acting). Optional music later.
+- **Not allowed.** Math Blaster's name, characters or lookalikes, art, music, level layouts, UI layout, or marketing that names it.
+- **Names.** The three underwater names below are withdrawn. Space-themed names are being checked against Google Play, the web and obvious US trademarks.
 
 ## Goal
 
