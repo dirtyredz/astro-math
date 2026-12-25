@@ -24,9 +24,10 @@ const steel = '#535da9',
   shell = 'url(#shell)',
   brass = 'url(#brass)'
 const sides = (body) => body + '<g transform="translate(412 0) scale(-1 1)">' + body + '</g>'
-function canopy(h) {
+export function canopy(h, trails = '') {
   return (
     sky(h) +
+    trails +
     sides(
       path(`M0 0H166L104 55L39 99L16 173V${h - 312}L65 ${h - 242}H0Z`, glass, ink, 6) +
         line('M0 128L26 86L91 43L117 0', steel, 14) +
@@ -37,7 +38,7 @@ function canopy(h) {
     )
   )
 }
-function rock(x, y, s, r = 0) {
+export function rock(x, y, s, r = 0) {
   return group(
     x,
     y,
@@ -63,7 +64,9 @@ const sight = (x, y, s, c = mint) =>
     s,
     dot(0, 0, 58, 'none', ink, 5) +
       dot(0, 0, 58, 'none', c, 3) +
-      repeat(4, (i) => group(0, 0, 1, line('M0 -70V-46', ink, 8) + line('M0 -70V-46', c, 4), 90 * i)),
+      repeat(4, (i) =>
+        group(0, 0, 1, line('M0 -70V-46', ink, 8) + line('M0 -70V-46', c, 4), 90 * i),
+      ),
   )
 function glove() {
   return (
@@ -77,7 +80,7 @@ function glove() {
     dot(78, 148, 7, gold, ink, 3)
   )
 }
-function dashboard(h, mode, grip) {
+export function dashboard(h, mode, grip, instruments, caption) {
   const hazard = mode === 'hazard',
     miss = mode === 'miss'
   return group(
@@ -93,21 +96,22 @@ function dashboard(h, mode, grip) {
             box(7 + 18 * i, 98 - 3 * i, 12, 10, i === 1 ? gold : mint, 3, ink, 2),
           ),
       ) +
-      box(122, 0, 168, 75, ink, 14, steel, 3) +
-      txt(206, 19, 'S C O R E', 13, soft) +
-      pixel(146, 25, ['hit', 'hazard'].includes(mode) ? 30 : 20, 8) +
-      [mint, gold]
-        .map((c, i) =>
-          group(
-            61 + i * 290,
-            0,
-            1,
-            txt(0, 32, i ? 'FUEL' : 'SHIELD', 14, c) +
-              box(-47, 40, 94, 27, ink, 8, steel, 2) +
-              repeat(5, (j) => box(-41 + j * 17, 45, 14, 17, j < (i ? 3 : 5) ? c : steel, 3)),
-          ),
-        )
-        .join('') +
+      (instruments ??
+        box(122, 0, 168, 75, ink, 14, steel, 3) +
+          txt(206, 19, 'S C O R E', 13, soft) +
+          pixel(146, 25, ['hit', 'hazard'].includes(mode) ? 30 : 20, 8) +
+          [mint, gold]
+            .map((c, i) =>
+              group(
+                61 + i * 290,
+                0,
+                1,
+                txt(0, 32, i ? 'FUEL' : 'SHIELD', 14, c) +
+                  box(-47, 40, 94, 27, ink, 8, steel, 2) +
+                  repeat(5, (j) => box(-41 + j * 17, 45, 14, 17, j < (i ? 3 : 5) ? c : steel, 3)),
+              ),
+            )
+            .join('')) +
       dot(206, 173, 80, ink, steel, 6) +
       dot(206, 173, 61, glass, mint, 3) +
       (grip >= 0
@@ -124,9 +128,14 @@ function dashboard(h, mode, grip) {
       txt(
         206,
         221,
-        grip >= 0
-          ? 'Tap an answer to fire'
-          : miss ? 'Try again  ↻' : hazard ? 'Hold to shield' : 'Drag to aim  •  Release to fire',
+        caption ??
+          (grip >= 0
+            ? 'Tap an answer to fire'
+            : miss
+              ? 'Try again  ↻'
+              : hazard
+                ? 'Hold to shield'
+                : 'Drag to aim  •  Release to fire'),
         18,
         ink,
       ),
