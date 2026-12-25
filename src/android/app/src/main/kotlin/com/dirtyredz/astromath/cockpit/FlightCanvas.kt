@@ -68,7 +68,7 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
             if (!reduced && f.age < 500) {
                 shieldHit(f, 1f, false)
             } else {
-                correction(p, checkNotNull(f.run.wrong), phase == Phase.REVEAL,
+                correction(p, f.run.wrong, phase == Phase.REVEAL,
                     if (reduced) 1f else ((f.age - 500) / 630f).coerceAtMost(1f))
             }
         }

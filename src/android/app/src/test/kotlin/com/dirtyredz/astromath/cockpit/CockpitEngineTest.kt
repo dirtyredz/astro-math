@@ -9,7 +9,7 @@ import org.junit.Test
 class CockpitEngineTest {
     private val engine = CockpitEngine(RunEngine(List(6) {
         Problem(3, Op.ADD, 4, listOf(8, 7, 5))
-    })).apply { resume(0) }
+    }), 1).apply { resume(0) }
 
     @Test fun perfectPatrol() = with(engine) {
         repeat(6) {
@@ -59,10 +59,11 @@ class CockpitEngineTest {
         repeat(3) {
             down(1, 0)
             up(1)
-            tick(elapsed + 1000)
+            tick(elapsed + if (it == 2) 3000L else 1000L)
             proceed()
         }
         assertEquals(Phase.GAME_OVER, phase)
+        assertEquals(0L, age)
         assertEquals(0, shield)
         assertEquals(2, run.index)
         assertEquals(10, run.score)
@@ -98,7 +99,7 @@ class CockpitEngineTest {
     }
 
     @Test fun boundaryAndStaleGestures() = with(engine) {
-        tick(900000)
+        tick(24_999)
         down(1, 0)
         cancel()
         up(1)
@@ -110,17 +111,55 @@ class CockpitEngineTest {
         assertEquals(Phase.AIM, phase)
         up(2)
         up(2)
-        tick(900649)
+        tick(25_648)
         assertEquals(Phase.HIT, phase)
         pause()
-        tick(990000)
+        tick(99_000)
         resume(990000)
         down(4, 2)
-        tick(990001)
+        tick(99_001)
         up(4)
         assertEquals(Phase.AIM, phase)
         assertEquals(1, run.index)
         assertEquals(10, run.score)
+    }
+
+    @Test fun expiryCancelsReleaseAndRetryHasFullTime() = with(engine) {
+        for (grade in 0..5) assertEquals(25_000L, approachDuration(grade))
+        tick(24_999)
+        down(1, 1)
+        tick(25_000)
+        up(1)
+        tick(25_000)
+        assertEquals(Phase.RETRY, phase)
+        assertEquals(2, shield)
+        assertNull(run.wrong)
+        assertEquals("Time’s up! 3 + 4 = 7", missMessage)
+        proceed()
+        up(1)
+        tick(49_999)
+        assertEquals(Phase.AIM, phase)
+        down(2, 1)
+        up(2)
+        assertEquals(Phase.CORRECTED, phase)
+        assertEquals(0, run.score)
+        tick(100_000)
+        assertEquals(Phase.AIM, phase)
+        assertEquals(0L, age)
+        assertEquals(2, shield)
+    }
+
+    @Test fun wrongThenTimeoutRevealsWithoutGuessing() = with(engine) {
+        down(1, 2)
+        up(1)
+        tick(1000)
+        proceed()
+        tick(26_000)
+        assertEquals(Phase.REVEAL, phase)
+        assertNull(run.wrong)
+        assertEquals(1, shield)
+        proceed()
+        assertEquals(1, run.index)
     }
 
     @Test fun targetsFollowProjectionAndHaveRoomForFingerPads() {
