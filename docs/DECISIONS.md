@@ -23,9 +23,10 @@ and use small, single-colour emoji eyes. Other sidekicks and accessories wait fo
 
 ## 2026-12-25 - S1 cockpit
 
-Phone playtests led to direct taps on numbers. A second obstacle after a correct shot
-confused the player, so a correct shot advances immediately after the burst. Arithmetic is untimed.
-Only first answers score. A wrong tap sends an asteroid from the selected pod.
+The owner approved the [asteroid approach](plans/astro-math-approach.md#chosen-scope)
+after phone playtests. Each attempt now lasts 25 active seconds across K–5. A wrong tap
+or timeout costs a shield. A single correct shot sends fragments into the other two
+asteroids so the player clears the field without a separate dodge. Only first answers score.
 The v0.1.1 playtest supersedes the action plan's recharge and music rules. Three impacts
 restart the patrol. Keep sound effects and leave background music for a later design.
 Compose Canvas provides the pseudo-3D flight view. Profile the

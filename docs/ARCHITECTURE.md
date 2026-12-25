@@ -6,10 +6,14 @@
   The resumed lifecycle gates input, elapsed time and synthesized AudioTrack cues.
   The Sound switch controls effects in both the locker and pause menu.
 - ProblemGenerator creates six distinct prompts by grade. RunEngine owns answers and points.
-  CockpitEngine owns gestures, deadlines and phase transitions. Drawing and hit testing share
-  the projected pod positions. Correct shots advance after the burst. On a miss an asteroid
-  travels from the selected pod to the shield over one second. CockpitEngine deducts one
-  shield on impact. With shields left, RunEngine determines whether to retry or continue.
+  RunEngine tracks a missed attempt separately from the optional wrong number.
+  CockpitEngine times each approach by grade on the resumed clock. A release first ticks
+  the clock, so expiry wins a tie. FlightGeometry projects the same numbered asteroids
+  for drawing and touch. A correct shot freezes the field for the beam, fragments and
+  simultaneous bursts. Score and energy update on screen with the bursts.
+  A wrong shot takes one second to arrive. Expiry hits immediately. Both cost one shield
+  and lead to retry or reveal while shields remain. Each tick changes timed phase at most
+  once and starts the next phase at age zero.
   The third impact enters GAME_OVER for 1.5 seconds, then resets RunEngine on the same
   question list and restores three shields. Only DONE triggers a save.
 - The single cadet and settings live in private preferences. GameDatabase updates the SQLite

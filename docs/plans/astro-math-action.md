@@ -127,6 +127,13 @@ Canvas keeps the app small and the game logic testable. It limits camera freedom
 
 ## Chosen scope
 
+**S1 update.** The [approved asteroid approach](astro-math-approach.md#chosen-scope)
+supersedes earlier descriptions here, including the playtest notes below. The equation
+moves to the dashboard and the score to the upper left. A 25-second active approach
+replaces indefinite hover. One correct shot clears all three rocks through fragments.
+Wrong taps and timeouts cost a shield. Shields never recharge. Sound controls effects
+only. Background music and the Music switch are out of S1.
+
 **Playtest change (row 23).** The dodge is removed from S1. The answer pods are the asteroids to stop. Only misses hit the shield. Six first hits earn 60 points.
 
 **Playtest changes (rows 20-22, win over every drag-to-aim or release-to-fire description below):** tap a number to fire at it; progress is a small chip to the side; Sound, Music and Motion are clear ON/OFF switches; original background music in the hub and Sum Patrol.
