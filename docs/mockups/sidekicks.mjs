@@ -30,29 +30,15 @@ const cheeks = mirror(line('M19 8h5', '#ff829b', 4))
 const spark = (x, y, s, c = ice) =>
   group(x, y, s, path('M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9', c))
 
-function suit(fabric, trim, badge) {
-  return (
-    mirror(
-      shape('M5 44L17 43L19 58L6 60Z', fabric) +
-        shape('M4 56Q20 48 25 60Q29 68 5 66Z', trim) +
-        line('M10 62h10', ice, 2) +
-        shape('M11 29Q25 26 34 41L25 47L10 41Z', fabric) +
-        shape('M26 40Q35 32 39 43Q42 53 30 52Q18 52 22 43Z', trim) +
-        line('M26 42l3 2', ink, 2),
-    ) +
-    shape('M-13 19Q-26 44 -15 52Q0 58 15 52Q26 44 13 19Z', fabric) +
-    box(-11, 32, 22, 18, trim, 8, ink, 2) +
-    badge
-  )
-}
-
 const concepts = [
   [
     'Zip',
     'A scarf for the solar wind',
     orange,
     mirror(
-      shape('M10 -13Q22 -39 39 -40L32 -10Z', orange) + path('M22 -15L34 -32L29 -12Z', '#84325d'),
+      shape('M10 -13Q22 -39 39 -40L32 -10Z', orange) +
+        path('M22 -15L34 -32L29 -12Z', '#84325d') +
+        shape('M5 23Q35 16 37 34Q24 42 9 33Z', sun),
     ) +
       shape('M5 23Q34 5 48 14L40 19L45 27Q31 21 17 32Z', hot) +
       shape(
@@ -65,15 +51,21 @@ const concepts = [
       line('M-7 12Q-4 16 0 11Q4 16 7 12', ink, 2) +
       shape('M-22 21Q0 30 22 21L20 31Q0 40 -20 31Z', hot) +
       dot(0, 30, 6, gold, ink, 2) +
-      spark(0, 30, 0.55),
+      spark(0, 30, 0.55) +
+      mirror(
+        shape('M30 29Q28 22 33 23L36 26Q46 22 45 32Q43 41 34 37Q27 35 30 29Z', shell) +
+          line('M36 26l-1 3', ink, 2) +
+          shape('M6 45Q6 35 14 36Q22 36 24 45Q25 51 10 49Q5 49 6 45Z', shell) +
+          line('M17 48v-3', ink, 2),
+      ),
   ],
   [
     'Ripple',
     'A kite from the star sea',
     aqua,
-    line('M15 53C42 73 54 43 45 15', ink, 6) +
-      line('M15 53C42 73 54 43 45 15', mint, 2) +
-      spark(45, 15, 1, gold) +
+    line('M-2 17C3 52 41 39 38 17', ink, 6) +
+      line('M-2 17C3 52 41 39 38 17', mint, 2) +
+      spark(38, 17, 1, gold) +
       shape(
         'M0 -23C23 -24 34 -10 49 -32Q50 -3 29 11L7 27H-7L-29 11Q-50 -3 -49 -32C-34 -10 -23 -24 0 -23',
         aqua,
@@ -92,7 +84,11 @@ const concepts = [
     'Purl',
     'A pocketful of yarn',
     rose,
-    mirror(shape('M7 -8C1 -50 29 -58 25 -31L21 -9Z', rose) + line('M15 -19L19 -35', '#ffd5f8', 5)) +
+    mirror(
+      shape('M7 -8C1 -50 29 -58 25 -31L21 -9Z', rose) +
+        line('M15 -19L19 -35', '#ffd5f8', 5) +
+        dot(16, 33, 11, '#bb86ff', ink, 3),
+    ) +
       shape('M-34 6C-34 -34 34 -34 34 6Q34 33 0 30Q-34 33 -34 6', rose) +
       mirror(
         line('M4 -14l4 3 4 -4M21 -6l4 3 2 -4', '#ffcffb', 2) +
@@ -124,7 +120,7 @@ const concepts = [
       group(0, 1, 1, grin) +
       group(0, 0, 1, line('M-51 0a51 12 0 0 0 102 0', '#ffafde', 4), -26) +
       dot(39, -12, 9, sun, ink, 2) +
-      spark(-39, 18, 1.1) +
+      spark(-29, 27, 1.1) +
       spark(31, -31, 0.7),
   ],
   [
@@ -134,6 +130,9 @@ const concepts = [
     shape('M0 -6Q-36 -4 -40 -33Q-5 -39 0 -6', '#75cb40') +
       shape('M-1 -4Q-4 -41 34 -42Q37 -9 -1 -4', '#c5f757') +
       line('M-27 -26L0 -7L23 -33', '#378357', 3) +
+      mirror(
+        shape('M22 10Q48 -8 41 8Q35 21 22 22Z', '#97ed67') + dot(14, 33, 9, '#733651', ink, 2),
+      ) +
       shape('M-29 0H29L24 27Q0 42 -24 27Z', orange) +
       box(-33, -9, 66, 13, '#ffac64', 5, ink, 3) +
       line('M-24 -3h12', ice, 3) +
@@ -164,11 +163,11 @@ const concepts = [
     'Nimbus',
     'A very small thunderstorm',
     shell,
-
-    shape(
-      'M-26 22C-53 21 -51 -10 -30 -10Q-30 -29 -14 -25C-4 -49 28 -35 25 -14C52 -15 53 23 27 22Q15 32 3 21Q-15 34 -26 22',
-      shell,
-    ) +
+    shape('M-6 11L-18 36L-3 33L-9 48L19 23L6 25L16 9Z', sun) +
+      shape(
+        'M-26 22C-53 21 -51 -10 -30 -10Q-30 -29 -14 -25C-4 -49 28 -35 25 -14C52 -15 53 23 27 22Q15 32 3 21Q-15 34 -26 22',
+        shell,
+      ) +
       line('M-6 -22Q1 -32 10 -26', ice, 4) +
       mirror(line('M9 -1Q15 -13 21 -1', ink, 4) + spark(32, 32, 0.65, mint)) +
       cheeks +
@@ -187,21 +186,13 @@ const concepts = [
       box(-28, -12, 56, 34, ink, 13) +
       mirror(line('M8 4l6 -6 6 6', mint, 4)) +
       line('M-4 12Q0 17 4 12', hot, 3) +
-      line('M-8 -21h16', hot, 5),
+      line('M-8 -21h16', hot, 5) +
+      mirror(line('M9 37h7M24 32h3', mint, 3)) +
+      line('M0 37v6', gold, 3),
   ],
 ]
-const suits = [
-  suit(orange, shell, spark(0, 41, 0.8, orange)),
-  suit(aqua, shell, line('M-7 42q3 -6 7 0t7 0', '#2a6cda', 3)),
-  suit(rose, '#ffc6ef', line('M-4 38l8 7m0 -7l-8 7', ink, 2)),
-  suit('#5354db', mint, dot(0, 41, 5, sun, ink, 2)),
-  suit('#65ba48', '#c5f757', path('M0 47Q-15 34 0 39Q15 34 0 47', '#257958')),
-  suit(rose, sun, shape('M0 36L6 41L0 47L-6 41Z', hot)),
-  suit(shell, aqua, shape('M-3 31L-9 43H-2L-5 51L10 38H3L7 31Z', sun)),
-  suit(shell, aqua, box(-11, 32, 22, 18, ink, 8) + line('M-6 40v3M0 36v10M6 38v6', mint, 3)),
-]
 export function companion(i) {
-  return group(0, -10, 0.86, suits[i] + concepts[i][3])
+  return concepts[i][3]
 }
 export const names = concepts.map(([name]) => name)
 export const tempoDef =
@@ -230,7 +221,7 @@ export function sheet(index) {
             dot(0, -19, 72, 'url(#cloud)') +
             spark(-63, -58, 0.6, color) +
             spark(64, 19, 0.7) +
-            group(0, -19, 1.39, companion(i)) +
+            group(0, -17, 1.39, companion(i)) +
             txt(0, 79, i + 1 + '  ' + name, 21, ice),
         )
       })
