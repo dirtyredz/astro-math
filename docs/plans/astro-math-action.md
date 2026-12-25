@@ -14,6 +14,9 @@
 | 8 | "There were levels designed for being on the moon aswell" — owner, 2026-12-25 ~1:27 PM CT, relayed by Skippy | S2b | A family member plays a moon-surface level that controls differently from the flight levels and completes it on the phone and the board. | kept |
 | 9 | "Keep hyperdrive for now" — owner, 2026-12-25 ~1:37 PM CT, relayed by Skippy | S1 | The installed app and the mockups show "Math Hyperdrive". | kept |
 | 10 | "Graphics look good but we're missing the mark on some of the originalty. Able to choose different style games and playing from inside a ship" — owner, 2026-12-25 ~1:45 PM CT, relayed by the supervisor | S1–S3 | A family member enters the ship, chooses and plays each of five distinct games, returns to the hub and pilots the shooter through a first-person cockpit. The owner reviews the experience on both devices. | kept |
+| 11 | "Some ability to chose the style of hair and eye color and skin color or emoji eyes for the face." — owner, Mailbox answer 2026-12-25 1:59 PM CT | S2 (mockup now) | A family member builds their own cadet (hair style, eye colour, skin colour, or emoji eyes), sees it in the hub and cockpit, and it survives a restart. | kept |
+| 12 | "the yellow thing that looks like a flying robot looks like trash lets get some mockups of that individual item," — owner, same answer | mockup now; art in S1 once picked | The owner picks a new sidekick from several standalone options. | kept |
+| 13 | "use grades" — owner, same answer (to "Kids' ages or grades (sets the starting math)") | S2 | Each player picks a school grade and the starting math matches it. | kept |
 
 ## Goal
 
@@ -114,6 +117,8 @@ Use one resumed elapsed-time clock for simulation, projection, input and impacts
 Canvas keeps the app small and the game logic testable. It limits camera freedom, which this design does not require. Stay with Canvas unless the physical-device check fails after profiling and optimization. Only then evaluate a 3D engine.
 
 ## Chosen scope
+
+**Owner approval (2026-12-25 1:59 PM CT, Mailbox): "Approve with changes".** S1 may be built. The kettle sidekick is rejected: S1 ships without a sidekick until the owner picks a replacement, and its drawing stays in one file so it can be added. Cadet customization (row 11) and grade choice (row 13) arrive with players in S2; S1 stays addition within 10.
 
 **S1 is a tiny, local-only ship hub and cockpit shooter on one phone.** One guest, one ship interior, one cockpit view, three answer targets, six addition questions within 10, one asteroid pattern, correction, results, replay and a saved best. No accounts, networking, player management, other playable games, boss, power-ups or wall implementation.
 
