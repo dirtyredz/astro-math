@@ -30,7 +30,7 @@ class GameViewModelTest {
         val vm = session()
         vm.visibility(true)
         vm.locker()
-        val pilot = Cadet(5, 2, 3, 1, 3, emoji = true, muted = true, reduced = true)
+        val pilot = Cadet(5, 2, 3, 3, hearts = true, muted = true, reduced = true)
         vm.configure(pilot)
         vm.hub()
         assertEquals(Screen.HUB, vm.screen)

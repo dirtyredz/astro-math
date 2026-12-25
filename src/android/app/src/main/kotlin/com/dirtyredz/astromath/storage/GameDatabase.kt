@@ -12,19 +12,25 @@ interface GuestStore : AutoCloseable {
     fun complete(grade: Int, score: Int): Int
 }
 
+internal fun readCadet(saved: Map<String, *>) = Cadet(
+    grade = saved["grade"] as? Int ?: 1,
+    style = saved["style"] as? Int ?: 0,
+    hair = saved["hair"] as? Int ?: 0,
+    skin = saved["skin"] as? Int ?: 1,
+    hearts = saved["emoji"] == true,
+    muted = saved["muted"] == true,
+    reduced = saved["reduced"] == true,
+)
+
 class GameDatabase(context: Context) : SQLiteOpenHelper(context, "patrol.db", null, 1), GuestStore {
     private val prefs = context.getSharedPreferences("cadet", Context.MODE_PRIVATE)
 
-    override fun cadet() = with(prefs) {
-        Cadet(getInt("grade", 1), getInt("style", 0), getInt("hair", 0),
-            getInt("eyes", 0), getInt("skin", 1), getBoolean("emoji", false),
-            getBoolean("muted", false), getBoolean("reduced", false))
-    }
+    override fun cadet() = readCadet(prefs.all)
 
     override fun save(c: Cadet) {
         prefs.edit().putInt("grade", c.grade).putInt("style", c.style)
-            .putInt("hair", c.hair).putInt("eyes", c.eyes).putInt("skin", c.skin)
-            .putBoolean("emoji", c.emoji).putBoolean("muted", c.muted)
+            .putInt("hair", c.hair).putInt("skin", c.skin)
+            .putBoolean("emoji", c.hearts).putBoolean("muted", c.muted)
             .putBoolean("reduced", c.reduced).apply()
     }
 

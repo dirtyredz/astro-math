@@ -35,10 +35,7 @@ fun Locker(vm: GameViewModel) {
             Options("Skin tone", listOf("Light", "Tan", "Brown", "Deep"), p.skin, skinColors) {
                 vm.configure(p.copy(skin = it))
             }
-            Options("Eye color", listOf("Brown", "Blue", "Green", "Purple"), p.eyes, eyeColors) {
-                vm.configure(p.copy(eyes = it))
-            }
-            Options("Eyes", listOf("Classic", "Hearts ♥"), if (p.emoji) 1 else 0) { vm.configure(p.copy(emoji = it == 1)) }
+            Options("Eyes", listOf("Dots", "Hearts ♥"), if (p.hearts) 1 else 0) { vm.configure(p.copy(hearts = it == 1)) }
             Options("Sound", listOf("On", "Muted"), if (p.muted) 1 else 0) { vm.configure(p.copy(muted = it == 1)) }
             Options("Motion", listOf("Full", "Reduced"), if (p.reduced) 1 else 0) { vm.configure(p.copy(reduced = it == 1)) }
         }

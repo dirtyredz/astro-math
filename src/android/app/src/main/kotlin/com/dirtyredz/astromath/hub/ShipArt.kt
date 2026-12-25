@@ -5,7 +5,6 @@ import com.dirtyredz.astromath.players.Cadet
 
 val skinColors = intArrayOf(0xffffd5b0.toInt(), 0xffee9863.toInt(), 0xffad6041.toInt(), 0xff673826.toInt())
 val hairColors = intArrayOf(INK, 0xff773820.toInt(), GOLD, 0xffa34cdd.toInt())
-val eyeColors = intArrayOf(0xff492a1b.toInt(), BLUE, 0xff008b64.toInt(), 0xff9036bb.toInt())
 
 fun Art.helmet(p: Cadet) {
     box(-36f, -7f, 72f, 26f, 8f, STEEL, INK)
@@ -15,17 +14,22 @@ fun Art.helmet(p: Cadet) {
     box(-22f, -15f, 44f, 32f, 15f, skinColors[p.skin])
     val hair = hairColors[p.hair]
     when (p.style) {
-        0 -> path("M-23 2Q-25 -19 0 -18Q22 -19 22 -4Q0 -2 -9 -10Q-16 1 -23 2", hair)
-        1 -> repeat(6) { dot(-18f + it * 7, if (it == 0 || it == 5) -8f else -13f, 7f, hair) }
-        else -> path("M-22 -1Q-25 -18 -5 -17L-10 -23L4 -18L14 -22L12 -17Q25 -17 22 4L15 -8H-14Z", hair)
+        0 -> path("M-22 2Q-22 -17 0 -17Q19 -17 22 -5Q0 -2 -9 -10Q-16 1 -22 2Z", hair)
+        1 -> repeat(6) { i ->
+            val y = when (i) {
+                0, 5 -> -7f
+                1, 4 -> -11f
+                else -> -12f
+            }
+            dot(-17.5f + i * 7, y, 6f, hair)
+        }
+        else -> path("M-22 1Q-22 -12 -6 -13L-9 -18L4 -13L12 -17L11 -13Q22 -12 22 2L15 -7H-14Z", hair)
     }
-    for (x in listOf(-10f, 10f)) group(x, 2f) {
-        if (p.emoji) {
-            path("M0 5L-6 -1C-7 -6 -2 -7 0 -4C2 -7 7 -6 6 -1Z", eyeColors[p.eyes])
+    for (x in listOf(-9f, 9f)) group(x, 2f) {
+        if (p.hearts) {
+            path("M0 3.5L-3 -0.1C-5 -3 -1 -5 0 -2C1 -5 5 -3 3 -0.1Z", INK)
         } else {
-            dot(0f, 0f, 5f, ICE)
-            dot(0f, 0f, 4f, eyeColors[p.eyes])
-            dot(-1f, -1f, 1.5f, ICE)
+            box(-2f, -3f, 4f, 6f, 2f, INK)
         }
     }
     path("M-6 8H6Q1 19 -6 8", INK)
