@@ -9,8 +9,8 @@
   A second miss highlights the answer and waits for Continue. The shield recharges without losing a life.
 - View first answers, questions with help and the saved grade best. Replay or return to the ship.
 - Customize the local cadet's grade (K–5), hair style and colour, skin tone and dot or heart eyes.
-- Fly with Tempo, the headphone-wearing robot in the hub and cockpit. Change music and sound effects
-  independently in the locker or pause menu, or reduce motion.
+- Fly with Tempo, the headphone-wearing robot in the hub and cockpit. The locker and pause menu
+  share independent Sound, Music and Motion switches. Motion OFF reduces animation and fixes targets in place.
 
 Planet Catch, Moon Hop, Reactor Repair and Comet Rush are illustrated previews.
 Multi-player, board mode and connected features are planned.

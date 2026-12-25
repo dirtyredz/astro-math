@@ -2,6 +2,8 @@ package com.dirtyredz.astromath
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -17,6 +19,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dirtyredz.astromath.cockpit.*
 import com.dirtyredz.astromath.hub.ShipHub
+import com.dirtyredz.astromath.players.CadetSwitches
 import com.dirtyredz.astromath.players.Locker
 import com.dirtyredz.astromath.results.Results
 import com.dirtyredz.astromath.session.*
@@ -70,7 +73,6 @@ fun BoxWithConstraintsScope.Control(x: Int, y: Int, w: Int, h: Int, name: String
 private fun Menu(vm: GameViewModel) {
     val paused = vm.screen == Screen.PAUSE
     val failed = vm.screen == Screen.FAILED
-    val p = vm.cadet
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Illustration(Modifier.fillMaxSize()) {
             sky()
@@ -80,21 +82,16 @@ private fun Menu(vm: GameViewModel) {
                 failed -> "Couldn't save score"
                 else -> "Saving score…"
             }, 206f, 272f, 33f, GOLD)
-            if (paused) {
-                box(46f, 330f, 154f, 58f, 18f, GLASS, STEEL, bottom = INK)
-                box(212f, 330f, 154f, 58f, 18f, GLASS, STEEL, bottom = INK)
-                label(if (p.muted) "Sound off" else "Sound on", 123f, 359f, 22f, ICE, 142f)
-                label(if (p.music) "Music on" else "Music off", 289f, 359f, 22f, ICE, 142f)
-                button(420f, if (p.reduced) "Reduced motion" else "Full motion")
-                button(530f, "Resume", true)
-            }
+            if (paused) button(530f, "Resume", true)
             if (failed) button(530f, "Retry save", true)
             if (paused || failed) button(625f, if (paused) "Leave patrol" else "Leave without saving")
         }
         if (paused) {
-            Control(46, 330, 154, 58, "Sound, muted ${p.muted}") { vm.configure(p.copy(muted = !p.muted)) }
-            Control(212, 330, 154, 58, "Music, on ${p.music}") { vm.configure(p.copy(music = !p.music)) }
-            Control(46, 420, 320, 58, "Reduced motion ${p.reduced}") { vm.configure(p.copy(reduced = !p.reduced)) }
+            Column(Modifier.align(Alignment.TopCenter).offset(y = maxHeight * (302f / 915f))
+                .size(maxWidth * (320f / 412f), maxHeight * (208f / 915f))
+                .verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.SpaceEvenly) {
+                CadetSwitches(vm.cadet, vm::configure)
+            }
             Control(46, 530, 320, 58, "Resume", vm::resume)
         }
         if (failed) Control(46, 530, 320, 58, "Retry save", vm::save)

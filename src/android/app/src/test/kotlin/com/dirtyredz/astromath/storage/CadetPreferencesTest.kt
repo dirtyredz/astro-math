@@ -5,6 +5,15 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class CadetPreferencesTest {
+    @Test fun motionOffUsesReducedMotionAndLeavesAudioAlone() {
+        val pilot = Cadet(muted = true, music = false)
+        assertEquals(true, pilot.motionOn)
+        assertEquals(pilot.copy(reduced = true), pilot.withMotion(false))
+        val saved = readCadet(mapOf("reduced" to true, "muted" to true, "music" to false))
+        assertEquals(false, saved.motionOn)
+        assertEquals(pilot, saved.withMotion(true))
+    }
+
     @Test fun musicDefaultsOnAndIsIndependentOfEffects() {
         assertEquals(true, readCadet(mapOf("muted" to true)).music)
         assertEquals(Cadet(music = false), readCadet(mapOf("music" to false)))

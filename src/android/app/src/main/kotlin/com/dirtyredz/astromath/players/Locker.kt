@@ -36,9 +36,7 @@ fun Locker(vm: GameViewModel) {
                 vm.configure(p.copy(skin = it))
             }
             Options("Eyes", listOf("Dots", "Hearts ♥"), if (p.hearts) 1 else 0) { vm.configure(p.copy(hearts = it == 1)) }
-            Options("Sound", listOf("On", "Muted"), if (p.muted) 1 else 0) { vm.configure(p.copy(muted = it == 1)) }
-            Options("Music", listOf("On", "Off"), if (p.music) 0 else 1) { vm.configure(p.copy(music = it == 0)) }
-            Options("Motion", listOf("Full", "Reduced"), if (p.reduced) 1 else 0) { vm.configure(p.copy(reduced = it == 1)) }
+            CadetSwitches(p, vm::configure)
         }
         Box(Modifier.padding(vertical = 6.dp).fillMaxWidth().height(56.dp)
             .background(Color(GOLD), RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = vm::hub),
