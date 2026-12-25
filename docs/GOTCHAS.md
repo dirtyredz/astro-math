@@ -9,13 +9,18 @@
   Never carry frame overshoot into a new question or the 1,500 ms game-over interval.
   Six first hits earn 60. Older bests store only totals. Display whole tens capped at 60
   without rewriting records. An old 60 could represent five first hits plus bonuses or six hits.
-- Math Hyperdrive uses provisional ID `com.dirtyredz.astromath` with debug suffix `.debug`.
-  Reconfirm before signed distribution.
-- Android rejects updates signed by a different key. 0.1.0 and 0.1.1 used different debug
-  certificates despite increasing version codes. Moving from either to 0.1.2 requires
-  uninstalling once, losing local saves. Keep the debug ID and project-debug.keystore stable.
-  Anyone can sign with this public key. Only install trusted test builds and never use it
-  for production. See dk-18199fe3 for release migration.
+- Release ID `com.dirtyredz.astromath.debug` preserves 0.1.2 (code 3) installs.
+  Debug builds now use `com.dirtyredz.astromath.dev`. The unrelated 0.1.0 and 0.1.1
+  certificates cannot follow this rotation.
+- The 0.1.2 certificate SHA-256 is
+  `8fa7ea2a18666f3eb362709ac4064a1d2ec79652d1944ad6205a4bc44506a8db`.
+  Anyone can sign competing updates for unmigrated installs with the public debug key.
+  Keep it through provisioning, then remove it in the planned follow-up.
+- Dry-run `scripts/owner/provision-signing.ps1` before one-time owner provisioning.
+  Commit the generated public pin and `signing.lineage` together. Retain the lineage on
+  every release and keep rotation at API 28. Only legacy `vX.Y.Z-sN` tags skip signed
+  history checks. Verify an in-place update with saved cadet and grade bests on owner
+  devices before rollout (dk-18199fe3).
 - Raise versionCode above the last published code and update the floor in packaging.test.mjs.
   ANU owns Android verification. The Node gate does not compile Kotlin or validate an APK.
 - **`src/script-run/` is a verbatim template copy** -> local edits are lost on the next copy -> change the
