@@ -4,14 +4,12 @@ import com.dirtyredz.astromath.game.Attempt
 import com.dirtyredz.astromath.game.RunEngine
 
 enum class Phase(val duration: Long = Long.MAX_VALUE) {
-    AIM, HIT(650), DODGE(1200), EVADED(620), IMPACT(620),
+    AIM, HIT(650), MISS(1000),
     RETRY, REVEAL, CORRECTED(900), DONE
 }
 
 class CockpitEngine(val run: RunEngine) {
     var phase = Phase.AIM
-        private set
-    var lane = 1
         private set
     var fired = 1
         private set
@@ -21,6 +19,11 @@ class CockpitEngine(val run: RunEngine) {
         private set
     private var since = 0L
     val age get() = elapsed - since
+    val missMessage get() = with(run.current) { "Missed! $prompt = $answer" }
+    val shield get() = when (phase) {
+        Phase.RETRY, Phase.REVEAL -> (age / 325).coerceAtMost(6).toInt()
+        else -> 6
+    }
     private var last: Long? = null
     private var target = 0
     private var pointer: Long? = null
@@ -38,7 +41,6 @@ class CockpitEngine(val run: RunEngine) {
         cancel()
         phase = next
         since = at
-        if (next == Phase.AIM) lane = 1
     }
 
     fun tick(now: Long) {
@@ -48,10 +50,8 @@ class CockpitEngine(val run: RunEngine) {
         elapsed += now - previous
         while (age >= phase.duration) {
             val next = when (phase) {
-                Phase.HIT -> Phase.DODGE
-                Phase.DODGE -> if (lane != fired) Phase.EVADED else Phase.IMPACT
-                Phase.EVADED, Phase.IMPACT, Phase.CORRECTED ->
-                    if (run.advance(phase == Phase.EVADED)) Phase.DONE else Phase.AIM
+                Phase.HIT, Phase.CORRECTED -> if (run.advance()) Phase.DONE else Phase.AIM
+                Phase.MISS -> if (run.canRetry) Phase.RETRY else Phase.REVEAL
                 else -> return
             }
             enter(next, since + phase.duration)
@@ -69,7 +69,7 @@ class CockpitEngine(val run: RunEngine) {
 
     fun down(id: Long, choice: Int) {
         if (last == null || pointer != null || choice !in 0..2) return
-        if (phase != Phase.AIM && phase != Phase.DODGE) return
+        if (phase != Phase.AIM) return
         pointer = id
         target = choice
     }
@@ -77,17 +77,11 @@ class CockpitEngine(val run: RunEngine) {
     fun up(id: Long) {
         if (pointer != id) return
         cancel()
-        if (phase == Phase.DODGE) {
-            if (target != fired) lane = target
-            return
-        }
-        lane = target
-        fired = lane
+        fired = target
         approachAge = age
-        enter(when (run.answer(run.current.choices[lane])) {
+        enter(when (run.answer(run.current.choices[fired])) {
             Attempt.FIRST -> Phase.HIT
-            Attempt.RETRY -> Phase.RETRY
-            Attempt.REVEAL -> Phase.REVEAL
+            Attempt.RETRY, Attempt.REVEAL -> Phase.MISS
             Attempt.CORRECTED -> Phase.CORRECTED
         })
     }

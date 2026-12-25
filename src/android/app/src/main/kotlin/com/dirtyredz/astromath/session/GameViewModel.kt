@@ -28,7 +28,9 @@ class GameViewModel(
     var screen by mutableStateOf(Screen.HUB)
         private set
     private val records = mutableStateMapOf<Int, Int>()
-    val best get() = records[cadet.grade]
+    val best get() = records[cadet.grade]?.let { points ->
+        points.coerceAtMost(RunEngine.MAX_SCORE) / RunEngine.HIT_POINTS * RunEngine.HIT_POINTS
+    }
     var phase by mutableStateOf(Phase.AIM)
         private set
     var frame by mutableLongStateOf(0)
@@ -97,10 +99,8 @@ class GameViewModel(
         phase = flight.phase
         when (phase) {
             Phase.HIT, Phase.CORRECTED -> audio.play(Cue.BOLT)
-            Phase.RETRY, Phase.REVEAL -> audio.play(Cue.MISS)
-            Phase.DODGE -> audio.play(Cue.WARNING)
-            Phase.IMPACT -> audio.play(Cue.KNOCK)
-            Phase.EVADED -> audio.play(Cue.CLEAR)
+            Phase.MISS -> audio.play(Cue.MISS)
+            Phase.RETRY, Phase.REVEAL -> audio.play(Cue.KNOCK)
             Phase.DONE -> save()
             Phase.AIM -> Unit
         }

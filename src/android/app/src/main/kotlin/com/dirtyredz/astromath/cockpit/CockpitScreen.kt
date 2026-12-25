@@ -28,11 +28,9 @@ fun CockpitScreen(vm: GameViewModel) {
             val y = start.y / density
             val width = size.width / density
             val height = size.height / density
-            val choice = when (flight.phase) {
-                Phase.AIM -> targetAt(x, y, width, height, flight.age, vm.cadet.reduced)
-                Phase.DODGE -> dodgeLane(x / width, y / height)
-                else -> null
-            } ?: return@awaitEachGesture
+            if (flight.phase != Phase.AIM) return@awaitEachGesture
+            val choice = targetAt(x, y, width, height, flight.age, vm.cadet.reduced)
+                ?: return@awaitEachGesture
             first.consume()
             flight.down(id, choice)
             try {
@@ -54,8 +52,8 @@ fun CockpitScreen(vm: GameViewModel) {
             if (flight.phase == Phase.AIM) {
                 val question = flight.run.current
                 contentDescription = "${question.prompt}. Tap a number to fire. ${question.choices.joinToString()}"
-            } else if (phase == Phase.DODGE) {
-                contentDescription = "Tap a clear lane. Avoid lane ${flight.fired + 1}"
+            } else if (flight.phase in listOf(Phase.MISS, Phase.RETRY, Phase.REVEAL)) {
+                contentDescription = flight.missMessage
             }
         }) {
             vm.frame

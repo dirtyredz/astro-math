@@ -66,6 +66,19 @@ class GameViewModelTest {
         assertFalse(playing)
     }
 
+    @Test fun olderBestsDisplayInWholeHitsWithinThePatrolCeiling() {
+        store.scores[1] = 72
+        store.scores[2] = 48
+        val vm = session()
+        assertEquals(60, vm.best)
+        vm.configure(vm.cadet.copy(grade = 2))
+        assertEquals(40, vm.best)
+        vm.visibility(true)
+        playPatrol(vm)
+        assertEquals(60, vm.best)
+        assertEquals(72, store.scores[1])
+    }
+
     @Test fun unavailableRecordsAllowPlayAndRetry() {
         store.scores[1] = 10
         store.unavailable = true
@@ -81,8 +94,8 @@ class GameViewModelTest {
         store.unavailable = false
         vm.save()
         assertEquals(Screen.RESULTS, vm.screen)
-        assertEquals(72, vm.best)
-        assertEquals(72, store.scores[1])
+        assertEquals(60, vm.best)
+        assertEquals(60, store.scores[1])
     }
 
     @Test fun mutedPatrolReplayAndReopen() {
@@ -95,7 +108,7 @@ class GameViewModelTest {
         assertEquals(Screen.HUB, vm.screen)
         playPatrol(vm)
         assertEquals(Screen.RESULTS, vm.screen)
-        assertEquals(72, store.scores[5])
+        assertEquals(60, store.scores[5])
         vm.start()
         assertEquals(Screen.FLIGHT, vm.screen)
         assertEquals(0, vm.flight.run.score)
@@ -103,7 +116,7 @@ class GameViewModelTest {
         vm.hub()
         val restored = session()
         assertEquals(pilot, restored.cadet)
-        assertEquals(72, restored.best)
+        assertEquals(60, restored.best)
         restored.configure(pilot.copy(grade = 0))
         assertNull(restored.best)
     }
@@ -112,17 +125,12 @@ class GameViewModelTest {
         vm.start()
         repeat(6) {
             val q = vm.flight.run.current
-            val lane = q.choices.indexOf(q.answer)
+            val choice = q.choices.indexOf(q.answer)
             vm.update {
-                down(1, lane)
+                down(1, choice)
                 up(1)
             }
             time += 650
-            vm.update {
-                down(2, (lane + 1) % 3)
-                up(2)
-            }
-            time += 1820
             vm.update()
         }
     }

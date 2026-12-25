@@ -15,35 +15,51 @@ class CockpitEngineTest {
         repeat(6) {
             down(1, 1)
             up(1)
+            assertEquals(Phase.HIT, phase)
             tick(elapsed + 650)
-            down(2, 0)
-            up(2)
-            tick(elapsed + 1200)
-            assertEquals(Phase.EVADED, phase)
-            tick(elapsed + 620)
+            assertEquals(it + 1, run.index)
+            assertEquals(if (it == 5) Phase.DONE else Phase.AIM, phase)
         }
-        assertEquals(Phase.DONE, phase)
-        assertEquals(72, run.score)
-        assertEquals(12, run.bonus)
+        assertEquals(60, RunEngine.MAX_SCORE)
+        assertEquals(RunEngine.MAX_SCORE, run.score)
+        assertEquals(0, run.assisted)
     }
 
-    @Test fun retryThenRevealOrCorrect() = with(engine) {
-        for (lane in listOf(0, 1)) {
-            down(1, 0)
-            up(1)
-            assertEquals(Phase.RETRY, phase)
-            proceed()
-            down(2, lane)
-            up(2)
-            if (lane == 0) {
-                assertEquals(Phase.REVEAL, phase)
+    @Test fun missesHitShieldThenWaitForRetryOrContinue() = with(engine) {
+        repeat(6) {
+            repeat(2) { miss ->
+                down(1, 0)
+                up(1)
+                assertEquals(Phase.MISS, phase)
+                assertEquals("Missed! 3 + 4 = 7", missMessage)
+                tick(elapsed + 999)
                 proceed()
-            } else {
-                assertEquals(Phase.CORRECTED, phase)
-                tick(900)
+                assertEquals(Phase.MISS, phase)
+                tick(elapsed + 1)
+                assertEquals(0, shield)
+                tick(elapsed + 5000)
+                assertEquals(6, shield)
+                assertEquals(if (miss == 0) Phase.RETRY else Phase.REVEAL, phase)
+                assertEquals(it, run.index)
+                proceed()
             }
         }
-        assertEquals(2, run.index)
+        assertEquals(Phase.DONE, phase)
+        assertEquals(6, run.assisted)
+        assertEquals(0, run.score)
+    }
+
+    @Test fun correctedShotDestroysTargetWithoutPoints() = with(engine) {
+        down(1, 0)
+        up(1)
+        tick(1000)
+        proceed()
+        down(2, 1)
+        up(2)
+        assertEquals(Phase.CORRECTED, phase)
+        tick(1900)
+        assertEquals(Phase.AIM, phase)
+        assertEquals(1, run.index)
         assertEquals(0, run.score)
     }
 
@@ -60,36 +76,17 @@ class CockpitEngineTest {
         assertEquals(Phase.AIM, phase)
         up(2)
         up(2)
-        tick(901849)
-        assertEquals(Phase.DODGE, phase)
+        tick(900649)
+        assertEquals(Phase.HIT, phase)
         pause()
         tick(990000)
         resume(990000)
-        tick(990001)
         down(4, 2)
-        assertEquals(Phase.IMPACT, phase)
-        tick(990621)
+        tick(990001)
         up(4)
         assertEquals(Phase.AIM, phase)
+        assertEquals(1, run.index)
         assertEquals(10, run.score)
-    }
-
-    @Test fun dodgeCannotFireOrReturnToDanger() = with(engine) {
-        down(1, 1)
-        up(1)
-        tick(650)
-        down(2, 2)
-        up(2)
-        down(3, 1)
-        up(3)
-        assertEquals(2, lane)
-        assertEquals(1, fired)
-        assertEquals(Phase.DODGE, phase)
-        assertEquals(10, run.score)
-        down(4, 0)
-        tick(2500)
-        up(4)
-        assertEquals(Phase.AIM, phase)
     }
 
     @Test fun targetsFollowProjectionAndHaveRoomForFingerPads() {
@@ -106,9 +103,6 @@ class CockpitEngineTest {
                 assertNull(targetAt(width / 2, height * .9f, width, height, age, reduced))
             }
         }
-        assertEquals(0, dodgeLane(.2f, .45f))
-        assertEquals(2, dodgeLane(.8f, .95f))
-        assertNull(dodgeLane(.9f, .05f))
     }
 
     @Test fun stableProjection() {
