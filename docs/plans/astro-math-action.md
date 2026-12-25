@@ -12,6 +12,8 @@
 | 6 | "and world wide scoreboard." — owner, same brief | S5, S7–S9 | Eligible players from separate households compare accepted scores. Verify that restricted installations cannot read or submit them. | kept |
 | 7 | "Also i want it to be a modern math blasters so millenial patents will get some nostalgia out of it" — owner, 2026-12-25 ~1:25 PM CT, relayed by Skippy | S1–S3 | A millennial parent in the family plays it and says it feels like the 90s edutainment space games, while the review finds nothing copied from any one of them. | kept |
 
+**Working name: Math Hyperdrive** (owner, 1:37 PM CT). It replaces "Astro Math" and every name proposal below; the folder and repo stay `astro-math` for now. Screened 2026-12-25 (Play, App Store, web): no exact use found, low to moderate risk from standalone "Hyperdrive" marks and games. **A USPTO database check is required before any Play listing**, and permanent identifiers wait for the owner to confirm the name.
+
 ## Space theme and nostalgia (wins over the underwater theme below)
 
 Owner direction of 1:25 PM CT. Mechanics, lanes, scoring, teaching, slices and validation below are unchanged; only the skin and tone change.
@@ -23,6 +25,7 @@ Owner direction of 1:25 PM CT. Mechanics, lanes, scoring, teaching, slices and v
 - **Not allowed.** Math Blaster's name, characters or lookalikes, art, music, level layouts, UI layout, or marketing that names it.
 - **Names.** The three underwater names below are withdrawn. Space-themed names are being checked against Google Play, the web and obvious US trademarks.
 | 8 | "There were levels designed for being on the moon aswell" — owner, 2026-12-25 ~1:27 PM CT, relayed by Skippy | S2b | A family member plays a moon-surface level that controls differently from the flight levels and completes it on the phone and the board. | kept |
+| 9 | "Keep hyperdrive for now" — owner, 2026-12-25 ~1:37 PM CT, relayed by Skippy | S1 | The installed app and the mockups show "Math Hyperdrive". | kept |
 
 ## Second world: the Moon (slice S2b, after S1 and S2 flight)
 
