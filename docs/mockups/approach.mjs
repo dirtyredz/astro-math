@@ -24,7 +24,7 @@ const steel = '#535da9'
 const glass = 'url(#glass)'
 const outline = 'paint-order="stroke" stroke="' + ink + '" stroke-width="7"'
 
-function instruments(clear, damage) {
+export function instruments(clear, damage) {
   const edge = damage ? hot : mint
   return (
     box(122, 0, 168, 75, glass, 14, edge, 3) +
@@ -49,7 +49,7 @@ function instruments(clear, damage) {
   )
 }
 
-function hud(clear) {
+export function hud(clear) {
   return (
     box(12, 25, 222, 68, glass, 21, mint, 3) +
     txt(54, 64, 'SCORE', 15, soft) +
@@ -62,7 +62,7 @@ function hud(clear) {
   )
 }
 
-function asteroid(n, scale, angle) {
+export function asteroid(n, scale, angle) {
   const radius = scale * 63
   const size = 25 + scale * 22
   return (

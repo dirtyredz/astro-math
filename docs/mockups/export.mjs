@@ -10,9 +10,11 @@ import { cadetDefs } from './customize.mjs'
 import { names, sheet, tempoDef } from './sidekicks.mjs'
 import { defs } from './art.mjs'
 import { title, screen } from './screens.mjs'
+import { pilotSheets, pilotScreen } from './players.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const handsOnly = process.argv.includes('--hands')
+const playersOnly = process.argv.includes('--players')
 const sheets = [
   [
     'Sidekicks',
@@ -60,18 +62,28 @@ const sheets = [
     'hands Grip comparison',
     ...grips.map((name, i) => 'hand-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
   ],
+  ['S2-P · Local pilots', ...pilotSheets],
 ]
 const frames = new Map()
 function frame(device, state) {
   const [mode, ...words] = state.split(' ')
   const id = device ? device + '-' + mode : mode
-  const [w, h] = mode === 'hands' ? [824, 1830] : device === 'board' ? [1080, 1920] : [412, 915]
+  const [w, h] =
+    mode === 'hands'
+      ? [824, 1830]
+      : device === 'board'
+        ? [1080, 1920]
+        : device === 'compact'
+          ? [360, 800]
+          : [412, 915]
   const label = words.join(' ')
   const hand = mode === 'hands' || mode.startsWith('hand-')
-  if (!frames.has(id) && (!handsOnly || hand)) {
+  const pilot = mode.startsWith('s2-')
+  if (!frames.has(id) && (!handsOnly || hand) && (!playersOnly || pilot)) {
     let content
     if (mode === 'hands') content = comparison()
     else if (hand) content = cockpit(h, mode)
+    else if (pilot) content = pilotScreen((412 * h) / w, mode)
     else if (device) content = screen((412 * h) / w, mode)
     else content = sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
@@ -98,7 +110,7 @@ ${
    'Wall · 1080 × 1920',
    'board',
    states.filter((s) => !s.startsWith('world')),
- )}`
+ )}${states[0].startsWith('s2-') ? row('Compact · 360 × 800', 'compact', states) : ''}`
 }
 </section>`
   })
@@ -111,12 +123,12 @@ body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;f
 h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
 section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
 figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
-</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 05 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
-<p>First flight · Local play · Addition within 10. Open any frame for the full vector view. PNG links show the native export.</p></header>
+</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 06 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
+<p><a href="#s${sheets.length}">Review S2-P · Local pilots</a> · Earlier studies remain below. Open a frame for the full vector view or its PNG for native pixels.</p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
 )
 
-if (!handsOnly) {
+if (!handsOnly && !playersOnly) {
   const { overview, width, height } = await import('./approach.mjs')
   writeFileSync('approach.html', overview)
   frames.set('approach', [width, height])

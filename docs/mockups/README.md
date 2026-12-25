@@ -2,6 +2,17 @@
 
 [Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 05 has 30 phone frames at 412 × 915 and 24 wall frames at 1080 × 1920. Names and scores are examples.
 
+## Revision 06 · S2-P local pilots
+
+[Review the local pilots gallery](index.html#s11). Owner approval is pending for all three sizes. Each of the 13 views has a 412 × 915 phone, a 1080 × 1920 portrait board and a 360 × 800 compact phone export. Revision 05 studies remain available for reference.
+
+- [Guest](phone-s2-guest.png) and [returning pilot](phone-s2-hub.png) open directly in the hub. Play starts Sum Patrol in one tap. For another recent pilot, tap Switch and then Fly. Tapping just their picture in [Recent pilots](compact-s2-recent.png) switches to their hub after [loading](board-s2-loading.png).
+- The [locker](board-s2-locker.png) separates personal choices from shared Sound and Motion. Compare [Add](compact-s2-add.png) and [Edit](compact-s2-edit.png) with the keyboard up. The two Mayas use Sun and Moon from the [picture picker](phone-s2-picture.png).
+- Try [grade and appearance](compact-s2-customize.html). The helmet preview matches Maya’s [cockpit portrait](board-s2-cockpit.png) at the initial settings. Only preview choices respond to input. Navigation, typing, play and saving are illustrated.
+- A [failed save](phone-s2-error.png) keeps the pilot and score together for retry. [Personal results](phone-s2-results.png) and [device bests](board-s2-bests.png) show completed saves for the same grade and six-question patrol.
+
+[players.mjs](players.mjs) draws these views. Run `node docs/mockups/export.mjs --players` for just these 39 frames and the index. Files use `{phone,board,compact}-s2-<view>.{html,png}`.
+
 ## Sum Patrol approach study
 
 Open the [portrait storyboard](approach.html) or [overview PNG](approach.png). The first three phones show the same flight at 0, 12 and 24 seconds. The last two show alternate outcomes. Tapping 7 clears all three rocks. A wrong tap or 25 seconds without an answer costs one shield.
