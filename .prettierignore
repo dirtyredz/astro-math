@@ -1,0 +1,6 @@
+package-lock.json
+docket.json
+*.md
+docs/
+# Copied verbatim from ~/.claude/templates/scripts
+src/script-run/

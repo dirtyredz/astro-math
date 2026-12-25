@@ -1,0 +1,18 @@
+{
+  "name": "astro-math",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:unused": "knip",
+    "test": "node --test src/script-run/script-run.test.mjs"
+  },
+  "devDependencies": {
+    "knip": "6.45.1",
+    "oxlint": "1.89.0",
+    "prettier": "3.9.10"
+  }
+}
