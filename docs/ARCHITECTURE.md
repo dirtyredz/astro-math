@@ -8,7 +8,9 @@
   of the effects switch. The cadet's music preference defaults to on.
 - ProblemGenerator creates six distinct prompts by grade. RunEngine owns answers and points.
   CockpitEngine owns gestures, deadlines and phase transitions. Drawing and hit testing share
-  the projected pod positions. Only the dodge accepts lane taps across the sky and console.
+  the projected pod positions. Correct shots advance after the burst. A miss moves
+  the selected pod to the shield over one second. RunEngine determines whether the teaching
+  screen waits for Try again or Continue. The shield recharges independently of input.
 - The single cadet and settings live in private preferences. GameDatabase updates the SQLite
   maximum per grade in a transaction on an IO dispatcher. A failed save offers a retry.
   Only completed scores persist across process death.
