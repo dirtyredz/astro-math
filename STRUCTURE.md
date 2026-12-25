@@ -15,6 +15,7 @@ docs/mockups/     static portrait review sheets, SVG sources and headless PNG ex
 anu.commands.json ANU Android gates
 knip.json         unused-code check configuration
 src/android/      Gradle setup, catalog and wrapper
+  releases/       APK provenance, staging, publication and public signing records
   app/            application build, version, public debug keystore and Node packaging tests
     src/main/     manifest and resources
       kotlin/com/dirtyredz/astromath/
@@ -24,7 +25,10 @@ src/android/      Gradle setup, catalog and wrapper
         cockpit/, learning/          flight simulation, art, input and teaching
         session/, storage/, audio/   screen state, local saves and sound
     src/test/     JVM tests mirroring main Kotlin packages
-scripts/owner/    owner-run PowerShell steps
+scripts/owner/    owner-run PowerShell steps and signing provisioning
+scripts/ci-runner/ Windows runner setup and capacity hook
+.github/workflows/ tag-triggered unsigned Android build
+tests/releases/   draft asset recovery tests
 src/script-run/   Node script wrapper (copied template)
 ```
 
