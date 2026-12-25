@@ -78,9 +78,9 @@ class Art {
         c.restore()
     }
 
-    fun path(data: String, color: Int, stroke: Float = 0f) {
+    fun path(data: String, color: Int, stroke: Float = 0f, shader: Shader? = null) {
         val path = paths.getOrPut(data) { requireNotNull(PathParser.createPathFromPathData(data)) }
-        c.drawPath(path, brush(color, stroke))
+        c.drawPath(path, brush(color, stroke, shader))
     }
 
     fun dot(x: Float, y: Float, r: Float, color: Int, stroke: Float = 0f) =
@@ -166,6 +166,10 @@ fun Art.burst(color: Int = GOLD) {
     }
 }
 
+private val tempoShell by lazy {
+    LinearGradient(0f, -32f, 0f, 30f, ICE, 0xff86bcff.toInt(), Shader.TileMode.CLAMP)
+}
+
 fun Art.sidekickSlot() {
     for (sign in listOf(-1f, 1f)) group(0f, 0f) {
         c.scale(sign, 1f)
@@ -176,8 +180,7 @@ fun Art.sidekickSlot() {
         path("M36 -4v11", ICE, 3f)
     }
     val shell = "M-32 5Q-31 -32 0 -32Q31 -32 32 5V13L19 30H-19L-32 13Z"
-    path(shell, ICE)
-    path("M-32 5H32V13L19 30H-19L-32 13Z", 0xff86bcff.toInt())
+    path(shell, ICE, shader = tempoShell)
     path(shell, INK, 2.6f)
     box(-28f, -12f, 56f, 34f, 13f, INK)
     path("M-20 4l6 -6 6 6M8 4l6 -6 6 6", MINT, 4f)
