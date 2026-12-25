@@ -82,17 +82,22 @@ function frame(device, state) {
   }
   return `<figure><a href="${id}.html"><img loading="lazy" src="${id}.png" width="${w}" height="${h}" alt="${label}"></a><figcaption>${label} · <a href="${id}.png">PNG</a></figcaption></figure>`
 }
-const gallery = sheets
-  .map(([heading, ...states], i) => {
-    const row = (name, device, items) =>
-      `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
-    return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
+if (process.argv.includes('--approach')) {
+  const { overview, width, height } = await import('./approach.mjs')
+  writeFileSync('approach.html', overview)
+  frames.set('approach', [width, height])
+} else {
+  const gallery = sheets
+    .map(([heading, ...states], i) => {
+      const row = (name, device, items) =>
+        `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
+      return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
 ${
   heading === 'Pilot grips'
     ? row('Phone · 412 × 915 and enlarged details', '', states)
     : heading === 'Sidekicks'
-    ? row('Phone · 412 × 915', '', states)
-    : `${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
+      ? row('Phone · 412 × 915', '', states)
+      : `${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
  ${row(
    'Wall · 1080 × 1920',
    'board',
@@ -100,11 +105,11 @@ ${
  )}`
 }
 </section>`
-  })
-  .join('')
-writeFileSync(
-  'index.html',
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    })
+    .join('')
+  writeFileSync(
+    'index.html',
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} • Ship arcade review</title><style>
 body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;font:16px/1.5 'Segoe UI',sans-serif}
 h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
@@ -113,7 +118,8 @@ figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;b
 </style><header>SHIP ARCADE &nbsp; / &nbsp; REV 05 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
 <p>First flight · Local play · Addition within 10. Open any frame for the full vector view. PNG links show the native export.</p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
-)
+  )
+}
 
 const browser = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
