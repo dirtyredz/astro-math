@@ -1,5 +1,6 @@
 package com.dirtyredz.astromath.cockpit
 
+import com.dirtyredz.astromath.game.RunEngine
 import com.dirtyredz.astromath.learning.correction
 import com.dirtyredz.astromath.players.Cadet
 import kotlin.math.sin
@@ -32,12 +33,12 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
     box(350f, 25f, 48f, 48f, 15f, INK, SOFT, 2f)
     path("M368 41v16M380 41v16", ICE, 5f)
     val message = when (phase) {
-        Phase.AIM -> "SUM PATROL  •  ${f.run.index + 1} / 6"
+        Phase.AIM -> "SUM PATROL  •  ${f.run.index + 1} / ${RunEngine.QUESTION_COUNT}"
         Phase.RETRY -> "Count the lights"
         Phase.REVEAL -> "Answer: ${p.answer}"
         Phase.HIT -> "Direct hit!"
         Phase.DODGE -> if (f.lane == f.fired) "Move away!" else "Clear! Stay here"
-        Phase.EVADED -> "Dodged!  +2"
+        Phase.EVADED -> "Dodged!  +${RunEngine.DODGE_POINTS}"
         Phase.IMPACT -> "Shield took the hit"
         Phase.CORRECTED -> "You got it!"
         Phase.DONE -> return
@@ -57,7 +58,7 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
                     if (!reduced) burst()
                     dot(0f, 0f, 54f, INK)
                     dot(0f, 0f, 54f, GOLD, 4f)
-                    label(if (phase == Phase.HIT) "+10" else "✓", 0f, 0f, 36f, GOLD)
+                    label(if (phase == Phase.HIT) "+${RunEngine.HIT_POINTS}" else "✓", 0f, 0f, 36f, GOLD)
                 }
                 if (progress < .55f && !reduced) {
                     for (x in listOf(16f, 396f)) {

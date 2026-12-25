@@ -21,7 +21,7 @@ fun Locker(vm: GameViewModel) {
     Illustration(Modifier.fillMaxSize()) { sky() }
     Column(Modifier.fillMaxSize().padding(horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        Illustration(Modifier.weight(.25f).fillMaxWidth(), 412f, 210f) {
+        Illustration(Modifier.weight(.25f).fillMaxWidth(), height = 210f) {
             label("CADET LOCKER", 206f, 31f, 26f, GOLD)
             group(206f, 128f, 2.2f) { helmet(p) }
         }

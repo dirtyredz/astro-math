@@ -5,7 +5,14 @@ import com.dirtyredz.astromath.math.Problem
 enum class Attempt { FIRST, RETRY, REVEAL, CORRECTED }
 
 class RunEngine(private val questions: List<Problem>) {
-    init { require(questions.size == 6) }
+    companion object {
+        const val QUESTION_COUNT = 6
+        const val HIT_POINTS = 10
+        const val DODGE_POINTS = 2
+        const val MAX_SCORE = QUESTION_COUNT * (HIT_POINTS + DODGE_POINTS)
+    }
+
+    init { require(questions.size == QUESTION_COUNT) }
 
     var index = 0
         private set
@@ -14,9 +21,12 @@ class RunEngine(private val questions: List<Problem>) {
         private set
     var hits = 0
         private set
-    var bonus = 0
+    var dodges = 0
         private set
-    val score get() = hits * 10 + bonus
+    val assisted get() = QUESTION_COUNT - hits
+    val hitPoints get() = hits * HIT_POINTS
+    val bonus get() = dodges * DODGE_POINTS
+    val score get() = hitPoints + bonus
     private var resolved: Attempt? = null
 
     fun answer(value: Int): Attempt {
@@ -35,7 +45,7 @@ class RunEngine(private val questions: List<Problem>) {
 
     fun advance(earnedBonus: Boolean = false): Boolean {
         check(resolved != null)
-        if (earnedBonus && resolved == Attempt.FIRST) bonus += 2
+        if (earnedBonus && resolved == Attempt.FIRST) dodges++
         resolved = null
         wrong = null
         return ++index == questions.size

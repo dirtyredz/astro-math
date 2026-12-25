@@ -22,13 +22,13 @@ const val BLUE = -0xf96c28
 const val ORANGE = -0xb8c9
 
 @Composable
-fun Illustration(modifier: Modifier, width: Float = 412f, height: Float = 915f,
+fun Illustration(modifier: Modifier, height: Float = 915f,
                  draw: Art.() -> Unit) {
     val art = remember { Art() }
     ComposeCanvas(modifier) {
         val canvas = drawContext.canvas.nativeCanvas
         canvas.save()
-        canvas.scale(size.width / width, size.height / height)
+        canvas.scale(size.width / 412f, size.height / height)
         art.render(canvas, draw)
         canvas.restore()
     }
@@ -157,11 +157,11 @@ fun Art.rock() {
     crater(-22f, 24f, 5f)
 }
 
-fun Art.burst(color: Int = GOLD) {
+fun Art.burst() {
     repeat(21) {
         group(0f, 0f, .6f + it * 37 % 65 / 100f, it * 17f) {
-            path("M-4 -37L0 -100L4 -39Z", if (it % 2 == 0) color else ICE)
-            box(7f, -78f, 6f, 11f, 1f, color)
+            path("M-4 -37L0 -100L4 -39Z", if (it % 2 == 0) GOLD else ICE)
+            box(7f, -78f, 6f, 11f, 1f, GOLD)
         }
     }
 }

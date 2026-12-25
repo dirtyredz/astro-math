@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.dirtyredz.astromath.Control
 import com.dirtyredz.astromath.cockpit.*
+import com.dirtyredz.astromath.game.RunEngine
 import com.dirtyredz.astromath.session.GameViewModel
 
 @Composable
@@ -24,7 +25,7 @@ fun ShipHub(vm: GameViewModel) {
             label("MATH HYPERDRIVE", 206f, 128f, 27f, ICE)
             vm.best?.let {
                 box(114f, 157f, 184f, 39f, 15f, INK, GOLD, 2f)
-                label("BEST  $it / 72", 206f, 176f, 18f, GOLD)
+                label("BEST  $it / ${RunEngine.MAX_SCORE}", 206f, 176f, 18f, GOLD)
             }
             box(55f, 384f, 302f, 54f, 22f, INK, MINT, 2f)
             label("${p.level}   •   Customize", 206f, 410f, 18f, MINT)
