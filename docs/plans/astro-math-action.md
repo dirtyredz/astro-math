@@ -18,10 +18,11 @@
 | 12 | "the yellow thing that looks like a flying robot looks like trash lets get some mockups of that individual item," — owner, same answer | mockup now; art in S1 once picked | The owner picks a new sidekick from several standalone options. | kept |
 | 13 | "use grades" — owner, same answer (to "Kids' ages or grades (sets the starting math)") | S2 | Each player picks a school grade and the starting math matches it. | kept |
 | 14 | "We should be able to unlock new sidekicks through spending points, starting with tempo." — owner, Mailbox answer 2026-12-25 2:16 PM CT | S1 (Tempo), S2 (unlocks) | S1 shows Tempo in the hub and cockpit. Later, a player spends earned points to unlock another sidekick and it survives a restart. | kept |
-| 15 | "Zip needs feet and hands so its not just a floating head." — owner, Mailbox answer 2026-12-25 2:16 PM CT | mockup now; art in S2 | The owner sees Zip with a body, hands and feet. | kept |
+| 15 | "Zip needs feet and hands so its not just a floating head." — owner, Mailbox answer 2026-12-25 2:16 PM CT | mockup now; art in S2 | The owner sees Zip with a body, hands and feet. | dropped by owner (row 19) |
 | 16 | "hair shouldent be sticking out of the helmet, No girly lashes, lose the bug eye effect, no eye color think emoji eyes" — owner, Mailbox answer 2026-12-25 2:16 PM CT | S1 | On the phone every hair style stays inside the helmet, eyes are emoji style without lashes, and there is no eye colour choice. | kept |
 | 17 | "further customization like glasses or pericings or hats that sit ontop of the helmet can be for points" — owner, Mailbox answer 2026-12-25 2:16 PM CT | S2 | A player buys glasses, a piercing or a helmet-top hat with points and wears it. | kept |
 | 18 | "NO NO NO, you added body to all of them i just wanted feet and hands on ZIP the rest were perfectly fine" — owner, 2026-12-25 ~2:25 PM CT, relayed by Skippy | S1 (Tempo), mockups | Sidekicks 2–8 look exactly as first drawn; only Zip gained small hands and feet; the app shows the original floating-head Tempo. | kept |
+| 19 | "i dont like how zip looks at all lets opt to remove it completly" — owner, 2026-12-25 2:32 PM CT, relayed by Skippy (replaces row 15) | mockups | Zip is gone from the gallery and app; the roster is Ripple, Purl, Fizz, Bud, Prism, Nimbus and Tempo, with no replacement. | kept |
 
 ## Goal
 
