@@ -1,8 +1,11 @@
 # Features
 
-## S1 implementation awaiting Android and phone validation
+## S2-P local pilots awaiting Android and device validation
 
-- Open the portrait ship hub and tap Play for a six-question Sum Patrol.
+- Open the last pilot's portrait hub (Guest on first launch). Tap Play for a six-question
+  Sum Patrol, or tap Switch and then Fly beside another pilot.
+- Add pilots from Switch. Use the locker to rename a pilot, change their picture or
+  save a personal grade and appearance. Matching nicknames are allowed.
 - Fly with [twin handles](mockups/hands.png) and solve the dashboard equation.
   Tap one of three approaching asteroids within 25 seconds of active flight. One correct
   shot splits the selected rock and its fragments destroy both others.
@@ -13,13 +16,14 @@
   and offers Continue.
 - Lose the last shield and "Shields down!" appears for 1.5 seconds. The same patrol restarts
   at question one with three shields and zero points. Only a completed patrol saves a score.
-- View first answers, questions with help and the saved grade best. Replay or return to the ship.
-- Customize the local cadet's grade (K–5), hair style and colour, skin tone and dot or heart eyes.
+- View the saved result and personal best, replay in one tap or compare device bests
+  for the same grade. Failed saves keep the pilot and score together for retry.
+- Customize grade (K–5), hair style and colour, skin tone and emoji eyes.
+  The selected cadet appears in the hub and cockpit.
 - Fly with Tempo, the headphone-wearing robot in the hub and cockpit. The locker and pause menu
   share Sound and Motion switches. Sound controls effects only. Motion OFF holds targets at their near
   positions and shows static feedback with the same deadline.
 
-Planet Catch, Moon Hop, Reactor Repair and Comet Rush are illustrated previews.
-Multi-player, board mode and connected features are planned.
+Planet Catch, Moon Hop, Reactor Repair, Comet Rush, board mode and connected features are planned.
 
 _Living doc - refresh with /project-docs when it drifts._

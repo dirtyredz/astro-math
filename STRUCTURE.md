@@ -20,11 +20,11 @@ src/android/      Gradle setup, catalog and wrapper
     src/main/     manifest and resources
       kotlin/com/dirtyredz/astromath/
         MainActivity.kt, MathApp.kt   lifecycle and navigation
-        hub/, players/, results/      ship, cadet locker and debrief
+        hub/, players/, results/      ship, pilot picker/editor, locker and debrief
         math/, game/                 curriculum and run rules
         cockpit/, learning/          flight simulation, art, input and teaching
-        session/, storage/, audio/   screen state, local saves and sound
-    src/test/     JVM tests mirroring main Kotlin packages
+        session/, storage/, audio/   PlayerSession, RunCommit, SQLite saves and sound
+    src/test/     JVM tests mirroring main Kotlin packages, including native SQLite under Robolectric
 scripts/owner/    owner-run PowerShell steps and signing provisioning
 scripts/ci-runner/ Windows runner setup and capacity hook
 .github/workflows/ tag-triggered unsigned Android build
@@ -47,6 +47,7 @@ src/script-run/   Node script wrapper (copied template)
 
 - Product plan: [docs/plans/astro-math-mvp.md](docs/plans/astro-math-mvp.md)
 - Space arcade design: [action plan](docs/plans/astro-math-action.md) and [mockup review](docs/mockups/README.md)
+- Local pilots and progression: [S2 plan](docs/plans/astro-math-s2.md)
 - Work items: `dk list` (see [AGENTS.md](AGENTS.md))
 - Commands and fast gate: [CLAUDE.md](CLAUDE.md)
 

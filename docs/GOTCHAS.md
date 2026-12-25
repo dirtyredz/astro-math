@@ -2,8 +2,11 @@
 
 - **Math Blaster is off limits** -> this is an original game -> take no name, character, art, music,
   level or look from it.
-- Tempo occupies the S1 sidekick slot. Ignore the old `eyes` colour preference.
-  The `emoji` flag still selects hearts instead of dots.
+- SQLite v2 imports `cadet` preferences even if patrol.db never existed. Ignore the old
+  `eyes` colour. Map `emoji` to hearts or dots. Preserve legacy palette indices when
+  changing display order. Only `muted` and `reduced` stay live in preferences.
+  Never seed completion receipts from legacy bests.
+- Tempo occupies the sidekick slot.
   Keep asteroid hit areas at least 58 × 58 dp after scaling the 412 × 915 canvas.
   On narrow screens widen early spacing in the shared projection so taps stay distinct.
   Never carry frame overshoot into a new question or the 1,500 ms game-over interval.

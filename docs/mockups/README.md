@@ -4,7 +4,7 @@
 
 ## Revision 06 · S2-P local pilots
 
-[Review the local pilots gallery](index.html#s11). Owner approval is pending for all three sizes. Each of the 13 views has a 412 × 915 phone, a 1080 × 1920 portrait board and a 360 × 800 compact phone export. Revision 05 studies remain available for reference.
+[Review the local pilots gallery](index.html#s11). The owner [approved the S2-P screens as shown](../plans/astro-math-s2.md#chosen-scope-overrides-everything-below). Each of the 13 views has a 412 × 915 phone, a 1080 × 1920 portrait board and a 360 × 800 compact phone export. Revision 05 studies remain available for reference.
 
 - [Guest](phone-s2-guest.png) and [returning pilot](phone-s2-hub.png) open directly in the hub. Play starts Sum Patrol in one tap. For another recent pilot, tap Switch and then Fly. Tapping just their picture in [Recent pilots](compact-s2-recent.png) switches to their hub after [loading](board-s2-loading.png).
 - The [locker](board-s2-locker.png) separates personal choices from shared Sound and Motion. Compare [Add](compact-s2-add.png) and [Edit](compact-s2-edit.png) with the keyboard up. The two Mayas use Sun and Moon from the [picture picker](phone-s2-picture.png).
