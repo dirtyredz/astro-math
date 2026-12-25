@@ -136,7 +136,7 @@ function target(x, y, s, n) {
       txt(0, 17, n, 48),
   )
 }
-export function cockpit(h, mode) {
+export function cockpit(h, mode, buddy = 'kettle') {
   const top = h < 800 ? 64 : 25,
     base = h - 250,
     center = top + (base - top) * 0.55
@@ -196,13 +196,13 @@ export function cockpit(h, mode) {
       17,
       danger ? gold : ice,
     ) +
-    use('kettle', 56, base - 54, 0.84, -9) +
+    use(buddy, 56, base - 54, 0.84, -9) +
     dashboard(h, mode)
   )
 }
 const starCoin =
   dot(0, 0, 30, brass, ink, 4) + dot(0, 0, 22, '#dd721e', gold, 3) + use('star', 0, 0, 1.8)
-export function hub(h) {
+export function hub(h, buddy = 'kettle') {
   const y = h - 335,
     top = h < 800 ? 65 : 27
   const stations = [
@@ -227,7 +227,7 @@ export function hub(h) {
       rock(-111, -13, 0.42) +
         target(0, 0, 0.8, 7) +
         sight(0, 0, 0.84) +
-        use('kettle', 115, 23, 0.92, 10),
+        use(buddy, 115, 23, 0.92, 10),
     ) +
     group(
       0,
