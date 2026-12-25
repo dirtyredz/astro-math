@@ -15,6 +15,8 @@ class CockpitEngine(val run: RunEngine) {
         private set
     var fired = 1
         private set
+    var approachAge = 0L
+        private set
     var elapsed = 0L
         private set
     private var since = 0L
@@ -79,6 +81,7 @@ class CockpitEngine(val run: RunEngine) {
         cancel()
         if (phase != Phase.AIM) return
         fired = lane
+        approachAge = age
         enter(when (run.answer(run.current.choices[lane])) {
             Attempt.FIRST -> Phase.HIT
             Attempt.RETRY -> Phase.RETRY
