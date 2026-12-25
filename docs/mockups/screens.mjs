@@ -18,7 +18,7 @@ import {
 import { flight, pixel } from './flight.mjs'
 import { moon } from './moon.mjs'
 
-export const title = 'Astro Math'
+export const title = 'Math Hyperdrive'
 const mid = (y, t, s = 17, c = ice) => txt(206, y, t, s, c)
 const slab = (x, y, w, h, fill, b) =>
   box(x, y + 5, w, h, ink, 15, ink, 3) +
@@ -52,7 +52,7 @@ const logo = (y, alt) =>
       .toUpperCase()
       .split(/ (?=\S+$)/)
       .map((word, i) => {
-        const width = i === 0 ? 326 : 280
+        const width = i === 0 ? 280 : 326
         return [9, 0]
           .map((d) =>
             txt(
