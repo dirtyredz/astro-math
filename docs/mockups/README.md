@@ -6,8 +6,6 @@
 
 Open the [portrait storyboard](approach.html) or [overview PNG](approach.png). The first three phones show the same flight at 0, 12 and 24 seconds. The last two show alternate outcomes. Tapping 7 clears all three rocks. A wrong tap or 25 seconds without an answer costs one shield.
 
-Run `node docs/mockups/export.mjs --approach` to regenerate only this study.
-
 ## Cockpit grip study
 
 Compare the [enlarged grips](hands.png) or open the 412 × 915 phone views for [1 · Twin handles](hand-1.png), [2 · Center yoke](hand-2.png) and [3 · Compact grips](hand-3.png). All three show tap-to-fire. The earlier cockpit screens preserve the original control study.

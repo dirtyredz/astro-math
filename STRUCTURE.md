@@ -35,6 +35,9 @@ src/script-run/   Node script wrapper (copied template)
 **Enforced homes:**
 
 - `docs/` - living docs, plans and Docket items
+- `scripts/ci-runner/` - Windows runner setup and capacity hook
+- `tests/releases/` - release script tests
+- `.github/workflows/` - tag-triggered release build
 - `scripts/owner/` - owner-run steps; `owner-run.ps1` 1.0.0 and its example, copied from `~/.claude/templates/scripts`
 - `src/script-run/` - canonical Node script wrapper, `script-run` 1.1.0, copied verbatim; do not edit
 - `knip.json` - unused-code check configuration

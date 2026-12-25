@@ -88,7 +88,7 @@ try {
     $path = @("$tools\node", "$tools\git\cmd", "$tools\git\bin", "$tools\gh\bin", "$tools\java\bin",
         [Environment]::GetEnvironmentVariable('Path', 'Machine')) -join ';'
     $vars = @("PATH=$path", "JAVA_HOME=$tools\java", "ANDROID_HOME=$tools\android-sdk",
-        "GRADLE_USER_HOME=$root\gha-cache\gradle", "npm_config_cache=$root\gha-cache\npm",
+        "GRADLE_USER_HOME=$root\gha-cache\gradle",
         "TEMP=$root\gha-temp", "TMP=$root\gha-temp", 'PSExecutionPolicyPreference=Bypass',
         "ACTIONS_RUNNER_HOOK_JOB_STARTED=$root\gha-hooks\job-started.ps1")
     $utf8 = New-Object Text.UTF8Encoding $false
