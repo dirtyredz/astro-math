@@ -1,5 +1,6 @@
 package com.dirtyredz.astromath.session
 
+import com.dirtyredz.astromath.cockpit.Phase
 import com.dirtyredz.astromath.players.Cadet
 import com.dirtyredz.astromath.storage.GuestStore
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +49,10 @@ class GameViewModelTest {
         assertEquals(5, vm.flight.run.index)
         shoot(false)
         vm.update { proceed() }
-        shoot(false)
+        time += 25_000
+        vm.update()
+        assertEquals(Phase.GAME_OVER, vm.phase)
+        assertTrue(store.scores.isEmpty())
         assertEquals(0, vm.flight.shield)
         vm.pause()
         time += 5000
@@ -61,6 +65,33 @@ class GameViewModelTest {
         assertSame(first, vm.flight.run.current)
         assertEquals(3, vm.flight.shield)
         assertTrue(store.scores.isEmpty())
+    }
+
+    @Test fun pausedAndBackgroundTimeCannotConsumeAttempt() {
+        val vm = session()
+        vm.visibility(true)
+        vm.start()
+        val q = vm.flight.run.current
+        time = 24_999
+        vm.update { down(1, q.choices.indexOf(q.answer)) }
+        vm.pause()
+        time += 50_000
+        vm.resume()
+        vm.update { up(1) }
+        assertEquals(Phase.AIM, vm.phase)
+        vm.update { down(2, 0) }
+        vm.visibility(false)
+        time += 50_000
+        vm.update()
+        vm.visibility(true)
+        vm.update { up(2) }
+        assertEquals(Phase.AIM, vm.phase)
+        vm.update { down(3, q.choices.indexOf(q.answer)) }
+        time++
+        vm.update { up(3) }
+        assertEquals(Phase.RETRY, vm.phase)
+        assertEquals(2, vm.flight.shield)
+        assertNull(vm.flight.run.wrong)
     }
 
     @Test fun olderBestsDisplayInWholeHitsWithinThePatrolCeiling() {

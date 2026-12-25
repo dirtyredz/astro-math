@@ -8,20 +8,30 @@ enum class Phase(val duration: Long = Long.MAX_VALUE) {
     RETRY, REVEAL, CORRECTED(900), GAME_OVER(1500), DONE
 }
 
-class CockpitEngine(val run: RunEngine) {
+fun approachDuration(grade: Int): Long = when (grade) {
+    in 0..5 -> 25_000L
+    else -> error("Unknown grade")
+}
+
+class CockpitEngine(val run: RunEngine, grade: Int) {
     companion object { const val MAX_SHIELDS = 3 }
 
     var phase = Phase.AIM
         private set
     var fired = 1
         private set
-    var approachAge = 0L
-        private set
+    val deadline = approachDuration(grade)
+    private var shotAge = 0L
+    private val approachAge get() = if (phase == Phase.AIM) age else shotAge
+    val approach get() = approachAge.toFloat() / deadline
     var elapsed = 0L
         private set
     private var since = 0L
     val age get() = elapsed - since
-    val missMessage get() = with(run.current) { "Missed! $prompt = $answer" }
+    val missMessage get() = with(run.current) {
+        val reason = if (run.wrong == null) "Time’s up!" else "Missed!"
+        "$reason $prompt = $answer"
+    }
     var shield = MAX_SHIELDS
         private set
     private var last: Long? = null
@@ -37,10 +47,10 @@ class CockpitEngine(val run: RunEngine) {
 
     fun cancel() { pointer = null }
 
-    private fun enter(next: Phase, at: Long = elapsed) {
+    private fun enter(next: Phase) {
         cancel()
         phase = next
-        since = at
+        since = elapsed
     }
 
     fun tick(now: Long) {
@@ -48,33 +58,40 @@ class CockpitEngine(val run: RunEngine) {
         if (now < previous) return
         last = now
         elapsed += now - previous
-        while (age >= phase.duration) {
-            val next = when (phase) {
-                Phase.HIT, Phase.CORRECTED -> if (run.advance()) Phase.DONE else Phase.AIM
-                Phase.MISS -> {
-                    shield--
-                    when {
-                        shield == 0 -> Phase.GAME_OVER
-                        run.canRetry -> Phase.RETRY
-                        else -> Phase.REVEAL
-                    }
-                }
-                Phase.GAME_OVER -> {
-                    run.restart()
-                    shield = MAX_SHIELDS
-                    Phase.AIM
-                }
-                else -> return
+        when (phase) {
+            Phase.AIM -> if (age >= deadline) {
+                fired = 1
+                shotAge = deadline
+                run.answer(null)
+                impact()
             }
-            enter(next, since + phase.duration)
+            Phase.HIT, Phase.CORRECTED -> if (age >= phase.duration) advance()
+            Phase.MISS -> if (age >= phase.duration) impact()
+            Phase.GAME_OVER -> if (age >= phase.duration) {
+                run.restart()
+                shield = MAX_SHIELDS
+                enter(Phase.AIM)
+            }
+            else -> Unit
         }
     }
+
+    private fun impact() {
+        shield--
+        enter(when {
+            shield == 0 -> Phase.GAME_OVER
+            run.canRetry -> Phase.RETRY
+            else -> Phase.REVEAL
+        })
+    }
+
+    private fun advance() = enter(if (run.advance()) Phase.DONE else Phase.AIM)
 
     fun proceed() {
         if (last == null) return
         when (phase) {
             Phase.RETRY -> enter(Phase.AIM)
-            Phase.REVEAL -> enter(if (run.advance()) Phase.DONE else Phase.AIM)
+            Phase.REVEAL -> advance()
             else -> Unit
         }
     }
@@ -90,7 +107,7 @@ class CockpitEngine(val run: RunEngine) {
         if (pointer != id) return
         cancel()
         fired = target
-        approachAge = age
+        shotAge = age
         enter(when (run.answer(run.current.choices[fired])) {
             Attempt.FIRST -> Phase.HIT
             Attempt.RETRY, Attempt.REVEAL -> Phase.MISS

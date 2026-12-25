@@ -23,18 +23,22 @@ class RunEngine(private val questions: List<Problem>) {
     val assisted get() = QUESTION_COUNT - hits
     val score get() = hits * HIT_POINTS
     private var resolved = false
-    val canRetry get() = wrong != null && !resolved
+    private var missed = false
+    val canRetry get() = missed && !resolved
 
-    fun answer(value: Int): Attempt {
+    fun answer(value: Int?): Attempt {
         check(!resolved)
         val result = when {
-            value == current.answer && wrong == null -> Attempt.FIRST
+            value == current.answer && !missed -> Attempt.FIRST
             value == current.answer -> Attempt.CORRECTED
-            wrong == null -> Attempt.RETRY
+            !missed -> Attempt.RETRY
             else -> Attempt.REVEAL
         }
         if (result == Attempt.FIRST) hits++
-        if (value != current.answer) wrong = value
+        if (value != current.answer) {
+            missed = true
+            wrong = value
+        }
         resolved = result != Attempt.RETRY
         return result
     }
@@ -42,6 +46,7 @@ class RunEngine(private val questions: List<Problem>) {
     fun restart() {
         index = 0
         hits = 0
+        missed = false
         wrong = null
         resolved = false
     }
@@ -49,6 +54,7 @@ class RunEngine(private val questions: List<Problem>) {
     fun advance(): Boolean {
         check(resolved)
         resolved = false
+        missed = false
         wrong = null
         return ++index == questions.size
     }

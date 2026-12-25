@@ -4,7 +4,9 @@
   level or look from it.
 - Tempo occupies the S1 sidekick slot. Ignore the old `eyes` colour preference.
   The `emoji` flag still selects hearts instead of dots.
-  Keep number hit boxes at least 56 dp after scaling the 412 × 915 canvas.
+  Keep asteroid hit areas at least 58 × 58 dp after scaling the 412 × 915 canvas.
+  On narrow screens widen early spacing in the shared projection so taps stay distinct.
+  Never carry frame overshoot into a new question or the 1,500 ms game-over interval.
   Six first hits earn 60. Older bests store only totals. Display whole tens capped at 60
   without rewriting records. An old 60 could represent five first hits plus bonuses or six hits.
 - Math Hyperdrive uses provisional ID `com.dirtyredz.astromath` with debug suffix `.debug`.

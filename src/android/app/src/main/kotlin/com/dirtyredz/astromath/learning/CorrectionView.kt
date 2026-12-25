@@ -3,10 +3,12 @@ package com.dirtyredz.astromath.learning
 import com.dirtyredz.astromath.cockpit.*
 import com.dirtyredz.astromath.math.*
 
-fun Art.correction(p: Problem, wrong: Int, reveal: Boolean, progress: Float) {
+fun Art.correction(p: Problem, wrong: Int?, reveal: Boolean, progress: Float) {
     box(29f, 219f, 354f, 268f, 24f, GLASS, GOLD, 3f, INK)
-    val delta = kotlin.math.abs(wrong - p.answer)
-    val message = if (wrong > p.answer) "$wrong is $delta too many" else "$wrong is $delta too few"
+    val message = if (wrong == null) "Time’s up!" else {
+        val delta = kotlin.math.abs(wrong - p.answer)
+        if (wrong > p.answer) "$wrong is $delta too many" else "$wrong is $delta too few"
+    }
     label(message, 206f, 253f, 23f, GOLD, 322f)
     val total = when (p.op) {
         Op.ADD, Op.MUL -> p.answer

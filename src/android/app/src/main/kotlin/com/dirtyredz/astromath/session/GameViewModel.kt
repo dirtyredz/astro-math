@@ -62,7 +62,7 @@ class GameViewModel(
     fun hub() { screen = Screen.HUB }
 
     fun start() {
-        flight = CockpitEngine(RunEngine(ProblemGenerator().patrol(cadet.grade)))
+        flight = CockpitEngine(RunEngine(ProblemGenerator().patrol(cadet.grade)), cadet.grade)
         phase = Phase.AIM
         resume()
         audio.play(Cue.START)
