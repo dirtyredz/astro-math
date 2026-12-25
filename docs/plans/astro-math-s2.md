@@ -1,5 +1,7 @@
 ## Chosen scope (overrides everything below)
 
+**Owner approval (2026-12-25 5:38 PM CT, Mailbox, answer 53437efc):** S2-P screens approved as shown (`docs/mockups/index.html#s11`). Yes to all three calls: streaks, assists and boss move after the five games; 12-question missions get six non-recharging shields; one shop point per score point, glasses 60, piercings 80, hat 100, companions 140 to 240.
+
 Trimmed 2026-12-25. Nothing in the Owner asks table is cut. Each visual slice needs owner-approved mockups (phone and board; compact only for crowded sheets) before building.
 
 Build order:
