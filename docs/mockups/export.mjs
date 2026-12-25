@@ -15,6 +15,7 @@ const sheets = [
     'sidekicks All eight',
     ...names.map((name, i) => 'sidekick-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
   ],
+  ['Player setup', 'customize Customize cadet and grade'],
   ['Ship hub', 'hub Choose a station'],
   [
     'Sum Patrol · cockpit',
@@ -158,6 +159,22 @@ try {
       check = (await send('Runtime.evaluate', { expression, returnByValue: true })).result.value
     }
     if (!check || check.length) throw Error(id + ' bounds ' + JSON.stringify(check))
+    if (id.endsWith('-customize')) {
+      const test = await send('Runtime.evaluate', {
+        expression: `Array.from(document.querySelectorAll('[data-choice]')).every(button=>{
+          const {choice,index,value}=button.dataset
+          const selected=()=>document.querySelector('[data-choice="'+choice+'"][aria-pressed=true]')
+          const previous=selected()
+          button.dispatchEvent(new MouseEvent('click'))
+          const updated=selected()===button && (choice==='grade' || (value.startsWith('#')
+            ? document.getElementById('setup').style.getPropertyValue('--'+choice)===value
+            : document.querySelector('[data-part="'+choice+'"][visibility=visible]').dataset.index===index))
+          previous.dispatchEvent(new MouseEvent('click'))
+          return updated
+        })`,
+      })
+      if (!test.result.value) throw Error(id + ' preview selection')
+    }
     const png = Buffer.from(
       (await send('Page.captureScreenshot', { format: 'png' })).data,
       'base64',

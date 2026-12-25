@@ -1,6 +1,12 @@
 ﻿# Math Hyperdrive · Ship arcade
 
-[Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 03 has 20 phone frames at 412 × 915 and 22 wall frames at 1080 × 1920. These are static designs awaiting owner review. Names and scores are examples.
+[Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 04 has 30 phone frames at 412 × 915 and 23 wall frames at 1080 × 1920. These designs await owner review. Names and scores are examples.
+
+## Sidekicks and player setup
+
+Start with the [eight sidekicks](sidekicks.png). Each numbered sheet pairs a large portrait with crops from the phone hub and cockpit. The existing screens keep their original companion pending a choice.
+
+Open [phone setup](phone-customize.html) or [wall setup](board-customize.html) to try hair, skin tone, eyes and a grade from K through 5. The HTML updates the preview in place. Save and navigation are visual only. Reloading resets the choices.
 
 ## First slice
 
@@ -39,4 +45,4 @@ node docs/mockups/export.mjs
 
 The exporter creates the index, standalone HTML and PNGs with a temporary headless browser profile. It checks text bounds and image dimensions. Inspect every PNG for overlap after export.
 
-[art.mjs](art.mjs) draws the cast, scenery and pixel digits. [bridge.mjs](bridge.mjs) draws the hub and cockpit. [arcade.mjs](arcade.mjs) draws the four previews. [screens.mjs](screens.mjs) owns the title, supporting screens and wall return control.
+[sidekicks.mjs](sidekicks.mjs) draws the comparison sheets. [customize.mjs](customize.mjs) draws the setup preview and controls. [art.mjs](art.mjs) draws the cast, scenery and pixel digits. [bridge.mjs](bridge.mjs) draws the hub and cockpit. [arcade.mjs](arcade.mjs) draws the four previews. [screens.mjs](screens.mjs) owns the title, supporting screens and wall return control.

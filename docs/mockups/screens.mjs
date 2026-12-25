@@ -19,6 +19,8 @@ import { pixel } from './art.mjs'
 import { cockpit, hub } from './bridge.mjs'
 import { arcade } from './arcade.mjs'
 
+import { customize } from './customize.mjs'
+
 export const title = 'Math Hyperdrive'
 const mid = (y, t, s = 17, c = ice) => txt(206, y, t, s, c)
 const slab = (x, y, w, h, fill, b) =>
@@ -260,6 +262,8 @@ export function screen(h, mode) {
     y = h - 591
   const body = () => {
     switch (mode) {
+      case 'customize':
+        return customize(h)
       case 'title':
       case 'alt':
         return home(h, mode === 'alt')
@@ -285,7 +289,7 @@ export function screen(h, mode) {
   }
   const menu = body()
   const header =
-    menu && !wall && !['title', 'alt', 'results'].includes(mode)
+    menu && !wall && !['title', 'alt', 'results', 'customize'].includes(mode)
       ? group(206, 155, 1, jet(-24, 0, 1.04, 14) + use('kettle', 81, -20, 1.02, 9))
       : ''
   return (
