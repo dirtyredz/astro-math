@@ -3,7 +3,8 @@
 ## S1 implementation awaiting Android and phone validation
 
 - Open the portrait ship hub and tap Play for a six-question Sum Patrol.
-- Tap a numbered pod to shoot it. A correct shot destroys it and starts the next question.
+- Fly with [twin handles](mockups/hands.png) and tap a numbered pod to shoot it.
+  A correct shot destroys it and starts the next question.
   Each first-try hit earns 10 points, up to 60.
 - A missed pod hits the shield. Read the solved equation and worked example, then tap Try again.
   A second miss highlights the answer and waits for Continue. The shield recharges without losing a life.

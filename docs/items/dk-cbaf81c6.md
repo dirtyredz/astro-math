@@ -2,7 +2,7 @@
 id: dk-cbaf81c6
 type: task
 created: 2026-12-25
-status: todo
+status: done
 since: 2026-12-25
 area:
 priority: P2

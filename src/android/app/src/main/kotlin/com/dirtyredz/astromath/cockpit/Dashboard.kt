@@ -1,23 +1,7 @@
 package com.dirtyredz.astromath.cockpit
 
 import com.dirtyredz.astromath.hub.helmet
-import com.dirtyredz.astromath.hub.skinColors
 import com.dirtyredz.astromath.players.Cadet
-
-private fun Art.glove(p: Cadet) {
-    path("M8 186L77 104L136 143L118 190Z", SOFT)
-    path("M36 150L53 131L122 171L116 189Z", BLUE)
-    path("M53 128L82 91L127 93L147 139L122 168Z", MINT)
-    path("M53 128L82 91L127 93L147 139L122 168Z", INK, 5f)
-    box(74f, 81f, 63f, 64f, 21f, ICE, INK, 4f, SOFT)
-    repeat(3) { box(87f + it * 17, 71f + it * 2, 20f, 36f, 10f, ICE, INK, 3f, SOFT) }
-    val thumb = "M111 109Q135 87 147 96Q160 110 133 126L126 139"
-    path(thumb, ICE)
-    path(thumb, INK, 4f)
-    path("M85 116l16 10M81 124l15 9", BLUE, 3f)
-    dot(78f, 148f, 9f, INK)
-    dot(78f, 148f, 7f, skinColors[p.skin])
-}
 
 fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     val help = f.phase == Phase.RETRY || f.phase == Phase.REVEAL
@@ -43,13 +27,7 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     }, GOLD)
     dot(206f, 173f, 80f, INK)
     dot(206f, 173f, 61f, MINT, 3f)
-    box(185f, 112f, 42f, 80f, 9f, ICE, INK, 5f, SOFT)
-    box(73f, 89f, 266f, 38f, 15f, INK, STEEL, 4f)
-    box(158f, 81f, 96f, 69f, 19f, GLASS, INK, 5f, INK)
-    dot(206f, 115f, 26f, HOT)
-    dot(206f, 111f, 20f, ORANGE)
-    path("M206 99l12 17h-24Z", ICE)
-    mirror { group(0f, 11f) { glove(p) } }
+    twinHandles()
     box(-3f, 180f, 418f, 79f, 5f, INK, STEEL, 4f)
     box(23f, 191f, 366f, 47f, 18f, if (help) GOLD else MINT, ICE, 2f, if (help) 0xffff991a.toInt() else BLUE)
     val title = when (f.phase) {
