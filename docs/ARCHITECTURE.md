@@ -4,6 +4,8 @@
 
 - MainActivity hosts MathApp. GameViewModel routes the hub, locker, flight, pause, save and results.
   The resumed lifecycle gates input, elapsed time and synthesized AudioTrack cues.
+  Hub and flight share one looping music track. Pause and background suspend it independently
+  of the effects switch. The cadet's music preference defaults to on.
 - ProblemGenerator creates six distinct prompts by grade. RunEngine owns answers and points.
   CockpitEngine owns gestures, deadlines and phase transitions. Drawing and hit testing share
   the projected pod positions. Only the dodge accepts lane taps across the sky and console.

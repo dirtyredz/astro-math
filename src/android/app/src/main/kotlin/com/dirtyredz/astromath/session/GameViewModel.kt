@@ -19,6 +19,7 @@ class GameViewModel(
     private val now: () -> Long = SystemClock::elapsedRealtime,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    private val music: MusicPlayer = PatrolPlayer(scope),
 ) : ViewModel(scope) {
     private val audio = GameAudio()
     private var foreground = false
@@ -42,22 +43,33 @@ class GameViewModel(
         }
     }
 
+    private fun navigate(destination: Screen) {
+        screen = destination
+        syncMusic()
+    }
+
+    private fun syncMusic() {
+        music.setPlaying(foreground && cadet.music && (screen == Screen.HUB || screen == Screen.FLIGHT))
+    }
+
     fun configure(value: Cadet) {
         cadet = value
         store.save(value)
         audio.enabled = foreground && !value.muted
+        syncMusic()
     }
 
     fun visibility(active: Boolean) {
         foreground = active
         audio.enabled = active && !cadet.muted
+        syncMusic()
         if (screen == Screen.FLIGHT) {
             if (active) flight.resume(now()) else flight.pause()
         }
     }
 
-    fun locker() { screen = Screen.LOCKER }
-    fun hub() { screen = Screen.HUB }
+    fun locker() { navigate(Screen.LOCKER) }
+    fun hub() { navigate(Screen.HUB) }
 
     fun start() {
         flight = CockpitEngine(RunEngine(ProblemGenerator().patrol(cadet.grade)))
@@ -68,11 +80,11 @@ class GameViewModel(
 
     fun pause() {
         flight.pause()
-        screen = Screen.PAUSE
+        navigate(Screen.PAUSE)
     }
 
     fun resume() {
-        screen = Screen.FLIGHT
+        navigate(Screen.FLIGHT)
         if (foreground) flight.resume(now())
     }
 
@@ -95,22 +107,23 @@ class GameViewModel(
     }
 
     fun save() {
-        screen = Screen.SAVING
+        navigate(Screen.SAVING)
         val grade = cadet.grade
         val score = flight.run.score
         viewModelScope.launch {
             val best = withContext(io) { store.complete(grade, score) }
             if (best == null) {
-                screen = Screen.FAILED
+                navigate(Screen.FAILED)
                 return@launch
             }
             records[grade] = best
-            screen = Screen.RESULTS
+            navigate(Screen.RESULTS)
             audio.play(Cue.COMPLETE)
         }
     }
 
     override fun onCleared() {
+        music.close()
         audio.release()
         store.close()
     }
