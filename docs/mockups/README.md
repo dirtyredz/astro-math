@@ -2,6 +2,12 @@
 
 [Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 05 has 30 phone frames at 412 × 915 and 24 wall frames at 1080 × 1920. Names and scores are examples.
 
+## Cockpit grip study
+
+Compare the [enlarged grips](hands.png) or open the 412 × 915 phone views for [1 · Twin handles](hand-1.png), [2 · Center yoke](hand-2.png) and [3 · Compact grips](hand-3.png). All three show tap-to-fire. The earlier cockpit screens preserve the original control study.
+
+Run `node docs/mockups/export.mjs --hands` to regenerate just these four frames and the gallery index. [hands.mjs](hands.mjs) draws the gloves and controls.
+
 ## Sidekicks and player setup
 
 Start with the [seven sidekicks](sidekicks.png). Each numbered sheet pairs a large portrait with crops from the phone hub and cockpit. [Tempo](sidekick-7.png) starts on every crew. Unlock Ripple, Purl, Fizz, Bud, Prism and Nimbus with points.
