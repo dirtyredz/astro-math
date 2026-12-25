@@ -111,7 +111,31 @@ function impact() {
   )
 }
 
-function flight(t, clear, damage) {
+function fragments(x, y, landed) {
+  const angle = (Math.atan2(y - 483, x - 206) * 180) / Math.PI
+  const distance = Math.hypot(x - 206, y - 483)
+  return group(
+    206,
+    483,
+    1,
+    group(
+      landed ? distance - 48 : distance - 86,
+      0,
+      1,
+      path('M-62 0L0 -13V13Z', '#ff993d99') +
+        line('M-48 0H0M-37 -12L-15 -10M-29 13L-15 10', gold, 3) +
+        rock(-35, 9, 0.13, 35) +
+        rock(-21, -15, 0.17, 75) +
+        rock(0, 0, 0.32, 15),
+    ),
+    angle,
+  )
+}
+
+function flight(t, phase) {
+  const damage = phase === 'miss'
+  const clear = phase === 'clear'
+  const correct = phase === 'hit' || phase === 'split' || clear
   const targets = [
     [125 - 44 * t, 328 + 69 * t, 8],
     [206, 364 + 119 * t, 7],
@@ -134,10 +158,25 @@ function flight(t, clear, damage) {
     ? impact()
     : targets
         .map(([x, y, n], i) => {
-          const ray = 'M' + [16, 206, 396][i] + ' 675L' + x + ' ' + y
-          return clear
-            ? line(ray, mint, 10) + line(ray, ice, 4) + group(x, y, 1, explosion(i))
-            : group(x, y, 1, asteroid(n, 0.5 + 0.48 * t, i * 55 - 25 + 18 * t))
+          const target = group(x, y, 1, asteroid(n, 0.5 + 0.48 * t, i * 55 - 25 + 18 * t))
+          if (!correct) return target
+          if (n !== 7) {
+            if (phase === 'hit') return target
+            return clear
+              ? fragments(x, y, true) + group(x, y, 1, explosion(i))
+              : target + fragments(x, y, false)
+          }
+          if (phase === 'split') return group(x, y, 0.55, explosion(i))
+          if (clear) return ''
+          const ray = 'M206 675V526'
+          return (
+            target +
+            line(ray, mint, 10) +
+            line(ray, ice, 4) +
+            line('M206 526L183 508L186 492L154 474M206 526L232 503L228 488L258 466', gold, 4) +
+            burst(206, 526, 0.44) +
+            dot(206, 526, 12, ice)
+          )
         })
         .join('')
   const message = clear ? 'All clear!  +10' : damage ? 'Shield hit!  −1' : ''
@@ -154,8 +193,8 @@ function flight(t, clear, damage) {
       915,
       damage ? 'miss' : 'aim',
       0,
-      instruments(clear, damage),
-      damage ? 'Try again' : clear ? 'Sum Patrol' : 'Tap a number to fire',
+      instruments(correct, damage),
+      damage ? 'Try again' : correct ? 'Sum Patrol' : 'Tap a number to fire',
     )
   )
 }
@@ -164,27 +203,29 @@ const frames = [
   ['00 s', 'First sight', 0],
   ['12 s', 'Closing in', 0.5],
   ['24 s', 'Near impact', 1],
-  ['TAP 7', 'All three destroyed', 1],
-  ['TAP 8 OR WAIT 25 s', 'One shield lost', 1],
+  ['TAP 7', 'One shot hits 7', 1, 'hit'],
+  ['CHAIN REACTION', 'Fragments fly outward', 1, 'split'],
+  ['ALL CLEAR', 'Fragments destroy 8 and 5', 1, 'clear'],
+  ['TAP 8 OR WAIT 25 s', 'One shield lost', 1, 'miss'],
 ]
-export const width = 2220,
+export const width = 432 * frames.length + 60,
   height = 1130
 export const overview = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sum Patrol · Asteroid approach</title>
 <style>body{margin:0;background:#090f26}svg{display:block;width:100%;height:auto;font:900 16px 'Arial Black',Arial,sans-serif;stroke-linejoin:round;stroke-linecap:round}</style>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Sum Patrol. Three numbered asteroids grow over 25 seconds. Tap seven to blast all three. A wrong answer or timeout costs one shield.">
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Sum Patrol. Three numbered asteroids grow over 25 seconds. Tap seven to fire one shot. Seven breaks apart and its fragments destroy eight and five. A wrong answer or timeout costs one shield.">
 ${defs}${tempoDef}<defs><clipPath id="phone"><rect width="412" height="915" rx="23"/></clipPath></defs>
 ${
   txt(40, 64, 'SUM PATROL', 45, gold, 'start') +
   txt(418, 62, 'Asteroid approach', 32, ice, 'start') +
-  txt(2180, 60, 'PHONE   /   412 × 915', 20, soft, 'end') +
+  txt(width - 40, 60, 'PHONE   /   412 × 915', 20, soft, 'end') +
   line('M40 91H1316', steel, 2) +
-  line('M1348 91H2180', steel, 2)
+  line('M1348 91H' + (width - 40), steel, 2)
 }
 ${frames
-  .map(([key, title, t], i) => {
-    const color = i === 4 ? hot : i === 3 ? gold : mint
+  .map(([key, title, t, phase], i) => {
+    const color = phase === 'miss' ? hot : phase ? gold : mint
     return group(
       40 + 432 * i,
       0,
@@ -193,7 +234,7 @@ ${frames
         txt(0, 163, title, 26, ice, 'start') +
         box(-1, 184, 414, 917, ink, 24, steel, 2) +
         '<g transform="translate(0 185)" clip-path="url(#phone)">' +
-        flight(t, i === 3, i === 4) +
+        flight(t, phase) +
         '</g>',
     )
   })
