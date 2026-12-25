@@ -1,4 +1,4 @@
-# Astro Math (working title) - structure
+# Math Hyperdrive - structure
 
 Math Hyperdrive is a local Android arcade game.
 
@@ -33,7 +33,6 @@ src/script-run/   Node script wrapper (copied template)
 - `scripts/owner/` - owner-run steps; `owner-run.ps1` 1.0.0 and its example, copied from `~/.claude/templates/scripts`
 - `src/script-run/` - canonical Node script wrapper, `script-run` 1.1.0, copied verbatim; do not edit
 - `knip.json` - unused-code check configuration
-
 - `src/android/` and `anu.commands.json` - Android client, tests and remote build commands
 
 ## Where to find things
