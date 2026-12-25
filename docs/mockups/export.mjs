@@ -9,6 +9,23 @@ import { title, screen } from './screens.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const sheets = [
+  ['Ship hub', 'hub Choose a station'],
+  [
+    'Sum Patrol · cockpit',
+    'aim Aim',
+    'bolt Fire',
+    'hit Hit',
+    'miss Wrong answer',
+    'hazard Asteroid',
+    'results Debrief',
+  ],
+  [
+    'Coming soon · concept art',
+    'catch Planet Catch',
+    'moon Moon Hop',
+    'repair Reactor Repair',
+    'bonus Comet Rush',
+  ],
   [
     'Start and players',
     'title Launch',
@@ -17,37 +34,22 @@ const sheets = [
     'new Add pilot',
     'edit Edit picture',
   ],
-  ['Mission select', 'missions Grades and skills'],
-  ['First attack', 'first Slide to aim'],
-  [
-    'Shot and dodge',
-    'aim Aim',
-    'bolt Fire',
-    'split Hit',
-    'warning Drop',
-    'dodge Clear',
-    'impact Alternate • collision',
-  ],
-  ['Learning', 'miss First miss', 'retry Try again', 'reveal Second miss'],
-  ['Arcade progression', 'charge Third hit', 'boss Two claws', 'restored Station online'],
-  ['Pause and accessibility', 'pause Controls', 'still Reduced motion'],
-  ['Results and local scores', 'results Debrief', 'scores Device bests'],
+  ['Pause and scores', 'pause Controls', 'scores Device bests'],
   [
     'Family HQ',
     'tile Launch tile',
-    'first Standing play',
+    'aim Standing play',
     'pause Restricted settings',
     'idle Idle warning',
     'exit Returned',
   ],
   ['Connected preview', 'family Private family', 'world Eligible phone'],
-  ['Moon surface', 'moon Jetpack hop • power cell pickup'],
 ]
 const frames = new Map()
 function frame(device, state) {
   const [mode, ...words] = state.split(' ')
   const id = device + '-' + mode
-  const [w, h] = device === 'board' ? [1080, 1920] : device === 'compact' ? [360, 800] : [412, 915]
+  const [w, h] = device === 'board' ? [1080, 1920] : [412, 915]
   const label = words.join(' ')
   if (!frames.has(id)) {
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
@@ -63,25 +65,25 @@ const gallery = sheets
     const row = (name, device, items) =>
       `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
     return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
-${i === 8 ? '' : row('Phone · 412 × 915', 'phone', states)}
+${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
  ${row(
    'Wall · 1080 × 1920',
    'board',
    states.filter((s) => !s.startsWith('world')),
  )}
- ${i === 2 ? row('Compact · 360 × 800', 'compact', states) : ''}</section>`
+</section>`
   })
   .join('')
 writeFileSync(
   'index.html',
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} • Flight and Moon review</title><style>
+<title>${title} • Ship arcade review</title><style>
 body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;font:16px/1.5 'Segoe UI',sans-serif}
 h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
 section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
 figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
-</style><header>FLIGHT + MOON REVIEW &nbsp; / &nbsp; REV 02 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
-<p>Open any frame for the full vector view. PNG links show the native export.</p></header>
+</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 03 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
+<p>First flight · Local play · Addition within 10. Open any frame for the full vector view. PNG links show the native export.</p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
 )
 
@@ -97,6 +99,7 @@ const child = spawn(
     '--headless',
     '--disable-background-networking',
     '--disable-component-update',
+    '--disable-features=OptimizationHints,OptimizationGuideModelDownloading,OptimizationTargetPrediction',
     '--disable-sync',
     '--no-first-run',
     '--no-default-browser-check',
@@ -135,7 +138,9 @@ try {
       deviceScaleFactor: 1,
       mobile: false,
     })
-    await send('Page.navigate', { url: pathToFileURL(resolve(id + '.html')).href })
+    await send('Page.navigate', {
+      url: pathToFileURL(resolve(id + '.html')).href,
+    })
     const expression = `document.URL.endsWith('/${id}.html') && document.readyState==='complete' && Array.from(document.querySelectorAll('text')).filter(t=>{const b=t.getBoundingClientRect();return b.left<0||b.right>innerWidth||b.bottom>innerHeight||b.top<0}).map(t=>t.textContent)`
     let check
     for (let i = 0; i < 100 && !check; i++) {
@@ -144,13 +149,15 @@ try {
     }
     if (!check || check.length) throw Error(id + ' bounds ' + JSON.stringify(check))
     const png = Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64')
-    if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height) throw Error(id + ' dimensions')
+    if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height)
+      throw Error(id + ' dimensions')
     writeFileSync(id + '.png', png)
   }
+  await send('Page.navigate', { url: 'about:blank' })
   console.log(frames.size + ' frames exported')
 } finally {
   if (ws?.readyState === 1) ws.send(JSON.stringify({ id: 0, method: 'Browser.close' }))
-  const timer = setTimeout(() => child.kill(), 4000)
+  const timer = setTimeout(() => child.kill(), 15000)
   await stopped
   clearTimeout(timer)
   rmSync(profile, { recursive: true, maxRetries: 8, retryDelay: 250 })

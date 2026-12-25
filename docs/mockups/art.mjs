@@ -71,15 +71,10 @@ const pod =
   box(-36, -30, 72, 60, 'url(#glass)', 12, ink, 3) +
   pair(() => line('M14 -34h14', gold, 3) + line('M14 34h12', ink, 3)) +
   box(-9, 31, 18, 6, gold, 2)
-const claw =
-  pair(() => path('M4 -20L21 -15L29 11L11 30L14 8L3 2Z', 'url(#orange)', ink, 3)) +
-  dot(0, -12, 12, gold, ink, 3) +
-  dot(0, -12, 6, ink)
 export const defs = `<defs>${grad('sky', '#070b29', '#322083')}${grad('shell', ice, '#86bcff')}${grad('orange', '#ffb235', '#ff4737')}${grad('brass', '#fff99d', '#ff961a')}${grad('aqua', mint, '#0693d8')}${grad('glass', '#253475', '#0a1234')}${grad('rock', '#fc95ed', '#4832b4')}${flare('cloud', '#743cff')}${flare('glow', '#00ebff')}
 <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">${box(0, 0, 4, 1, '#03053233')}</pattern>
-<pattern id="bars" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">${box(0, 0, 20, 20, '#ff274225')}${box(0, 0, 8, 20, '#ff554553')}</pattern>
 <clipPath id="disc">${dot(0, 0, 90, ice)}</clipPath>
-${Object.entries({ cadet, kettle, ship, pirate, pod, claw, star })
+${Object.entries({ cadet, kettle, ship, pirate, pod, star })
   .map(([id, v]) => `<g id="${id}">${v}</g>`)
   .join('')}</defs>`
 export function sky(h, lit = false) {
@@ -161,5 +156,22 @@ export function jet(x, y, s = 1, r = 0) {
       path('M-10 32L0 99L10 32Z', mint) +
       use('ship', 0, 0),
     r,
+  )
+}
+const digits = ['75557', '26227', '71747', '71717', '55711', '74717', '74757', '71111', '75757', '75717']
+export function pixel(x, y, score, s) {
+  return group(
+    x,
+    y,
+    s,
+    String(score)
+      .padStart(4, '0')
+      .split('')
+      .map((n, i) =>
+        repeat(5, (j) =>
+          repeat(3, (k) => (digits[n][j] & (4 >> k) ? box(i * 4 + k, j, 0.94, 0.94, gold) : '')),
+        ),
+      )
+      .join(''),
   )
 }

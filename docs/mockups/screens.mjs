@@ -15,8 +15,9 @@ import {
   burst,
   jet,
 } from './art.mjs'
-import { flight, pixel } from './flight.mjs'
-import { moon } from './moon.mjs'
+import { pixel } from './art.mjs'
+import { cockpit, hub } from './bridge.mjs'
+import { arcade } from './arcade.mjs'
 
 export const title = 'Math Hyperdrive'
 const mid = (y, t, s = 17, c = ice) => txt(206, y, t, s, c)
@@ -75,34 +76,32 @@ function home(h, alt) {
   const y = h - 284,
     wall = h < 800
   return (
-    caption(wall ? 85 : 76, '★   CADET   /   MISSION 01   ★') +
+    caption(wall ? 85 : 76, '★   WELCOME ABOARD   ★') +
     logo(wall ? 177 : 197, alt) +
     group(
       206,
-      y - (wall ? 102 : 169),
+      y - (wall ? 108 : 178),
       wall ? 0.9 : 1.31,
       burst(0, 0, 1.45, mint) +
-        jet(-7, 0, 1.44, alt ? -16 : 17) +
+        jet(-7, 0, 1.18, alt ? -16 : 17) +
         use('kettle', 103, -36, 1.05, 14) +
         use('pirate', -110, -48, 0.84, -12),
     ) +
     scan(h) +
-    txt(206, y - 20, 'Restore power to Nova Station!', 17, ice, 'middle', outline) +
     button(y, 'PLAY AS GUEST  ▶', 'go') +
     button(y + 75, 'Maya', '', 24, 177) +
     button(y + 75, 'Leo', '', 211, 177) +
     avatar(54, y + 104, 0, 0.77) +
     avatar(241, y + 104, 1, 0.77) +
-    button(y + 148, 'Players', '', 24, 116) +
-    button(y + 148, 'Missions', '', 148, 116) +
-    button(y + 148, 'Scores', '', 272, 116)
+    button(y + 148, 'Players', '', 24, 177) +
+    button(y + 148, 'Scores', '', 211, 177)
   )
 }
 function players(y, mode) {
   if (mode === 'switch')
     return (
       stamp(y, 'Choose a pilot') +
-      caption(y + 36, 'TAP A PILOT TO LAUNCH') +
+      caption(y + 36, 'TAP A PILOT TO ENTER THE HUB') +
       ['Maya', 'Leo', 'Nia']
         .map(
           (t, i) =>
@@ -133,7 +132,7 @@ function players(y, mode) {
     avatar(62, y + 60, 3, 0.88) +
     txt(103, y + 69, 'Kai│', 25, ice, 'start') +
     button(y + 110, 'Cancel', '', 24, 125) +
-    button(y + 110, 'Save &amp; play', 'go', 160, 228) +
+    button(y + 110, 'Save', 'go', 160, 228) +
     box(0, y + 192, 412, 399, ink, 16) +
     repeat(30, (i) =>
       button(
@@ -146,56 +145,20 @@ function players(y, mode) {
     )
   )
 }
-function missions(y) {
-  return (
-    stamp(y, 'Mission select') +
-    caption(y + 35, 'MAYA    /    CADET') +
-    button(y + 57, 'Grades 1–2  ▾', '', 24, 174) +
-    button(y + 57, 'Addition  ▾', '', 209, 179) +
-    panel(y + 140, 269) +
-    repeat(3, (i) => {
-      const row = y + 153 + i * 86
-      return (
-        avatar(67, row + 32, [3, 1, 2][i]) +
-        txt(
-          111,
-          row + 29,
-          ['01   First light', '02   Solar rush', '03   Salvage rig'][i],
-          19,
-          ice,
-          'start',
-        ) +
-        txt(
-          111,
-          row + 51,
-          ['✓  Complete    •    58 / 72', '12 pods    •    Ready', 'Boss locked    •    Get 9/12 in M02'][
-            i
-          ],
-          13,
-          i === 1 ? gold : soft,
-          'start',
-        ) +
-        (i === 1 ? box(30, row - 4, 352, 77, 'none', gold, 2) : '')
-      )
-    }) +
-    button(y + 433, 'Launch mission 02', 'go') +
-    button(y + 506, 'Back')
-  )
-}
 function settings(y, wall) {
   return (
     stamp(y, 'Paused') +
-    caption(y + 34, 'M01    /    FIRST LIGHT') +
-    ['Sound', 'Reduced motion', 'Bigger numbers', 'Dodge time']
+    caption(y + 34, 'COCKPIT    /    SUM PATROL') +
+    ['Sound', 'Reduced motion', 'Bigger numbers', 'Aim help']
       .map(
         (t, i) =>
           button(y + 60 + 72 * i, '') +
           txt(43, y + 95 + i * 72, t, 17, ice, 'start') +
-          txt(363, y + 95 + i * 72, ['Muted', 'On', 'On', '2.4 sec'][i], 17, mint, 'end'),
+          txt(363, y + 95 + i * 72, ['Muted', 'On', 'On', 'Snap'][i], 17, mint, 'end'),
       )
       .join('') +
     panel(y + 350, 62) +
-    mid(y + 375, '!  Stripes mean danger.   ✓  Safe to fly.', 15) +
+    mid(y + 375, 'Drag the stick. Release to fire.', 15) +
     mid(
       y + 396,
       wall ? 'Account settings locked on this board.' : 'Take your time with every sum.',
@@ -208,20 +171,20 @@ function settings(y, wall) {
 }
 function result(h, y) {
   return (
-    burst(206, y + 30, 1.5) +
-    jet(206, y + 16, 1.03, 12) +
+    burst(206, y + 12, 0.92) +
+    jet(206, y - 8, 0.76, 12) +
     use('kettle', 287, y + 8, 0.91, 10) +
-    stamp(y + 112, 'Mission complete!', 31) +
+    stamp(y + 112, 'Patrol complete!', 31) +
     panel(y + 139, 246) +
-    caption(y + 170, 'M01    /    MAYA    /    PERSONAL BEST') +
-    pixel(96, y + 191, 58, 10) +
-    txt(264, y + 236, '/ 72', 27, soft, 'start') +
+    caption(y + 170, 'SUM PATROL    /    MAYA    /    PERSONAL BEST') +
+    pixel(96, y + 191, 50, 10) +
+    txt(264, y + 236, '/ 60', 27, soft, 'start') +
     mid(y + 284, '5 / 6 first answers correct    +50', 17) +
-    mid(y + 317, '4 clean dodges    +8', 17, gold) +
+    mid(y + 317, '1 sum solved with help', 17, gold) +
     mid(y + 360, '✓  Saved on this device   •   Offline', 15, mint) +
     scan(h) +
     button(y + 405, 'Replay  ↻', 'go') +
-    button(y + 481, 'Next mission', '', 24, 177) +
+    button(y + 481, 'Ship hub', '', 24, 177) +
     button(y + 481, 'Scores', '', 211, 177)
   )
 }
@@ -230,7 +193,7 @@ function standings(y, mode) {
     family = mode === 'family'
   return (
     stamp(y, world ? 'World' : family ? 'Family crew' : 'This device') +
-    caption(y + 34, world ? 'RANKED    /    ACCEPTED RUNS' : 'MISSION 01    /    BEST RUNS') +
+    caption(y + 34, world ? 'RANKED    /    ACCEPTED RUNS' : 'SUM PATROL    /    BEST RUNS') +
     panel(y + 59, 255) +
     repeat(3, (i) => {
       const row = y + 105 + i * 80
@@ -245,7 +208,7 @@ function standings(y, mode) {
           ice,
           'start',
         ) +
-        txt(357, row + 7, (world ? [144, 142, 140] : [72, 58, 46])[i], 23, mint, 'end')
+        txt(357, row + 7, (world ? [60, 60, 50] : [60, 50, 40])[i], 23, mint, 'end')
       )
     }) +
     panel(y + 333, 109) +
@@ -274,7 +237,7 @@ function wallFlow(y, mode) {
       stamp(y, 'Family HQ') +
       caption(y + 43, 'GAMES') +
       slab(77, y + 107, 258, 231, 'url(#glass)', mint) +
-      jet(206, y + 185, 1.14, 10) +
+      jet(206, y + 175, 0.85, 10) +
       stamp(y + 310, title, Math.min(24, 240 / title.length)) +
       (mode === 'exit'
         ? panel(y + 379, 84) +
@@ -304,8 +267,6 @@ export function screen(h, mode) {
       case 'new':
       case 'edit':
         return players(y, mode)
-      case 'missions':
-        return missions(y)
       case 'pause':
         return settings(y, wall)
       case 'results':
@@ -318,31 +279,23 @@ export function screen(h, mode) {
       case 'idle':
       case 'exit':
         return wallFlow(y, mode)
-      case 'restored':
-        return (
-          burst(206, y + 108, 2.1) +
-          jet(206, y + 121, 1.5, 13) +
-          stamp(y + 278, 'Power restored!') +
-          panel(y + 313, 98) +
-          caption(y + 350, 'MISSION 03   /   9 OF 9 RIVETS') +
-          mid(y + 387, 'Nova Station shines again.') +
-          button(y + 463, 'See results', 'go')
-        )
       default:
         return ''
     }
   }
   const menu = body()
   const header =
-    menu && !wall && !['title', 'alt', 'restored', 'results'].includes(mode)
-      ? group(206, 155, 1, jet(-24, 0, 1.21, 14) + use('kettle', 81, -20, 1.02, 9))
+    menu && !wall && !['title', 'alt', 'results'].includes(mode)
+      ? group(206, 155, 1, jet(-24, 0, 1.04, 14) + use('kettle', 81, -20, 1.02, 9))
       : ''
   return (
     (menu
-      ? sky(h, ['results', 'restored'].includes(mode)) + header + menu
-      : mode === 'moon'
-        ? moon(h)
-        : flight(h, mode)) +
+      ? sky(h, mode === 'results') + header + menu
+      : mode === 'hub'
+        ? hub(h)
+        : ['moon', 'catch', 'repair', 'bonus'].includes(mode)
+          ? arcade(h, mode)
+          : cockpit(h, mode)) +
     (wall && !['tile', 'exit'].includes(mode)
       ? box(15, 7, 231, 44, ink, 13, soft, 2) + txt(130, 35, '‹  Back to Family HQ', 16)
       : '')
