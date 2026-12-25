@@ -41,6 +41,7 @@ const sheets = [
     'exit Returned',
   ],
   ['Connected preview', 'family Private family', 'world Eligible phone'],
+  ['Moon surface', 'moon Jetpack hop • power cell pickup'],
 ]
 const frames = new Map()
 function frame(device, state) {
@@ -74,12 +75,12 @@ ${i === 8 ? '' : row('Phone · 412 × 915', 'phone', states)}
 writeFileSync(
   'index.html',
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} • Flight review</title><style>
+<title>${title} • Flight and Moon review</title><style>
 body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;font:16px/1.5 'Segoe UI',sans-serif}
 h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
 section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
 figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
-</style><header>FLIGHT REVIEW &nbsp; / &nbsp; REV 01 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
+</style><header>FLIGHT + MOON REVIEW &nbsp; / &nbsp; REV 02 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
 <p>Open any frame for the full vector view. PNG links show the native export.</p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
 )

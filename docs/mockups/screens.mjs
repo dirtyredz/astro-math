@@ -16,6 +16,7 @@ import {
   jet,
 } from './art.mjs'
 import { flight, pixel } from './flight.mjs'
+import { moon } from './moon.mjs'
 
 export const title = 'Astro Math'
 const mid = (y, t, s = 17, c = ice) => txt(206, y, t, s, c)
@@ -337,7 +338,11 @@ export function screen(h, mode) {
       ? group(206, 155, 1, jet(-24, 0, 1.21, 14) + use('kettle', 81, -20, 1.02, 9))
       : ''
   return (
-    (menu ? sky(h, ['results', 'restored'].includes(mode)) + header + menu : flight(h, mode)) +
+    (menu
+      ? sky(h, ['results', 'restored'].includes(mode)) + header + menu
+      : mode === 'moon'
+        ? moon(h)
+        : flight(h, mode)) +
     (wall && !['tile', 'exit'].includes(mode)
       ? box(15, 7, 231, 44, ink, 13, soft, 2) + txt(130, 35, '‹  Back to Family HQ', 16)
       : '')
