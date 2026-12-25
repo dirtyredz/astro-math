@@ -24,12 +24,12 @@ const steel = '#535da9'
 const glass = 'url(#glass)'
 const outline = 'paint-order="stroke" stroke="' + ink + '" stroke-width="7"'
 
-export function instruments(clear, damage) {
+export function instruments(clear, damage, prompt) {
   const edge = damage ? hot : mint
   return (
     box(122, 0, 168, 75, glass, 14, edge, 3) +
     txt(206, 21, 'SUM PATROL', 13, edge) +
-    txt(206, 59, clear || damage ? '3 + 4 = 7' : '3 + 4 = ?', 31) +
+    (prompt ?? txt(206, 59, clear || damage ? '3 + 4 = 7' : '3 + 4 = ?', 31)) +
     txt(61, 32, 'SHIELDS', 14, mint) +
     box(14, 38, 94, 32, ink, 8, steel, 2) +
     repeat(damage ? 2 : 3, (i) =>
@@ -49,14 +49,14 @@ export function instruments(clear, damage) {
   )
 }
 
-export function hud(clear) {
+export function hud(clear, question = '3 / 6') {
   return (
     box(12, 25, 222, 68, glass, 21, mint, 3) +
     txt(54, 64, 'SCORE', 15, soft) +
     pixel(93, 39, clear ? 30 : 20, 8) +
     box(244, 25, 94, 58, ink, 14, mint, 2) +
     txt(291, 46, 'SUM PATROL', 12, mint) +
-    txt(291, 72, '3 / 6', 22) +
+    txt(291, 72, question, 22) +
     box(350, 25, 48, 48, ink, 15, soft, 2) +
     line('M368 41v16M380 41v16', ice, 5)
   )
@@ -73,7 +73,7 @@ export function asteroid(n, scale, angle) {
   )
 }
 
-function explosion(i) {
+export function explosion(i) {
   return (
     dot(0, 0, 103, 'url(#glow)') +
     burst(0, 0, 0.86, gold) +

@@ -2,6 +2,15 @@
 
 [Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 05 has 30 phone frames at 412 × 915 and 24 wall frames at 1080 × 1920. Names and scores are examples.
 
+## Motion studies · dk-a714e477
+
+Open either standalone preview locally. Pause or scrub to compare with the 412 × 915 phone and 1080 × 1920 board frames. Both previews start with Motion OFF if the system requests reduced motion.
+
+- [Play between waves](motion-jump.html) · [Storyboard](index.html#s12). Score and energy land with the burst at 0 ms. Fragments clear by 400 ms. Streaks expand from 180–800 ms, the dashboard changes from 600–880 ms and the next rocks settle from 880–1,100 ms. Enable answers and start the full 25 s approach **only at 1,100 ms**. Motion OFF holds the solved sum and +10 for 360 ms, then cuts directly to the ready wave with all 25 s. The preview loops after a short hold.
+- [Tap Tempo](motion-idle.html) · [Key frames](index.html#s13). One 4,000 ms loop lifts Tempo at 1,000 ms, blinks for 160 ms around 2,000 ms and dips at 3,000 ms. The rock drifts and two stars alternate brightness. Tap for a 720 ms hop and heart eyes while the loop continues. Motion OFF keeps the hub still and swaps only the eyes on tap.
+
+Run `node docs/mockups/export.mjs --motion` to regenerate both players, the 24 HTML/PNG pairs and the gallery. [motion.mjs](motion.mjs) drives both the players and the stills.
+
 ## Revision 06 · S2-P local pilots
 
 [Review the local pilots gallery](index.html#s11). Owner approval is pending for all three sizes. Each of the 13 views has a 412 × 915 phone, a 1080 × 1920 portrait board and a 360 × 800 compact phone export. Revision 05 studies remain available for reference.

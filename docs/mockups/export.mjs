@@ -11,10 +11,12 @@ import { names, sheet, tempoDef } from './sidekicks.mjs'
 import { defs } from './art.mjs'
 import { title, screen } from './screens.mjs'
 import { pilotSheets, pilotScreen } from './players.mjs'
+import { stories, motionFrame, preview } from './motion.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const handsOnly = process.argv.includes('--hands')
 const playersOnly = process.argv.includes('--players')
+const motionOnly = process.argv.includes('--motion')
 const sheets = [
   [
     'Sidekicks',
@@ -63,6 +65,11 @@ const sheets = [
     ...grips.map((name, i) => 'hand-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
   ],
   ['S2-P · Local pilots', ...pilotSheets],
+  ...stories.map(([id, name, beats]) => [
+    name,
+    ...beats.map(([key, label]) =>
+      `motion-${id}-${key} ${isNaN(Number(key)) ? '' : key + ' ms · '}${label}`),
+  ]),
 ]
 const frames = new Map()
 function frame(device, state) {
@@ -79,11 +86,13 @@ function frame(device, state) {
   const label = words.join(' ')
   const hand = mode === 'hands' || mode.startsWith('hand-')
   const pilot = mode.startsWith('s2-')
-  if (!frames.has(id) && (!handsOnly || hand) && (!playersOnly || pilot)) {
+  const motion = mode.startsWith('motion-')
+  if (!frames.has(id) && (!handsOnly || hand) && (!playersOnly || pilot) && (!motionOnly || motion)) {
     let content
     if (mode === 'hands') content = comparison()
     else if (hand) content = cockpit(h, mode)
     else if (pilot) content = pilotScreen((412 * h) / w, mode)
+    else if (motion) content = motionFrame((412 * h) / w, mode)
     else if (device) content = screen((412 * h) / w, mode)
     else content = sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
@@ -99,7 +108,9 @@ const gallery = sheets
   .map(([heading, ...states], i) => {
     const row = (name, device, items) =>
       `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
-    return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
+    const story = stories.find(([, name]) => name === heading)
+    const link = story ? `<a href="motion-${story[0]}.html">▶ Play animation · Try Motion OFF</a>` : ''
+    return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>${link}
 ${
   heading === 'Pilot grips'
     ? row('Phone · 412 × 915 and enlarged details', '', states)
@@ -124,11 +135,16 @@ h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;m
 section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
 figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
 </style><header>SHIP ARCADE &nbsp; / &nbsp; REV 06 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
-<p><a href="#s${sheets.length}">Review S2-P · Local pilots</a> · Earlier studies remain below. Open a frame for the full vector view or its PNG for native pixels.</p></header>
+<p>Motion studies · <a href="motion-jump.html">Play between waves</a> · <a href="motion-idle.html">Tap Tempo</a> · <a href="#s11">Review S2-P · Local pilots</a></p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
 )
 
 if (!handsOnly && !playersOnly) {
+  for (const [id, name] of stories)
+    writeFileSync('motion-' + id + '.html', preview(id, name, defs + cadetDefs + tempoDef))
+}
+
+if (!handsOnly && !playersOnly && !motionOnly) {
   const { overview, width, height } = await import('./approach.mjs')
   writeFileSync('approach.html', overview)
   frames.set('approach', [width, height])
@@ -218,6 +234,57 @@ try {
     if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height)
       throw Error(id + ' dimensions')
     writeFileSync(id + '.png', png)
+  }
+  if (!handsOnly && !playersOnly) {
+    for (const [id] of stories) {
+      const url = pathToFileURL(resolve('motion-' + id + '.html')).href
+      await send('Page.navigate', { url })
+      const expression = `document.URL === ${JSON.stringify(url)} && document.readyState === 'complete' && (async () => {
+        const get = id => document.getElementById(id)
+        const layer = id => document.querySelector('[data-layer="'+id+'"]')
+        const visible = id => Number(layer(id).getAttribute('opacity')) > 0
+        const home = '${id}' === 'idle'
+        if (get('motion').textContent === 'Motion OFF') get('motion').click()
+        const first = get('time').value
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        if (first === get('time').value) return 'clock'
+        const seek = ms => {
+          get('time').value = ms
+          get('time').dispatchEvent(new Event('input'))
+        }
+        seek(home ? 2000 : 480)
+        if (!visible(home ? 'blink' : 'warp')) return 'scrub'
+        if (home) {
+          get('tap').click()
+          await new Promise(resolve => setTimeout(resolve, 100))
+          if (!visible('hearts') || !visible('sparks') || visible('blink')) return 'reaction'
+        } else {
+          seek(800)
+          if (!visible('prompt') || visible('wave')) return 'prompt'
+          seek(1100)
+          if (!visible('ready') || !visible('wave') || !visible('fourth')) return 'arrival'
+        }
+        get('motion').click()
+        if (home) {
+          const before = layer('buddy').getAttribute('transform')
+          layer('buddy').dispatchEvent(new MouseEvent('click'))
+          if (!visible('hearts') || visible('sparks') || before !== layer('buddy').getAttribute('transform')) return 'tap'
+        } else {
+          seek(0)
+          if (visible('blast') || !visible('reward')) return 'off reward'
+          seek(480)
+          if (visible('warp') || !visible('wave') || !visible('fourth')) return 'off wave'
+        }
+        return 'ok'
+      })()`
+      let result
+      for (let i = 0; i < 100 && !result; i++) {
+        await sleep(15)
+        const check = await send('Runtime.evaluate', { expression, awaitPromise: true })
+        result = check.exceptionDetails?.exception?.description ?? check.result.value
+      }
+      if (result !== 'ok') throw Error(id + ' playback ' + result)
+    }
   }
   await send('Page.navigate', { url: 'about:blank' })
   console.log(frames.size + ' frames exported')

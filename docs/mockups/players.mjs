@@ -90,7 +90,7 @@ function identity(i, y, detail, tag, selected = false) {
   )
 }
 
-function hub(h, i) {
+export function hub(h, i, scene = {}) {
   const y = h - 328
   const cy = (y + 138) / 2
   return (
@@ -102,11 +102,10 @@ function hub(h, i) {
       cy,
       h < 800 ? 1 : 1.18,
       dot(0, 0, 120, 'url(#glow)') +
-        rock(-108, -20, 0.39, 17) +
+        (scene.rock ?? rock(-108, -20, 0.39, 17)) +
         use('helmet', 0, 0, 1.18) +
-        use('tempo', 121, 30, 0.92, 9) +
-        use('star', -88, 43, 1.2) +
-        use('star', 85, -58, 0.9),
+        (scene.tempo ?? use('tempo', 121, 30, 0.92, 9)) +
+        (scene.stars ?? use('star', -88, 43, 1.2) + use('star', 85, -58, 0.9)),
     ) +
     group(
       0,
@@ -212,14 +211,15 @@ function picker(y) {
   )
 }
 
-function patrol(h) {
+export function patrol(h, scene = {}) {
   const y = h - 310
   return (
-    canopy(h) +
-    hud(false) +
-    group(94, y * 0.49, 1, asteroid(6, 0.83, -24)) +
-    group(206, y * 0.72, 1, asteroid(7, 0.95, 10)) +
-    group(318, y * 0.49, 1, asteroid(8, 0.83, 35)) +
+    canopy(h, scene.trails) +
+    (scene.hud ?? hud(false)) +
+    (scene.field ??
+      group(94, y * 0.49, 1, asteroid(6, 0.83, -24)) +
+        group(206, y * 0.72, 1, asteroid(7, 0.95, 10)) +
+        group(318, y * 0.49, 1, asteroid(8, 0.83, 35))) +
     group(
       0,
       y,
@@ -229,7 +229,13 @@ function patrol(h) {
         txt(147, 6, 'Maya', 21, mint) +
         use('tempo', 355, -3, 0.84, -9),
     ) +
-    dashboard(h, 'aim', 0, instruments(false, false), 'Tap a number to fire')
+    dashboard(
+      h,
+      'aim',
+      0,
+      scene.panel ?? instruments(false, false),
+      scene.caption ?? 'Tap a number to fire',
+    )
   )
 }
 
