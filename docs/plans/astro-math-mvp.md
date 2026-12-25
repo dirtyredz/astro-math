@@ -17,6 +17,8 @@ Source for all rows is the owner, 2026-12-25 at approximately 1:10 PM CT, relaye
 
 Written by the project lead after the plan-trimmer pass. **Where this differs from the text below, this section wins.** No owner ask is cut or narrowed: all six rows stay, spread across the slices.
 
+**Action redesign (2026-12-25): [astro-math-action.md](astro-math-action.md) replaces the game concept, art, sound, names, S1–S3 gameplay and mockup list in this plan**, including the garden/moth rows below. Everything else here stands. Its S2 boss, combos and two automatic power-ups are kept: they are what makes it an arcade game.
+
 | Item | Ruling | Why |
 |---|---|---|
 | First mockup round | **Kept, scoped:** S1–S4 screens on phone and wall, plus one preview sheet of the family board and World. Detailed account, family and World flows are mocked and approved before their own slices. Owner confirms this when approving. | The first playable should not wait on screens built much later. |
