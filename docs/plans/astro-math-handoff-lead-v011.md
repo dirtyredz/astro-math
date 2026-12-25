@@ -7,14 +7,14 @@
 ## State
 - Local `main` holds the app (0.1.1) and mockups. ANU project `astro-math`: `fastCheck`, `androidDebug`. No Gradle on Valhalla; nothing has run on an emulator. The owner playtests on their phone.
 - GitHub `dirtyredz/astro-math` is **public**, no license (owner-facing note sent by Skippy). **Source pushed** (cd657d2) after sign-off PASS.
-- Releases: `v0.1.0-s1` (debug APK). `v0.1.1-s1`: see "Running / pending".
+- Releases: `v0.1.0-s1` (debug APK). `v0.1.1-s1` published (from 0aeb87b, ANU fastCheck + androidDebug, 17 tests). Owner playtest of it is pending.
 
 ## Review
 - S1 sign-off PASS on round 3 (Skippy approved the S1 validation gate).
 
 ## Running / pending
-- ANU check of `0aeb87b` (0.1.1) by a watcher agent of the old lead; then publish `v0.1.1-s1` pre-release with the debug APK.
-- LAN mockup gallery http://192.168.1.33:8765/ (node `.tmp/mockup-server.cjs`, hidden process, exits after 48h). Also serves `/math-hyperdrive.apk` (the old 0.1.0).
+- No agent jobs running.
+- LAN mockup gallery http://192.168.1.33:8765/ (node `.tmp/mockup-server.cjs`, hidden process, exits after 48h). Also serves `/math-hyperdrive.apk` (now 0.1.1).
 
 ## Branches and worktrees (under `~/projects/.worktrees/astro-math/`)
 - `s1` = `work/dk-9425576c/ss1`: landed in local main.
