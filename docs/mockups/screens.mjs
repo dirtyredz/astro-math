@@ -19,6 +19,9 @@ import { pixel } from './art.mjs'
 import { cockpit, hub } from './bridge.mjs'
 import { arcade } from './arcade.mjs'
 
+import { shop } from './shop.mjs'
+import { customize } from './customize.mjs'
+
 export const title = 'Math Hyperdrive'
 const mid = (y, t, s = 17, c = ice) => txt(206, y, t, s, c)
 const slab = (x, y, w, h, fill, b) =>
@@ -41,7 +44,7 @@ const outline = 'stroke="#080e32" stroke-width="6" paint-order="stroke"'
 const caption = (y, t) => txt(206, y, t, 14, mint, 'middle', outline)
 const panel = (y, height) => box(22, y, 368, height, '#080e32f5', 20, '#656dcc', 2)
 const stamp = (y, t, size = 32) => txt(206, y, t, size, ice, 'middle', outline)
-const portraits = ['cadet', 'kettle', 'pirate', 'ship']
+const portraits = ['cadet', 'tempo', 'pirate', 'ship']
 const avatar = (x, y, i, s = 1) =>
   dot(x, y, 28 * s, ink, mint, 2) + use(portraits[i], x, y, [0.72, 0.66, 0.65, 0.39][i] * s)
 const logo = (y, alt) =>
@@ -84,7 +87,7 @@ function home(h, alt) {
       wall ? 0.9 : 1.31,
       burst(0, 0, 1.45, mint) +
         jet(-7, 0, 1.18, alt ? -16 : 17) +
-        use('kettle', 103, -36, 1.05, 14) +
+        use('tempo', 103, -36, 1.05, 14) +
         use('pirate', -110, -48, 0.84, -12),
     ) +
     scan(h) +
@@ -173,7 +176,7 @@ function result(h, y) {
   return (
     burst(206, y + 12, 0.92) +
     jet(206, y - 8, 0.76, 12) +
-    use('kettle', 287, y + 8, 0.91, 10) +
+    use('tempo', 287, y + 8, 0.91, 10) +
     stamp(y + 112, 'Patrol complete!', 31) +
     panel(y + 139, 246) +
     caption(y + 170, 'SUM PATROL    /    MAYA    /    PERSONAL BEST') +
@@ -246,7 +249,7 @@ function wallFlow(y, mode) {
         : '')
     )
   return (
-    use('kettle', 206, y + 116, 2.11, -12) +
+    use('tempo', 206, y + 116, 2.11, -12) +
     panel(y + 220, 206) +
     stamp(y + 270, 'Still flying?') +
     mid(y + 319, 'Family HQ in 15 seconds', 21, gold) +
@@ -260,6 +263,10 @@ export function screen(h, mode) {
     y = h - 591
   const body = () => {
     switch (mode) {
+      case 'shop':
+        return shop(h)
+      case 'customize':
+        return customize(h)
       case 'title':
       case 'alt':
         return home(h, mode === 'alt')
@@ -285,8 +292,8 @@ export function screen(h, mode) {
   }
   const menu = body()
   const header =
-    menu && !wall && !['title', 'alt', 'results'].includes(mode)
-      ? group(206, 155, 1, jet(-24, 0, 1.04, 14) + use('kettle', 81, -20, 1.02, 9))
+    menu && !wall && !['title', 'alt', 'results', 'customize', 'shop'].includes(mode)
+      ? group(206, 155, 1, jet(-24, 0, 1.04, 14) + use('tempo', 81, -20, 1.02, 9))
       : ''
   return (
     (menu

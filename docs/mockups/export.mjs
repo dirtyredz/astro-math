@@ -4,11 +4,19 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { cadetDefs } from './customize.mjs'
+import { names, sheet, tempoDef } from './sidekicks.mjs'
 import { defs } from './art.mjs'
 import { title, screen } from './screens.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const sheets = [
+  [
+    'Sidekicks',
+    'sidekicks All seven',
+    ...names.map((name, i) => 'sidekick-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
+  ],
+  ['Player setup', 'customize Customize cadet and grade', 'shop Points shop'],
   ['Ship hub', 'hub Choose a station'],
   [
     'Sum Patrol · cockpit',
@@ -48,13 +56,13 @@ const sheets = [
 const frames = new Map()
 function frame(device, state) {
   const [mode, ...words] = state.split(' ')
-  const id = device + '-' + mode
+  const id = device ? device + '-' + mode : mode
   const [w, h] = device === 'board' ? [1080, 1920] : [412, 915]
   const label = words.join(' ')
   if (!frames.has(id)) {
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
 <style>body{margin:0;background:#070b29}svg{display:block;margin:auto;width:min(100vw,${(100 * w) / h}vh);height:auto;font:900 16px 'Arial Black',Arial,sans-serif;stroke-linejoin:round;stroke-linecap:round}</style>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${screen((412 * h) / w, mode)}</svg>`
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${cadetDefs}${tempoDef}${device ? screen((412 * h) / w, mode) : sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)}</svg>`
     writeFileSync(id + '.html', source)
     frames.set(id, [w, h])
   }
@@ -65,12 +73,16 @@ const gallery = sheets
     const row = (name, device, items) =>
       `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
     return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
-${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
+${
+  heading === 'Sidekicks'
+    ? row('Phone · 412 × 915', '', states)
+    : `${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
  ${row(
    'Wall · 1080 × 1920',
    'board',
    states.filter((s) => !s.startsWith('world')),
- )}
+ )}`
+}
 </section>`
   })
   .join('')
@@ -82,7 +94,7 @@ body{background:#080d25;color:#f1f6ff;max-width:1400px;margin:auto;padding:4vw;f
 h1{font:italic 900 clamp(38px,8vw,96px) 'Arial Black',sans-serif;color:#ffdf54;margin:0}a,h3{color:#60ffe4}
 section{border-top:1px solid #364378;margin-top:3em}div,nav{display:flex;flex-wrap:wrap;gap:20px}
 figure{width:min(100%,256px);margin:0}img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px}
-</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 03 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
+</style><header>SHIP ARCADE &nbsp; / &nbsp; REV 05 &nbsp; / &nbsp; PENDING APPROVAL<h1>${title}</h1>
 <p>First flight · Local play · Addition within 10. Open any frame for the full vector view. PNG links show the native export.</p></header>
 <nav>${sheets.map(([t], i) => `<a href="#s${i + 1}">${i + 1}. ${t}</a>`).join('')}</nav>${gallery}</html>`,
 )
@@ -148,7 +160,26 @@ try {
       check = (await send('Runtime.evaluate', { expression, returnByValue: true })).result.value
     }
     if (!check || check.length) throw Error(id + ' bounds ' + JSON.stringify(check))
-    const png = Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64')
+    if (id.endsWith('-customize')) {
+      const test = await send('Runtime.evaluate', {
+        expression: `Array.from(document.querySelectorAll('[data-choice]')).every(button=>{
+          const {choice,index,value}=button.dataset
+          const selected=()=>document.querySelector('[data-choice="'+choice+'"][aria-pressed=true]')
+          const previous=selected()
+          button.dispatchEvent(new MouseEvent('click'))
+          const updated=selected()===button && (choice==='grade' || (value.startsWith('#')
+            ? document.getElementById('setup').style.getPropertyValue('--'+choice)===value
+            : document.querySelector('[data-part="'+choice+'"][visibility=visible]').dataset.index===index))
+          previous.dispatchEvent(new MouseEvent('click'))
+          return updated
+        })`,
+      })
+      if (!test.result.value) throw Error(id + ' preview selection')
+    }
+    const png = Buffer.from(
+      (await send('Page.captureScreenshot', { format: 'png' })).data,
+      'base64',
+    )
     if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height)
       throw Error(id + ' dimensions')
     writeFileSync(id + '.png', png)
