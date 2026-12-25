@@ -3,7 +3,7 @@
 An original math arcade game for kids, built portrait-first for the family wall board and phones.
 
 The [first Android slice](docs/FEATURES.md) includes the ship hub, one local cadet and Sum Patrol.
-Android build and physical phone validation are pending. Accounts, family boards and World are later slices.
+Test builds are under [Releases](https://github.com/dirtyredz/astro-math/releases). Accounts, family boards and World are later slices.
 
 ## Tooling
 
