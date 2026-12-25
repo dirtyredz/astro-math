@@ -36,3 +36,25 @@ test("debug builds use the shared project signer", () => {
     "e71713c05e9b7d1229eefc8a6ddb8398848b3ef815f13442cb6fc7a632f2c82a",
   );
 });
+
+test("both launcher entries use the adaptive icon", () => {
+  const manifest = app("src/main/AndroidManifest.xml").toString();
+  assert.ok(
+    manifest.includes('android:icon="@mipmap/ic_launcher"'),
+    "missing icon",
+  );
+  assert.ok(
+    manifest.includes('android:roundIcon="@mipmap/ic_launcher"'),
+    "missing round icon",
+  );
+  const icon = app("src/main/res/mipmap-anydpi/ic_launcher.xml").toString();
+  for (const layer of ["background", "foreground", "monochrome"]) {
+    assert.ok(
+      icon.includes(`<${layer} android:drawable="@drawable/launcher_${layer}"`),
+    );
+    assert.match(
+      app(`src/main/res/drawable/launcher_${layer}.xml`).toString(),
+      /<vector /,
+    );
+  }
+});
