@@ -99,3 +99,10 @@ Validation: none (gameplay design, JVM coverage and owner phone playtest).
 - Grade selection and K–5 question generation already exist in this tree. Assume the brief means grade-specific **timing** is future work. All grades initially receive 25 seconds.
 - The approved mockup lives outside this worktree. Use it as the visual reference without requiring a mockup import.
 - Docket returned `DOCKET_NOT_A_REPO` in this read-only environment. Both item bodies were read directly. No claims or item changes were made. The implementer should follow `docket guide`, claim the work in the implementation worktree and release it when finished.
+## Validation (late-frame fix, added at sign-off)
+
+- Metric: a three-second delayed tick on the third impact still shows "Shields down!".
+- Method: the same JVM scenario run on both revisions on ANU.
+- Target: candidate enters GAME_OVER at age zero, holds through 1,499 ms, restarts at 1,500 ms; baseline skips the interval.
+- Baseline: a5dc755 (published v0.1.2). Candidate: 3f1c64c (code equals HEAD).
+- Everything else: Validation none (owner-approved gameplay design; phone playtest pending).
