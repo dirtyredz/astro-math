@@ -100,10 +100,11 @@ export const cadetDefs =
   '</g><g id="cadet">' +
   use('helmet', 0, 0, 0.54) +
   '</g></defs>'
-function options([label, key, items, selected], y) {
-  const step = 360 / items.length
+function options([label, key, items, selected], y, large = false) {
+  const columns = large && items.length === 8 ? 4 : items.length
+  const step = 360 / columns
   return (
-    txt(26, y - 31, label, 16, ice, 'start') +
+    txt(26, y - (large ? 36 : 31), label, 16, ice, 'start') +
     items
       .map((value, i) => {
         const icon =
@@ -115,11 +116,20 @@ function options([label, key, items, selected], y) {
                 ? txt(0, 7, value, 20)
                 : dot(0, 0, 15, value, soft, 1.3)
         return group(
-          26 + step * (i + 0.5),
-          y,
+          26 + step * ((i % columns) + 0.5),
+          y + Math.floor(i / columns) * 60,
           1,
           `<g data-choice="${key}" data-index="${i}" data-value="${value.startsWith('#') ? value : i}" role="button" tabindex="0" aria-label="${label} ${key === 'grade' ? value : i + 1}" aria-pressed="${selected === i}">` +
-            box(-step / 2 + 3, -20, step - 6, 40, '#223677', 12, '#5366ac', 1.5) +
+            box(
+              -step / 2 + 3,
+              large ? -28 : -20,
+              step - 6,
+              large ? 56 : 40,
+              '#223677',
+              12,
+              '#5366ac',
+              1.5,
+            ) +
             icon +
             group(
               step / 2 - 6,
@@ -133,25 +143,41 @@ function options([label, key, items, selected], y) {
       .join('')
   )
 }
-export function customize(h) {
+export function customize(h, pilot = '') {
   const wall = h < 800
+  const large = pilot && !wall
   return (
     `<g id="setup" style="${vars}"><style>
  [data-choice]{cursor:pointer}
  [aria-pressed=false]>g:last-child{display:none}
  [aria-pressed=true]>rect:first-child{stroke:#52ffeb;stroke-width:3;fill:#165279}
  </style>` +
-    txt(206, wall ? 87 : 52, 'CUSTOMIZE', 32, gold) +
+    txt(206, pilot ? 44 : wall ? 87 : 52, pilot || 'CUSTOMIZE', 32, gold) +
     group(
       206,
-      wall ? 191 : 194,
-      wall ? 1.29 : 1.8,
+      large ? 134 : wall ? 191 : 194,
+      large ? 1.22 : wall ? 1.29 : 1.8,
       dot(0, 0, 65, '#111b53', mint, 2) + helmet(true),
     ) +
     use('star', 84, 168, 1) +
     use('star', 313, 131, 0.72) +
-    box(12, wall ? 290 : 332, 388, wall ? 365 : 485, '#0a1234ed', 22, '#465797', 2) +
-    rows.map((row, i) => options(row, wall ? 344 + i * 71 : 400 + i * 95)).join('') +
+    box(
+      12,
+      large ? 218 : wall ? 290 : 332,
+      388,
+      large ? 602 : wall ? 365 : 485,
+      '#0a1234ed',
+      22,
+      '#465797',
+      2,
+    ) +
+    rows
+      .map((row, i) =>
+        large
+          ? options(row, [288, 380, 532, 684, 776][i], true)
+          : options(row, wall ? 344 + i * 71 : 400 + i * 95),
+      )
+      .join('') +
     box(46, h - 72, 320, 54, 'url(#brass)', 17, ice, 3) +
     txt(206, h - 37, 'SAVE CADET', 22, ink) +
     '</g>' +

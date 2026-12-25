@@ -28,7 +28,7 @@ const slab = (x, y, w, h, fill, b) =>
   box(x, y + 5, w, h, ink, 15, ink, 3) +
   box(x, y, w, h, fill, 15, b, 2) +
   line(`M${x + 16} ${y + 4}h${w - 32}`, '#ffffff50', 3)
-function button(y, t, style = '', x = 24, w = 364) {
+export function button(y, t, style = '', x = 24, w = 364) {
   return (
     slab(
       x,
