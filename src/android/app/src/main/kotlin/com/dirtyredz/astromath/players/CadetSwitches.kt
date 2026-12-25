@@ -18,7 +18,6 @@ import com.dirtyredz.astromath.cockpit.*
 @Composable
 fun CadetSwitches(cadet: Cadet, configure: (Cadet) -> Unit) {
     SettingSwitch("Sound", !cadet.muted) { configure(cadet.copy(muted = !it)) }
-    SettingSwitch("Music", cadet.music) { configure(cadet.copy(music = it)) }
     SettingSwitch("Motion", cadet.motionOn) { configure(cadet.withMotion(it)) }
 }
 

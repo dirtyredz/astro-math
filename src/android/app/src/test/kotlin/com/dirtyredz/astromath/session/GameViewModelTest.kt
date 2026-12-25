@@ -26,45 +26,8 @@ class GameViewModelTest {
 
     private val store = Guest()
     private var time = 0L
-    private var playing = false
     private fun session() = GameViewModel(store, { time }, Dispatchers.Unconfined,
-        CoroutineScope(Dispatchers.Unconfined), music = { playing = it })
-
-    @Test fun musicFollowsVisibilityScreenAndSavedChoice() {
-        val vm = session()
-        assertFalse(playing)
-        vm.visibility(true)
-        assertTrue(playing)
-        vm.locker()
-        assertFalse(playing)
-        vm.configure(vm.cadet.copy(music = false))
-        vm.hub()
-        assertFalse(playing)
-        val reopened = session()
-        reopened.visibility(true)
-        assertFalse(reopened.cadet.music)
-        assertFalse(playing)
-        reopened.start()
-        assertFalse(playing)
-        reopened.pause()
-        reopened.configure(reopened.cadet.copy(music = true))
-        assertFalse(playing)
-        reopened.resume()
-        assertTrue(playing)
-        reopened.visibility(false)
-        assertFalse(playing)
-        reopened.visibility(true)
-        assertTrue(playing)
-        reopened.pause()
-        assertFalse(playing)
-        reopened.visibility(false)
-        reopened.visibility(true)
-        assertFalse(playing)
-        reopened.hub()
-        assertTrue(playing)
-        playPatrol(reopened)
-        assertFalse(playing)
-    }
+        CoroutineScope(Dispatchers.Unconfined))
 
     @Test fun olderBestsDisplayInWholeHitsWithinThePatrolCeiling() {
         store.scores[1] = 72
