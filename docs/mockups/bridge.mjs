@@ -1,4 +1,5 @@
-﻿import {
+﻿import { controls } from './hands.mjs'
+import {
   ink,
   ice,
   mint,
@@ -76,7 +77,7 @@ function glove() {
     dot(78, 148, 7, gold, ink, 3)
   )
 }
-function dashboard(h, mode) {
+function dashboard(h, mode, grip) {
   const hazard = mode === 'hazard',
     miss = mode === 'miss'
   return group(
@@ -88,7 +89,9 @@ function dashboard(h, mode) {
         line('M-5 -23L97 8L124 -10H206', steel, 7) +
           line('M1 -17L80 7', mint, 3) +
           path('M0 89L67 76L108 93L149 183H0Z', steel, ink, 5) +
-          repeat(3, (i) => box(7 + 18 * i, 98 - 3 * i, 12, 10, i === 1 ? gold : mint, 3, ink, 2)),
+          repeat(grip >= 0 ? grip + 1 : 3, (i) =>
+            box(7 + 18 * i, 98 - 3 * i, 12, 10, i === 1 ? gold : mint, 3, ink, 2),
+          ),
       ) +
       box(122, 0, 168, 75, ink, 14, steel, 3) +
       txt(206, 19, 'S C O R E', 13, soft) +
@@ -107,19 +110,23 @@ function dashboard(h, mode) {
         .join('') +
       dot(206, 173, 80, ink, steel, 6) +
       dot(206, 173, 61, glass, mint, 3) +
-      box(185, 112, 42, 80, shell, 9, ink, 5) +
-      box(73, 89, 266, 38, ink, 15, steel, 4) +
-      box(158, 81, 96, 69, glass, 19, ink, 5) +
-      dot(206, 115, 26, hot, ink, 4) +
-      dot(206, 111, 20, 'url(#orange)', ice, 2) +
-      path('M206 99l12 17h-24Z', ice) +
-      sides(group(0, 11, 1, glove())) +
+      (grip >= 0
+        ? controls(grip)
+        : box(185, 112, 42, 80, shell, 9, ink, 5) +
+          box(73, 89, 266, 38, ink, 15, steel, 4) +
+          box(158, 81, 96, 69, glass, 19, ink, 5) +
+          dot(206, 115, 26, hot, ink, 4) +
+          dot(206, 111, 20, 'url(#orange)', ice, 2) +
+          path('M206 99l12 17h-24Z', ice) +
+          sides(group(0, 11, 1, glove()))) +
       box(-3, 180, 418, 79, ink, 5, steel, 4) +
       box(23, 191, 366, 47, miss ? brass : 'url(#aqua)', 18, ice, 2) +
       txt(
         206,
         221,
-        miss ? 'Try again  ↻' : hazard ? 'Hold to shield' : 'Drag to aim  •  Release to fire',
+        grip >= 0
+          ? 'Tap an answer to fire'
+          : miss ? 'Try again  ↻' : hazard ? 'Hold to shield' : 'Drag to aim  •  Release to fire',
         18,
         ink,
       ),
@@ -137,6 +144,7 @@ function target(x, y, s, n) {
   )
 }
 export function cockpit(h, mode, buddy = 'tempo') {
+  const grip = mode.startsWith('hand-') ? Number(mode.slice(5)) - 1 : -1
   const top = h < 800 ? 64 : 25,
     base = h - 250,
     center = top + (base - top) * 0.55
@@ -197,7 +205,8 @@ export function cockpit(h, mode, buddy = 'tempo') {
       danger ? gold : ice,
     ) +
     use(buddy, 56, base - 54, 0.84, -9) +
-    dashboard(h, mode)
+    dashboard(h, mode, grip) +
+    (grip >= 0 ? dot(38, 49, 20, gold, ink, 3) + txt(38, 57, grip + 1, 23, ink) : '')
   )
 }
 const starCoin =

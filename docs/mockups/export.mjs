@@ -1,3 +1,5 @@
+import { comparison, grips } from './hands.mjs'
+import { cockpit } from './bridge.mjs'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -10,6 +12,7 @@ import { defs } from './art.mjs'
 import { title, screen } from './screens.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
+const handsOnly = process.argv.includes('--hands')
 const sheets = [
   [
     'Sidekicks',
@@ -52,17 +55,28 @@ const sheets = [
     'exit Returned',
   ],
   ['Connected preview', 'family Private family', 'world Eligible phone'],
+  [
+    'Pilot grips',
+    'hands Grip comparison',
+    ...grips.map((name, i) => 'hand-' + (i + 1) + ' ' + (i + 1) + ' · ' + name),
+  ],
 ]
 const frames = new Map()
 function frame(device, state) {
   const [mode, ...words] = state.split(' ')
   const id = device ? device + '-' + mode : mode
-  const [w, h] = device === 'board' ? [1080, 1920] : [412, 915]
+  const [w, h] = mode === 'hands' ? [824, 1830] : device === 'board' ? [1080, 1920] : [412, 915]
   const label = words.join(' ')
-  if (!frames.has(id)) {
+  const hand = mode === 'hands' || mode.startsWith('hand-')
+  if (!frames.has(id) && (!handsOnly || hand)) {
+    let content
+    if (mode === 'hands') content = comparison()
+    else if (hand) content = cockpit(h, mode)
+    else if (device) content = screen((412 * h) / w, mode)
+    else content = sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
 <style>body{margin:0;background:#070b29}svg{display:block;margin:auto;width:min(100vw,${(100 * w) / h}vh);height:auto;font:900 16px 'Arial Black',Arial,sans-serif;stroke-linejoin:round;stroke-linecap:round}</style>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${cadetDefs}${tempoDef}${device ? screen((412 * h) / w, mode) : sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)}</svg>`
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 412 ${(412 * h) / w}" role="img" aria-label="${label}">${defs}${cadetDefs}${tempoDef}${content}</svg>`
     writeFileSync(id + '.html', source)
     frames.set(id, [w, h])
   }
@@ -74,7 +88,9 @@ const gallery = sheets
       `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
     return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>
 ${
-  heading === 'Sidekicks'
+  heading === 'Pilot grips'
+    ? row('Phone · 412 × 915 and enlarged details', '', states)
+    : heading === 'Sidekicks'
     ? row('Phone · 412 × 915', '', states)
     : `${heading === 'Family HQ' ? '' : row('Phone · 412 × 915', 'phone', states)}
  ${row(
