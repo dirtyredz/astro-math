@@ -1,37 +1,51 @@
 package com.dirtyredz.astromath.session
 
-import android.app.Application
 import android.database.SQLException
 import android.os.SystemClock
 import androidx.compose.runtime.*
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dirtyredz.astromath.audio.*
 import com.dirtyredz.astromath.cockpit.*
 import com.dirtyredz.astromath.game.RunEngine
 import com.dirtyredz.astromath.math.ProblemGenerator
 import com.dirtyredz.astromath.players.Cadet
-import com.dirtyredz.astromath.storage.GameDatabase
+import com.dirtyredz.astromath.storage.GuestStore
 import kotlinx.coroutines.*
 
 enum class Screen { HUB, LOCKER, FLIGHT, PAUSE, SAVING, FAILED, RESULTS }
 
-class GameViewModel(app: Application) : AndroidViewModel(app) {
-    private val store = GameDatabase(app)
+class GameViewModel(
+    private val store: GuestStore,
+    private val now: () -> Long = SystemClock::elapsedRealtime,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+) : ViewModel(scope) {
     private val audio = GameAudio()
     private var foreground = false
     var cadet by mutableStateOf(store.cadet())
         private set
     var screen by mutableStateOf(Screen.HUB)
         private set
-    var best by mutableIntStateOf(0)
-        private set
+    private val records = mutableStateMapOf<Int, Int>()
+    val best get() = records[cadet.grade]
     var phase by mutableStateOf(Phase.AIM)
         private set
     var frame by mutableLongStateOf(0)
         private set
     lateinit var flight: CockpitEngine
         private set
+
+    init {
+        viewModelScope.launch {
+            val saved = try {
+                withContext(io) { store.records() }
+            } catch (_: SQLException) {
+                return@launch
+            }
+            saved.forEach { (grade, value) -> records.getOrPut(grade) { value } }
+        }
+    }
 
     fun configure(value: Cadet) {
         cadet = value
@@ -43,7 +57,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         foreground = active
         audio.enabled = active && !cadet.muted
         if (screen == Screen.FLIGHT) {
-            if (active) flight.resume(SystemClock.elapsedRealtime()) else flight.pause()
+            if (active) flight.resume(now()) else flight.pause()
         }
     }
 
@@ -64,12 +78,12 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun resume() {
         screen = Screen.FLIGHT
-        if (foreground) flight.resume(SystemClock.elapsedRealtime())
+        if (foreground) flight.resume(now())
     }
 
     fun update(action: CockpitEngine.() -> Unit = {}) {
         if (!foreground || screen != Screen.FLIGHT) return
-        flight.tick(SystemClock.elapsedRealtime())
+        flight.tick(now())
         flight.action()
         frame++
         if (phase == flight.phase) return
@@ -91,7 +105,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val score = flight.run.score
         viewModelScope.launch {
             try {
-                best = withContext(Dispatchers.IO) { store.complete(grade, score) }
+                records[grade] = withContext(io) { store.complete(grade, score) }
                 screen = Screen.RESULTS
                 audio.play(Cue.COMPLETE)
             } catch (_: SQLException) {

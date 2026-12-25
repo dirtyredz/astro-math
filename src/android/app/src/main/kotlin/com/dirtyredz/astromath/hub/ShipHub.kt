@@ -22,6 +22,10 @@ fun ShipHub(vm: GameViewModel) {
             label("Cadet  ▾", 133f, 56f, 19f)
             label("SHIP HUB", 324f, 56f, 19f, MINT)
             label("MATH HYPERDRIVE", 206f, 128f, 27f, ICE)
+            vm.best?.let {
+                box(114f, 157f, 184f, 39f, 15f, INK, GOLD, 2f)
+                label("BEST  $it / 72", 206f, 176f, 18f, GOLD)
+            }
             box(55f, 384f, 302f, 54f, 22f, INK, MINT, 2f)
             label("${p.level}   •   Customize", 206f, 410f, 18f, MINT)
             path("M0 455L106 494H306L412 455V915H0Z", GLASS)

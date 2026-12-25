@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -19,9 +20,12 @@ import com.dirtyredz.astromath.hub.ShipHub
 import com.dirtyredz.astromath.players.Locker
 import com.dirtyredz.astromath.results.Results
 import com.dirtyredz.astromath.session.*
+import com.dirtyredz.astromath.storage.GameDatabase
 
 @Composable
-fun MathApp(vm: GameViewModel = viewModel()) {
+fun MathApp() {
+    val app = LocalContext.current.applicationContext
+    val vm = viewModel<GameViewModel> { GameViewModel(GameDatabase(app)) }
     LifecycleResumeEffect(vm) {
         vm.visibility(true)
         onPauseOrDispose { vm.visibility(false) }
