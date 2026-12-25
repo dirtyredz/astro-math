@@ -22,6 +22,11 @@ Owner direction of 1:25 PM CT. Mechanics, lanes, scoring, teaching, slices and v
 - **Sound nostalgia cues.** Original chiptune-flavoured synth effects and jingles, a "mission complete" fanfare, short robot chirps for the sidekick (no voice acting). Optional music later.
 - **Not allowed.** Math Blaster's name, characters or lookalikes, art, music, level layouts, UI layout, or marketing that names it.
 - **Names.** The three underwater names below are withdrawn. Space-themed names are being checked against Google Play, the web and obvious US trademarks.
+| 8 | "There were levels designed for being on the moon aswell" — owner, 2026-12-25 ~1:27 PM CT, relayed by Skippy | S2b | A family member plays a moon-surface level that controls differently from the flight levels and completes it on the phone and the board. | kept |
+
+## Second world: the Moon (slice S2b, after S1 and S2 flight)
+
+The game has more than one kind of level. **Flight** levels are the lane shooter above. **Moon** levels put the cadet on the surface with a jetpack: tap or slide to hop between craters, land on the crater holding the right answer to scoop up its power cell, and time hops around scrap-pirate rollers and dust geysers. Same maths engine, scoring, teaching and untimed-arithmetic rules; only movement and staging differ. A wrong landing bounces the cadet back and shows the same visual explanation. One moon level screen joins the first mockup round at both sizes. All art and layouts are original: nothing copied from any other game's moon levels. Controls are tuned when S2b is planned.
 
 ## Goal
 
