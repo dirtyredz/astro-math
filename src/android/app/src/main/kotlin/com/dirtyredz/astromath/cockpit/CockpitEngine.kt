@@ -22,6 +22,7 @@ class CockpitEngine(val run: RunEngine) {
     private var since = 0L
     val age get() = elapsed - since
     private var last: Long? = null
+    private var target = 0
     private var pointer: Long? = null
 
     fun resume(now: Long) { last = now }
@@ -66,20 +67,21 @@ class CockpitEngine(val run: RunEngine) {
         }
     }
 
-    fun down(id: Long, position: Float) {
-        if (last == null || pointer != null || (phase != Phase.AIM && phase != Phase.DODGE)) return
+    fun down(id: Long, choice: Int) {
+        if (last == null || pointer != null || choice !in 0..2) return
+        if (phase != Phase.AIM && phase != Phase.DODGE) return
         pointer = id
-        move(id, position)
-    }
-
-    fun move(id: Long, position: Float) {
-        if (pointer == id) lane = laneAt(position)
+        target = choice
     }
 
     fun up(id: Long) {
         if (pointer != id) return
         cancel()
-        if (phase != Phase.AIM) return
+        if (phase == Phase.DODGE) {
+            if (target != fired) lane = target
+            return
+        }
+        lane = target
         fired = lane
         approachAge = age
         enter(when (run.answer(run.current.choices[lane])) {

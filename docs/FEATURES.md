@@ -3,7 +3,7 @@
 ## S1 implementation awaiting Android and phone validation
 
 - Open the portrait ship hub and tap Play for a six-question Sum Patrol.
-- Tap or slide along the lower grip and release to shoot. After a first hit, steer clear
+- Tap a number to shoot. After a first hit, tap a clear lane in the sky or on the console
   within 1.2 seconds. Get 10 per first hit and 2 per dodge. Misses offer help and a retry.
 - View first answers, dodge bonuses and the saved grade best. Replay or return to the ship.
 - Customize the local cadet's grade (K–5), hair style and colour, skin tone and dot or heart eyes.

@@ -28,16 +28,19 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
     val solved = phase != Phase.AIM && phase != Phase.RETRY
     val incoming = phase == Phase.DODGE
     val prompt = if (incoming) "INCOMING!" else "${p.prompt} = ${if (solved) p.answer.toString() else "?"}"
-    box(76f, 25f, 260f, 68f, 21f, GLASS, if (incoming) HOT else MINT, 3f, INK)
-    label(prompt, 206f, 57f, 42f, if (incoming) GOLD else ICE, 236f)
+    box(12f, 25f, 222f, 68f, 21f, GLASS, if (incoming) HOT else MINT, 3f, INK)
+    label(prompt, 123f, 57f, 42f, if (incoming) GOLD else ICE, 206f)
+    box(244f, 25f, 94f, 58f, 14f, INK, MINT, 2f)
+    label("SUM PATROL", 291f, 41f, 13f, MINT, 84f)
+    label("${f.run.index + 1} / ${RunEngine.QUESTION_COUNT}", 291f, 65f, 22f)
     box(350f, 25f, 48f, 48f, 15f, INK, SOFT, 2f)
     path("M368 41v16M380 41v16", ICE, 5f)
     val message = when (phase) {
-        Phase.AIM -> "SUM PATROL  •  ${f.run.index + 1} / ${RunEngine.QUESTION_COUNT}"
+        Phase.AIM -> null
         Phase.RETRY -> "Count the lights"
         Phase.REVEAL -> "Answer: ${p.answer}"
         Phase.HIT -> "Direct hit!"
-        Phase.DODGE -> if (f.lane == f.fired) "Move away!" else "Clear! Stay here"
+        Phase.DODGE -> if (f.lane == f.fired) "Tap a clear lane!" else "Clear! Stay here"
         Phase.EVADED -> "Dodged!  +${RunEngine.DODGE_POINTS}"
         Phase.IMPACT -> "Shield took the hit"
         Phase.CORRECTED -> "You got it!"
@@ -49,7 +52,7 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
             for (i in intArrayOf(0, 2, 1)) {
                 val pos = project(i, if (hit) f.approachAge else f.age, reduced)
                 if (!hit || f.fired != i) group(pos.x, pos.y, pos.scale) {
-                    pod(p.choices[i], i == f.lane, p.choices[i] == f.run.wrong)
+                    pod(p.choices[i], p.choices[i] == f.run.wrong)
                 }
             }
             if (hit) {
@@ -76,8 +79,10 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
         Phase.DODGE, Phase.EVADED, Phase.IMPACT -> hazard(f, progress, reduced)
         Phase.DONE -> return
     }
-    box(91f, 593f, 230f, 41f, 15f, INK, if (incoming) HOT else MINT, 2f)
-    label(message, 206f, 613f, 17f, if (incoming) GOLD else ICE, 214f)
+    if (message != null) {
+        box(91f, 593f, 230f, 41f, 15f, INK, if (incoming) HOT else MINT, 2f)
+        label(message, 206f, 613f, 17f, if (incoming) GOLD else ICE, 214f)
+    }
     dashboard(f, player)
 }
 

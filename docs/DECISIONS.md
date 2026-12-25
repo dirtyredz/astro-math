@@ -23,7 +23,7 @@ and use small, single-colour emoji eyes. Other sidekicks and accessories wait fo
 
 ## 2026-12-25 - S1 cockpit
 
-Three assisted steering positions keep answers above the hand. Release fires once.
+The first phone playtest replaced grip aiming with direct taps on numbers. Lane taps steer during dodges.
 Arithmetic waits indefinitely. Only a first hit starts a timed dodge, so motor speed affects
 the optional bonus alone. Compose Canvas provides the pseudo-3D flight view. Profile the
 phone before reconsidering the renderer. See the [approved scope](plans/astro-math-action.md#chosen-scope).

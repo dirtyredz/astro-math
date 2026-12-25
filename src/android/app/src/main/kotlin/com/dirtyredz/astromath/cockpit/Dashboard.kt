@@ -3,7 +3,6 @@ package com.dirtyredz.astromath.cockpit
 import com.dirtyredz.astromath.hub.helmet
 import com.dirtyredz.astromath.hub.skinColors
 import com.dirtyredz.astromath.players.Cadet
-import kotlin.math.sin
 
 private fun Art.glove(p: Cadet) {
     path("M8 186L77 104L136 143L118 190Z", SOFT)
@@ -23,7 +22,6 @@ private fun Art.glove(p: Cadet) {
 fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     val warning = f.phase == Phase.DODGE
     val help = f.phase == Phase.RETRY || f.phase == Phase.REVEAL
-    val hint = f.run.index == 0 && f.phase == Phase.AIM && f.age < 3000 && !p.reduced
     val steering = (f.lane - 1) * 32f
     path("M-6 -31L100 0L124 -17H288L312 0L418 -31V260H-6Z", GLASS)
     mirror {
@@ -66,13 +64,12 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     val title = when (f.phase) {
         Phase.RETRY -> "Try again ↻"
         Phase.REVEAL -> "Continue ▶"
-        Phase.DODGE -> "Steer to a clear lane"
+        Phase.DODGE -> "Tap a clear lane"
         Phase.HIT -> "Get ready to dodge!"
-        Phase.AIM -> "Drag to aim  •  Release to fire"
+        Phase.AIM -> "Tap a number to fire"
         else -> "Sum Patrol"
     }
     label(title, 206f, 214f, 19f, INK)
-    if (hint) dot(206 + sin(f.age / 350f) * 148, 190f, 8f, ICE)
     group(360f, -52f, .68f, 9f) { sidekickSlot() }
     group(52f, -52f, .8f) { helmet(p) }
 }

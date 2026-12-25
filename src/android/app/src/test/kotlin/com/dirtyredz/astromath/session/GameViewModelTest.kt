@@ -77,11 +77,14 @@ class GameViewModelTest {
             val q = vm.flight.run.current
             val lane = q.choices.indexOf(q.answer)
             vm.update {
-                down(1, (lane + .5f) / 3)
+                down(1, lane)
                 up(1)
             }
             time += 650
-            vm.update { down(2, if (lane == 0) 1f else 0f) }
+            vm.update {
+                down(2, (lane + 1) % 3)
+                up(2)
+            }
             time += 1820
             vm.update()
         }
