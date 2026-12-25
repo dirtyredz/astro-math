@@ -1,6 +1,6 @@
 ## Owner asks (verbatim)
 
-**Approval gate — nothing is built until the owner approves the amended plan and both portrait mockup sets.** The owner also confirms the first review's scope.
+**Approval gate — nothing is built until the owner approves this plan, the first review's scope and both the phone and portrait wall-board mockups.**
 
 | # | Owner's words (verbatim, with source) | Slice | Real-data acceptance check | Status |
 |---|---|---|---|---|
@@ -11,211 +11,235 @@
 | 5 | "family boards" — owner, same brief | S5–S7 | Exchange earned scores between installations on the occupied family board and exercise shared membership powers. | kept |
 | 6 | "and world wide scoreboard." — owner, same brief | S5, S7–S9 | Eligible players from separate households compare accepted scores. Verify that restricted installations cannot read or submit them. | kept |
 | 7 | "Also i want it to be a modern math blasters so millenial patents will get some nostalgia out of it" — owner, 2026-12-25 ~1:25 PM CT, relayed by Skippy | S1–S3 | A millennial parent in the family plays it and says it feels like the 90s edutainment space games, while the review finds nothing copied from any one of them. | kept |
-
-**Working name: Math Hyperdrive** (owner, 1:37 PM CT). It replaces "Astro Math" and every name proposal below; the folder and repo stay `astro-math` for now. Screened 2026-12-25 (Play, App Store, web): no exact use found, low to moderate risk from standalone "Hyperdrive" marks and games. **A USPTO database check is required before any Play listing**, and permanent identifiers wait for the owner to confirm the name.
-
-## Space theme and nostalgia (wins over the underwater theme below)
-
-Owner direction of 1:25 PM CT. Mechanics, lanes, scoring, teaching, slices and validation below are unchanged; only the skin and tone change.
-
-- **Fiction.** A young space cadet flies a small rounded skiff with a cheeky robot sidekick (a dented, kettle-shaped drone, original design). Scrap-pirate robots have stolen a star station's power. Their winch drones lower numbered cargo pods; a correct shot cracks a pod and its iron core drops down the lane to dodge. The boss is a two-clawed salvage rig. Restored power lights up the station.
-- **Mapping.** Ray → cadet skiff; crabs → pirate robots; diving bells → cargo pods; shells → iron cores; reef and city → star station; bubbles → sparks; slow-current bubble → time-warp field.
-- **Art nostalgia cues (genre and era only).** Mission briefing framing with cadet rank and mission numbers; chunky bevelled UI buttons; pixel-font score readout and light CRT scanline accents on title and results only; neon starfields and parallax planets mixed with clean modern vector characters. Numerals stay crisp.
-- **Sound nostalgia cues.** Original chiptune-flavoured synth effects and jingles, a "mission complete" fanfare, short robot chirps for the sidekick (no voice acting). Optional music later.
-- **Not allowed.** Math Blaster's name, characters or lookalikes, art, music, level layouts, UI layout, or marketing that names it.
-- **Names.** The three underwater names below are withdrawn. Space-themed names are being checked against Google Play, the web and obvious US trademarks.
 | 8 | "There were levels designed for being on the moon aswell" — owner, 2026-12-25 ~1:27 PM CT, relayed by Skippy | S2b | A family member plays a moon-surface level that controls differently from the flight levels and completes it on the phone and the board. | kept |
 | 9 | "Keep hyperdrive for now" — owner, 2026-12-25 ~1:37 PM CT, relayed by Skippy | S1 | The installed app and the mockups show "Math Hyperdrive". | kept |
-
-## Second world: the Moon (slice S2b, after S1 and S2 flight)
-
-The game has more than one kind of level. **Flight** levels are the lane shooter above. **Moon** levels put the cadet on the surface with a jetpack: tap or slide to hop between craters, land on the crater holding the right answer to scoop up its power cell, and time hops around scrap-pirate rollers and dust geysers. Same maths engine, scoring, teaching and untimed-arithmetic rules; only movement and staging differ. A wrong landing bounces the cadet back and shows the same visual explanation. One moon level screen joins the first mockup round at both sizes. All art and layouts are original: nothing copied from any other game's moon levels. Controls are tuned when S2b is planned.
+| 10 | "Graphics look good but we're missing the mark on some of the originalty. Able to choose different style games and playing from inside a ship" — owner, 2026-12-25 ~1:45 PM CT, relayed by the supervisor | S1–S3 | A family member enters the ship, chooses and plays each of five distinct games, returns to the hub and pilots the shooter through a first-person cockpit. The owner reviews the experience on both devices. | kept |
 
 ## Goal
 
-Build a portrait underwater arcade game in which a child pilots an electric ray, blasts the correct numbered target and dodges the counterattack. Arithmetic determines progress, while quick steering makes a perfect run worth chasing.
-
-This amendment supersedes the game concept, identity, presentation, gameplay portions of S1–S3 and mockup list in [the MVP plan](astro-math-mvp.md). Its remaining **Chosen scope**, engineering gates, board contract, privacy, shared Star Sling Worker, accounts, competition and release decisions stand.
+Build **Math Hyperdrive**, an original portrait-first Android arithmetic arcade in which a young cadet can walk up to different stations aboard their ship, choose a game and play immediately. The flagship experience puts the player in the pilot's seat, aiming through the windscreen at incoming targets.
 
 Diagnosis: none (greenfield game design).
 
-### The pitch
+**Working name — Math Hyperdrive.** Keep `astro-math` as the repository name. The preliminary store and web screening is not trademark clearance. Complete a USPTO database check before any Play listing and confirm the release name before fixing permanent identifiers.
 
-A gang of clockwork crabs has stolen the light from an underwater city. Their winches lower numbered diving bells towards the seabed. Your little electric ray can crack a bell with a bolt from its tail, but each broken bell drops a heavy iron shell straight back down its lane.
+### The ship is home
 
-**Line up. Blast the answer. Get out of the way.**
+Scrap pirates have drained a star station's power. The cadet and their cheeky, dented kettle-shaped robot travel between the station, a nearby planet and its moon to recover the missing energy.
 
-Every successful shot sends electricity racing through the dark city below. Windows light up, turbines turn and the reef comes alive. Every third level brings a much bigger crab with two independently moving claws.
+Open directly inside the cadet's ship. A curved observation window overlooks the dark station. Below it, five illustrated working stations invite play. Each has a distinctive silhouette, a short label and a miniature scene showing what happens there. Touching one takes the player into that activity. The robot points out the first available mission.
 
-### Name proposals
+The pilot's chair takes centre stage. A cargo hatch, lunar airlock, exposed reactor and glowing hyperdrive surround it. Keep all five choices visible in portrait without scrolling or walking an avatar around. The cadet's locker holds player selection and appearance choices. Every game returns to this room.
 
-| Name | Direction |
-|---|---|
-| **Voltfin Math** | Recommended. Names the electric hero and makes the subject clear to parents. |
-| **Sumcurrent** | A short name built around arithmetic and underwater electricity. |
-| **Clawbreak Reef** | Leads with the arcade adventure and its mechanical enemies. |
+Completed missions restore light to sections of the distant station. The hub becomes a visible record of the player's accomplishments. Let children revisit any available game without completing a prescribed rotation.
 
-Collision risk is unverified for all three. Check stores, similar spellings, domains and trademarks before selection. **Astro Math is the folder name only and will not ship.** Keep permanent identifiers undecided until approval.
+### Five games
+
+| Station | What the player does | What makes it different |
+|---|---|---|
+| **Pilot's chair — Star Patrol** | Aim through the cockpit window, fire at the correct numbered cargo pod and steer clear of incoming debris. | First-person shooting, depth, impact and evasive movement. The flagship. |
+| **Cargo hatch — Planet Pickup** | The ship hovers above the surface displaying an equation. Slide the cadet along the ground to catch the correct falling energy cell in a magnetic basket. | Continuous horizontal movement and catching. Uncaught choices circle back until answered. |
+| **Lunar airlock — Moon Hop** | Read a target number and hop between floating rock platforms labelled with equations that equal it. Collect the indicated number of matching cells. | Low-gravity jumps, route selection and a remaining-match counter. A wrong landing bounces the cadet back safely. |
+| **Reactor — Reactor Repair** | Slide columns of numbers and operators into place to build a true equation that reconnects a circuit. Submit when ready, with undo and reset available. | A deliberate construction puzzle. Editing is free. Only submission counts as an attempt. An elapsed clock is informational. |
+| **Hyperdrive — Bonus Run** | Fly through a luminous tunnel, collecting energy rings marked with numbers matching a displayed rule, such as pairs that make ten. | A short celebratory flying stage with an original bonus banner. Missed rings return. Earn cosmetic stars separately from core scores. |
+
+Each game needs its own movement, scenery, feedback and reason to replay. Share the arithmetic and learning rules. Compare scores only within matching games, skills and challenge formats.
+
+### Star Patrol — the cockpit
+
+**The view.** The player looks out from behind the controls. The upper two-thirds of the portrait screen are a deep starfield framed by the ship's canopy. Asteroids tumble past, distant planets drift and numbered pods grow as they approach. The equation stays high and steady against a dark instrument strip. The centre of the window holds a bright open crosshair that never covers a numeral.
+
+**The dashboard.** Build an original asymmetric console with a broad illuminated steering grip, the cadet's gloved hands, a large digital score, a segmented energy gauge for mission progress and a shield indicator for incoming impacts. The kettle robot peeks out beside the instruments to celebrate or explain. Instruments reflect real game state. No fuel depletion or lives system.
+
+**One turn**
+
+1. Show an equation such as **4 + 3 = ?** and three numbered pods approaching along distinct flight paths. They come into range over two seconds, remain shootable throughout and hover indefinitely. Keep their horizontal order stable.
+2. Touch or slide across the dashboard grip to swing the crosshair between targets. Illuminate the aligned pod and move the pilot's hands with the grip. Release to fire a single bolt. A tap aims and fires in one gesture.
+3. A first-try correct shot earns **10 points**. The pod bursts open, releasing energy towards the station. An asteroid tumbles towards the fired position. A striped warning and shrinking shield arc show where and when it will strike.
+4. Steer into either clear position before impact for **2 more points**. A successful dodge banks the view and sends the rock past the canopy. A collision flashes the shield and costs only the unearned bonus. Steering during this phase cannot fire.
+5. Present the next question after impact. Require a fresh gesture, ignore additional fingers and discard cancelled or stale releases. Pause elapsed play time while backgrounded.
+
+**Phone.** Keep the entire steering grip within one-thumb reach, above system insets, with three generous touch regions of at least 56 dp each. Use assisted horizontal targeting so the thumb can stay on the console while the eye follows the crosshair.
+
+**Standing wall.** Enlarge the grip and primary actions across the lower reachable portion of the display. Allow either hand to steer without reaching into the window. Keep the equation high, the targets above the player's hand and the persistent Family HQ return separate from the grip.
+
+**Tradeoff.** Three assisted aiming positions constrain free flight but give young players reliable aiming on a narrow phone and a large mounted screen. The moving crosshair, changing perspective, pilot's hands and incoming objects carry the feeling of being inside a ship.
+
+### Learning and progression
+
+- **Teach every miss.** Freeze hazards, mark the incorrect choice and keep the equation visible. Show the two addend groups joining, then offer another attempt. After a second miss, illuminate the correct answer and demonstrate the solution. Corrections and reveals advance safely for zero points. Extend the illustrations to removal, equal arrays and sharing into groups.
+- **Keep thinking untimed.** No disappearing question, lost life or forced answer. Catchable objects return, platforms wait and puzzles stay editable. A bonus opportunity may expire after a correct answer. It never affects mathematical mastery.
+- **Score transparently.** Star Patrol awards 10 + 2, with ceilings of 72 for six questions and 144 for twelve. Show first-answer accuracy and action bonuses separately. Other games retain first-answer credit and define their own bounded optional action bonus where appropriate. Keep Bonus Run rewards separate.
+- **Adapt per player and skill.** After ten first attempts, use the latest ten. Eight or more correct moves difficulty up one step, five or fewer moves it down one, otherwise hold. Apply at the next level start within the selected band. Never use motor speed, rank or bonus results. Allow replay and explicit easier choices.
+- **Teach progressively.** Begin with addition and subtraction within 10, then 20, larger whole-number sums and differences, multiplication families and exact division. Generate exact problems with plausible distinct choices and one intended answer. Exclude beginner negative results, zero divisors and unintended remainders. Confirm bands against the children's ages. Grade never establishes age eligibility.
+- **Keep levels short.** Start with three cockpit levels per band, containing six, twelve and twelve questions. Unlock at 5/6 or 9/12 first-answer successes. Retain previous unlocks. Use a 1.8-second dodge for younger players, adjustable up to 2.4 seconds, with a standard 1.2-second option.
+- **Reward streaks in Star Patrol.** Consecutive first-try hits illuminate the console. A wrong answer resets the chain. Every third hit automatically arms the next counterattack with alternating time warp (+600 ms) and a one-impact magnetic shield. A shield prevents the impact animation without granting a free bonus. No multipliers.
+- **Boss every third cockpit level.** A two-clawed salvage rig blocks the station. Each first-try hit breaks one of nine armour fasteners. Twin warnings leave one clearly marked escape route. Resolve all twelve questions. Nine hits restore power, otherwise show progress and offer replay.
 
 ### Art and sound
 
-- **Look.** A chunky, hand-painted underwater arcade world. Midnight blue water, enamel-orange machinery, turquoise electricity and bright ivory numbers. The ray has broad triangular fins, oversized ceramic goggles and a curling copper tail. Crabs run on exposed wind-up springs.
-- **Composition.** Large arithmetic prompt at the top, enemies and descending targets in the middle, ray and steering rail at the bottom. Keep numerals upright, opaque and clear of effects. Scenery grows brighter as the player restores power.
-- **Impact.** A bolt branches through a cracked bell, its casing separates, and a striped shadow warns where the shell will land. A successful dodge leaves a short electric wake. Keep effects brief enough to see the next problem immediately.
-- **Sound.** Original short electrical snaps, hollow metal knocks, bubbly dodge sounds, mechanical claw warnings and a rising completion flourish. Give correction a quiet two-part cue. Distinguish events by rhythm and texture. Respect media volume, mute and backgrounding. Music remains optional in S10.
-- Create every character, silhouette, scene, sound and encounter layout independently. Borrow no identifiable presentation from existing games.
+Keep the approved direction of the earlier graphics. Use rounded, expressive vector characters, deep navy interiors, enamel-orange machinery, turquoise energy, luminous ivory numerals, layered neon stars and richly coloured planets. Give the cadet and kettle robot distinctive silhouettes and small character reactions.
 
-**Alternative concept.** The original courier moth carries light between numbered leaves in a nocturnal garden. Keep it as a quieter direction if the owner prefers it. Do not develop both games.
+Bring back the feel of 1990s educational space adventures through illustrated mission briefings, cadet ranks, numbered missions, chunky bevelled controls, pixel-style score digits, theatrical bonus banners and satisfying mechanical transitions. Reserve subtle scanlines for titles and results. Arithmetic stays crisp and unobstructed.
+
+Use original chiptune-flavoured synth effects, a cockpit startup hum, bolt snaps, shield knocks, robot chirps, a gentle correction cue and a short mission-complete fanfare. Distinguish events by rhythm and texture. Respect media volume, mute and backgrounding. Give every sound a visible equivalent. Original background music can follow later.
+
+Use the owner's screenshots solely as genre references. Develop every cockpit contour, room, character, encounter, level arrangement, illustration, sound and name independently. No copied interface, recognizable character lookalikes, borrowed music or marketing references to the old series.
 
 ## Placement
 
-There is no existing game implementation or caller to extract. Retain the MVP's Android homes and `A/` and `T/` conventions. Amend the planned files below before scaffolding.
+No game or server implementation exists yet. `A/` means `src/android/app/src/main/kotlin/<approved-package-path>/` and `T/` its matching `src/test/kotlin/` package under the app. Declare homes in `STRUCTURE.md` as they land. Keep each file focused and below approximately 800 lines.
 
 | Path | Responsibility |
 |---|---|
-| `docs/plans/astro-math-action.md` | This design amendment. Keep the parent plan intact. |
-| `docs/mockups/{index,phone-*,board-*}.html`, matching PNGs and `README.md` | Static original review sheets, revisions and approval record. |
-| `A/game/RunEngine.kt` | Pure question, aim, shot, dodge, correction and completion transitions. |
-| `A/game/{RunRules,RunScore,LevelCatalog}.kt` | Timing limits, bounded scoring and authored encounter progression respectively. |
-| `A/game/Encounter.kt` | S2 enemy patterns, boss warnings, combo and power-up state. Keep encounter behavior outside the arithmetic engine. |
-| `A/math/{SkillCatalog,ProblemGenerator,Distractors,Mastery}.kt` | Grade material, exact problems, distinct answers and per-skill adaptation. |
-| `A/play/{PlayScreen,PlayfieldCanvas,PlayfieldGeometry}.kt` | Gesture ownership, drawing and shared lane geometry respectively. |
-| `A/play/{RayArt,CrabArt,ReefArt,Feedback}.kt` | Original hero, machinery, environment and transient effects. Replace the proposed `CharacterArt` and `PlantArt` homes. |
-| `A/audio/{GameAudio,SoundCues}.kt`, `src/android/app/src/main/res/raw/` | Playback lifecycle and original event sounds. |
-| `A/levels/LevelScreen.kt`, `A/settings/SettingsScreen.kt`, `A/results/ResultScreen.kt` | Short level list, accessibility settings and repeatable results. Omit the separate skill map and tutorial screens. |
-| `A/session/{GameViewModel,PlayerSession,RunCommit}.kt` | Drive play, bind the selected player and commit completed runs through the MVP stores. |
-| `T/{game,math,play,audio}/` | Matching headless tests described below. |
-
-Keep the other MVP file assignments. Declare homes in `STRUCTURE.md` before introducing them. Split by responsibility before approximately 800 lines.
+| `docs/plans/astro-math-action.md` | The complete game design and delivery sequence. |
+| `docs/mockups/{index,phone-*,board-*}.html`, PNG exports and `README.md` | Static review sheets, revisions and approval record. |
+| `src/android/`, `src/android/app/`, `anu.commands.json` | Kotlin/Compose build, wrapper, app manifest, resources and ANU gates following the [MVP engineering plan](astro-math-mvp.md). |
+| `A/{MainActivity,MathApp}.kt`, `A/hub/{ShipHub,StationCatalog,ShipArt}.kt` | Activity lifecycle, navigation, available stations and original ship interior. |
+| `A/game/{RunEngine,RunRules,RunScore,LevelCatalog}.kt` | Shared question lifecycle, attempt rules, bounded scoring and progression. Keep individual game movement out of this package. |
+| `A/math/{SkillCatalog,ProblemGenerator,Distractors,Mastery}.kt` | Curriculum, exact problems, answer choices and adaptation. |
+| `A/cockpit/{CockpitEngine,Encounter,FlightGeometry}.kt` | Aim, fire, dodge, boss patterns and shared projection geometry. |
+| `A/cockpit/{CockpitScreen,FlightCanvas,Dashboard,SpaceArt,TargetArt}.kt` | Input, window rendering, console controls and original artwork. |
+| `A/{catching,moon,reactor,bonus}/` | Each later game's own engine, screen, geometry and artwork, introduced separately. Extract shared behaviour only where actual duplication appears. |
+| `A/learning/CorrectionView.kt`, `A/audio/{GameAudio,SoundCues}.kt`, `src/android/app/src/main/res/raw/` | Visual explanations, lifecycle-aware playback and original effects. |
+| `A/session/`, `A/storage/`, `A/players/`, `A/levels/`, `A/results/`, `A/settings/`, `A/board/` | Retain the MVP's session, transactional stores, player, results, preferences and board responsibilities. Use a short level list and first-turn hints. |
+| `A/{network,family,account,privacy,scores,world}/`, `tests/{contracts,releases}/`, `T/` | Later MVP client boundaries, release checks and matching headless tests. No Worker implementation in this repository. |
 
 ### Engine decision
 
-Use Kotlin and **Compose Canvas**, following Star Sling's resumed frame clock and separate Compose controls. Three lanes, a handful of moving objects and bounded effects are a reasonable first workload. Star Sling's tap-based game provides a precedent but no performance measurement for continuous steering.
+Use Kotlin and **Compose Canvas** for the first-person pseudo-3D view. Project original sprites from a vanishing point, scaling and depth-sorting them as they approach. Combine parallax stars, rotating rocks, occasional near passes and a fixed foreground canopy. Keep answer labels upright at a readable minimum size.
 
-Use one elapsed-time simulation for drawing, impacts and input. Read frame state during drawing, cache reusable artwork and cap particles. Avoid recomposing the whole screen every frame.
+Use one resumed elapsed-time clock for simulation, projection, input and impacts. Cache reusable artwork, bound effects and read frame state during drawing. Keep Compose controls separate from the continuously drawn window. Reduced motion uses fixed target positions, outlines and a segmented countdown.
 
-**Tradeoff.** Lane steering sacrifices free-flight movement for predictable one-thumb aiming, readable arithmetic and a practical wall layout. Keep Canvas subject to the physical-device frame check in Validation before considering another renderer.
+Canvas keeps the app small and the game logic testable. It limits camera freedom, which this design does not require. Stay with Canvas unless the physical-device check fails after profiling and optimization. Only then evaluate a 3D engine.
+
+## Chosen scope
+
+**S1 is a tiny, local-only ship hub and cockpit shooter on one phone.** One guest, one ship interior, one cockpit view, three answer targets, six addition questions within 10, one asteroid pattern, correction, results, replay and a saved best. No accounts, networking, player management, other playable games, boss, power-ups or wall implementation.
+
+The first review shows the complete five-game vision and both portrait layouts. S1 implements only the pilot's chair. The other stations are illustrated and clearly marked as coming later. Add each game individually after the cockpit works. Preserve the S2b moon commitment.
+
+Keep the [MVP plan's engineering and release contracts](astro-math-mvp.md) for Android setup, local persistence, signed distribution, Family HQ, shared service, account recovery, privacy and competition. This document defines the product, gameplay, mockups and implementation order.
 
 ## Sequence
 
-### Before S1 — mockups and approval — essential
+### Before S1 — design review — essential
 
-Produce static HTML/SVG sheets with PNG exports at **412 × 915 phone** and **1080 × 1920 wall**, plus a compact 360 × 800 phone check. Show each applicable screen at both principal sizes.
+Produce static HTML/SVG sheets with PNG exports at **412 × 915 phone** and **1080 × 1920 wall**, plus a compact 360 × 800 phone check. Show applicable states at both principal sizes.
 
 | Sheet | Required states |
 |---|---|
-| 1. Start and players | Title candidates, instant guest play, recent players, add/edit, pictures, keyboard and switching. |
-| 2. Dive selection | Grade and skill choice, short level list, completed and locked levels, boss destination. |
-| 3. First attack | First-turn gesture hint, three approaching numbered bells, ray steering and selected lane. |
-| 4. Shot and dodge | Consecutive frames showing aim, bolt, breaking bell, warning shadow, successful dodge and missed bonus. |
-| 5. Learning | Wrong shot, grouped visual explanation, retry, second miss and revealed solution. |
-| 6. Arcade progression | Combo, charged power-up, boss double-claw warning, escape lane and restored reef. |
-| 7. Pause and accessibility | Pause, resume, mute, reduced motion, larger symbols and colour-independent cues. |
-| 8. Results and local scores | Completed run, first-answer accuracy, action bonus, personal best, offline save, replay, next level and device standings. |
-| 9. Family HQ wall | Tile destination, standing-height controls, persistent return, restricted settings, idle warning and exit. |
-| 10. Connected preview | One sheet covering private family standings and eligible phone World standings, with sharing and age restrictions visible. |
+| 1. Ship hub | Math Hyperdrive title, cadet and robot, five illustrated stations, S1 availability, completed-game return and restored station. |
+| 2. Players and missions | Guest entry, locker, recent players, pictures, keyboard, grade, skill, short level list and boss destination. |
+| 3. First-person cockpit | Full canopy view, approaching pods and asteroids, crosshair, hands, grip, score, energy and shield instruments. |
+| 4. Aim, shoot and evade | Consecutive frames covering thumb movement, lock, fire, debris warning, successful dodge and collision. |
+| 5. Teaching | Incorrect shot, grouped explanation, retry, second miss and revealed equation. |
+| 6. Planet Pickup | Hovering ship, equation, surface movement, falling choices and successful catch. |
+| 7. Moon Hop | Target, equation platforms, remaining count, jump, wrong landing and collection. |
+| 8. Reactor Repair | Number and operator columns, editing, undo, reset, elapsed clock and completed circuit. |
+| 9. Bonus Run | Bonus announcement, matching rings, collection and return to the ship. |
+| 10. Arcade progression | Streak, both assists, salvage rig, escape route and station restoration. |
+| 11. Pause and results | Mute, reduced motion, larger symbols, accuracy, bonus, best, offline save, replay, next mission and device scores. |
+| 12. Family HQ | Tile destination, standing-height controls, restricted settings, persistent return, idle warning and exit. |
+| 13. Connected preview | One private family standings and eligible-phone World preview, including sharing and age restrictions. |
 
-Detailed connected flows retain their later approval gates. Keep credentials, recovery keys and World off the wall. Record the owner's approved direction, interaction, sharing presentation and reviewed revisions before building.
+Record owner approval of the reviewed revisions, interaction, visual direction and scope. Detailed connected flows receive separate approval before their own slices.
 
-### S1 — blast and dodge on one phone — essential
+### S1 — ship hub and Star Patrol — essential
 
-Build the smallest playable local debug APK under the MVP's S1 Android setup. One guest, one reef backdrop, one ray, one type of diving bell and six addition problems within 10.
+1. Establish the MVP Android debug setup, SDK 36/JDK 21 ANU profile, minimum SDK 26 and JVM 17 baseline. Add `fastCheck` and `androidDebug`.
+2. Open `MathApp` into `ShipHub`. The illuminated pilot's chair starts guest play immediately. Use a brief animated grip hint on the first question.
+3. Connect `CockpitScreen` through `GameViewModel` to `RunEngine` and `CockpitEngine`. Deliver the six-question loop with a 1.2-second dodge, first-person perspective, untimed arithmetic, correction, original shot and completion cues, mute and reduced motion.
+4. Save the guest best before showing results. Display the score out of 72, accuracy and bonus breakdown. Offer one-tap replay and return to the ship.
 
-1. **Approach.** Show the problem and three distinct numbered bells in fixed horizontal lanes. Lower them into firing range over two seconds, then let them hover indefinitely. They remain shootable throughout. Never expire a question.
-2. **Aim and fire.** Touch or slide along the bottom three-section rail to steer. Highlight the aligned bell and draw a thin aiming line. Release to fire once. A tap in a lane moves and fires in one gesture.
-3. **Dodge.** A first-try correct shot immediately earns 10 points. The cracked shell drops down the fired lane over 1.2 seconds. Slide or tap into either clear lane before impact for 2 more points. The ray must be clear at impact. Dodge input cannot fire another answer.
-4. **Recover.** A collision showers the ray with bubbles and costs only the unearned bonus. Continue immediately. A new question requires a fresh gesture. Ignore additional fingers and stale releases.
-5. **Teach.** A wrong shot leaves a crossed-out bell. Freeze hazards and show the two addend groups joining beneath the equation. Let the player try again with the remaining choices. After a second miss, show and illuminate the correct equation before continuing. A correction or reveal earns zero and advances safely.
-6. **Finish.** Resolve six questions, show the score out of 72, save the guest best and offer one-tap replay. Pause simulation while backgrounded. Include original shot and completion sounds, mute and a low-motion presentation.
+Exit on a real offline phone run and replay. The APK has no network permission, endpoint, registration, credential prompt or account flow.
 
-Use `PlayScreen` → `GameViewModel` → `RunEngine` for input and state. `PlayfieldCanvas` draws the resulting state. Keep touch areas at least 56 dp and above system insets.
+### S2 — local progression and new games — essential
 
-No boss, power-up inventory, player management, networking, wall implementation or alternate game mode in S1.
+Add stable local player IDs, original pictures, transactional SQLite completion through `PlayerSession` and `RunCommit`, grade choices, adaptive learning, cockpit levels, streaks, assists and boss. Preserve completed progress through restarts and upgrades. Discard interrupted runs without changing mastery. Never merge players by spelling.
 
-**Exit check.** A family member completes and replays six real questions on the owner's phone in airplane mode, including a dodge, collision and correction. The best survives reopening. No network permission, endpoint, registration, account or authorization prompt exists.
+Introduce each subsequent game through `StationCatalog` and `MathApp`. Complete a playable phone level, teaching flow, results and return to the hub before beginning the next.
 
-**Owner-felt target.** Within the first three questions, the child independently shoots and dodges, sees the reef respond and understands how to improve the next score. Start within two taps and replay in one.
+- **S2a — Planet Pickup — essential.** Build the surface catching game and returning answer drops.
+- **S2b — Moon Hop — essential.** Build low-gravity platform selection and remaining-match objectives.
+- **S2c — Reactor Repair — essential.** Build solvable equation puzzles with reversible editing.
+- **S2d — Bonus Run — essential.** Build the ring flight, bonus celebration and separate rewards.
 
-### S2 — encounters, local players and adaptive difficulty — essential
+### S3 — finished portrait experience and board session — essential
 
-Extend `RunEngine` through `Encounter` and `LevelCatalog`. Retain `PlayerSession`, `RunCommit` and the MVP's transactional local storage and identity rules.
+Finish original art, one or two environments per activity as needed, sound, focus order, accessible labels, colour-independent feedback and larger symbols. Preserve the portrait play column on wide or rotated windows. Use surplus space for scenery.
 
-- **Levels.** Start with three levels per selected grade band. Six introductory questions, twelve in the next level and twelve in the boss level. Unlock at 5/6 or 9/12 first-answer successes. Always allow replay and choosing easier material.
-- **Combos.** Consecutive first-try hits build an illuminated tail trail. A wrong answer resets the chain. Missing a dodge never breaks mathematical mastery. No score multipliers.
-- **Power-ups.** Every third consecutive first-try hit charges the next counterattack. Alternate a slow-current bubble that adds 600 ms to the dodge and a magnetic shield that deflects one shell on contact. A shield saves the impact animation but grants no automatic bonus. Consume automatically.
-- **Boss every third level.** A winch crab fills the upper playfield. Each first-try hit breaks one of nine armour rivets. After a correct shot its two claws mark two dangerous lanes, leaving one clearly outlined escape lane. Resolve all twelve questions. Nine broken rivets release the city lights. Otherwise show progress and offer another dive without losing prior unlocks.
-- **Arithmetic.** Start with addition and subtraction within 10 then 20 for early grades, larger whole-number sums and differences for the next band, then multiplication families and exact division. Confirm offered bands against the children's ages. Generate unique answers, plausible distractors and no beginner negative results, zero divisors or unintended remainders.
-- **Adaptation.** Use each player's last ten first answers per skill. At eight or more correct move one difficulty step up, at five or fewer move one down, otherwise hold. Apply at the next level start and stay within the chosen band. Grade never establishes age eligibility.
-- **Pace.** Start younger players with a 1.8-second counterattack. Offer a slower setting up to 2.4 seconds. Confident players may choose the standard 1.2 seconds. Keep the arithmetic untimed at every speed. Motor speed never sets skill, unlocks or grade.
-- **Teaching.** Extend the visual correction to removal groups, equal arrays and sharing into groups. Keep the equation visible alongside the explanation.
+`MainActivity` enters `BoardSession` only with boolean `<applicationId>.extra.BOARD_MODE`. `BoardChrome` keeps **Back to Family HQ** visible everywhere and the screen awake while visible. Touch, key and text input reset a fixed 180-second elapsed deadline. Animation never resets it. The button, Android Back and idle expiry finish the activity, retaining committed scores and discarding unfinished runs. Ordinary phone launches have no kiosk timeout.
 
-Preserve the 10+2 scoring rule and 144-point twelve-question ceiling. The later ranked challenge retains its fixed rules, common timing and server recomputation. Local adaptation and earned assists never carry into ranked play.
+### S4 — signed local release — essential
 
-### S3 — finish the arcade experience and wall play — essential
+Follow the MVP's trusted-tag ANU build, new signing identity, verified provenance and signed APK handoff. Family HQ's lead owns the tile, explicit same-task launch without `NEW_TASK`, allowlisting, updates and kiosk policy. Verify both physical installations and in-place upgrades before requiring any connected service.
 
-- Finish one or two reef environments, original pictures, boss animation, first-turn gesture hint and distinct sound effects. Carry the reef's restoration into the results screen.
-- On the mounted wall, place the steering rail and primary actions in the lower reachable area. Enlarge steering zones and symbols beyond phone sizing. Keep the ray above the hand, the question high and the persistent return action separated from steering.
-- Preserve the portrait column on wider or rotated windows. Use surplus space for scenery.
-- Provide large readable symbols, labelled controls, accessible focus order, separate shapes for safe and dangerous lanes, and visible equivalents for every sound. Reduced motion replaces scrolling, shake and particle bursts with static positions, outlines and a segmented impact countdown.
-- Retain the MVP's `MainActivity`, `BoardSession` and `BoardChrome` contract unchanged, including the explicit boolean launch extra, persistent **Back to Family HQ**, awake screen, fixed 180-second input deadline and preserved committed scores. Animation never resets idle time.
+### S5–S9 — connected play and release — essential
+
+Each connected slice receives its own implementation plan. Local play remains independently releasable.
+
+- **S5.** Use the Star Sling lead's single shared Cloudflare Worker and D1 deployment. Share identity, recovery and board membership. Scope sessions and permission per installation, saves and competition per game and player. Agree the versioned contract, isolated staging, `fixtureMode` and legacy Star Sling checks. No second credential service.
+- **Privacy gate.** Treat the game as child-directed pending documented review. Keep guest play offline. Require reviewed consent before child data leaves the app. Apply installation bands under 13, 13–17 and 18+. Unknown and under-13 installations cannot read, cache or submit World even when signed in. Enforce on client and service. No ads, tracking, chat or public typed names.
+- **S6.** Private Family boards work without personal accounts. Use single-use 15-minute invitations, equal member powers, shared names without save ownership, adult sharing controls, offline improvements and explicit synchronization status. Invalidate pending writes and caches on removal or withdrawal.
+- **S7.** Optional phone accounts use recovery keys, explicit save attachment, all-player restoration, conflict review, device revocation and deletion. Decide Google eligibility in that plan. Keep credentials, recovery and World off the wall.
+- **S8.** Eligible signed-in phones explicitly join World using reviewed space-themed aliases. Issue fixed twelve-question ranked challenges with common timing, a 144-point maximum, server recomputation, shared ranks and separate records. Exclude local adaptation and assists.
+- **S9.** Complete privacy, consent, deletion and moderation review before opening World to other households. Preserve the signed board channel. Play distribution waits for Star Sling's Play path and the name check.
+
+### S10 — extras — optional
+
+Consider original background music, additional destinations, expanded curriculum, more appearance choices and competition formats after observing real play.
 
 ## Tests
 
-Use deterministic clocks and generators in the matching MVP test tree.
+Mirror production packages in `T/`. Use deterministic clocks and generators for engineering tests.
 
-| Test home | New coverage |
-|---|---|
-| `T/game/{RunEngine,RunRules,RunScore}Test.kt` | Hover indefinitely, gesture cancellation, single-shot commitment, dodge boundary, collision, retry, reveal, pause, skipped frames, replay and 72/144 maxima. |
-| `T/game/{Encounter,LevelCatalog}Test.kt` | Combo reset, power-up consumption, at least one clear boss lane, rivet count, boss cadence and unlock thresholds. |
-| `T/math/{ProblemGenerator,Distractors,Mastery}Test.kt` | Exact distinct choices, grade boundaries, recent-answer adaptation and independence from steering speed. |
-| `T/play/{PlayfieldGeometry,Feedback}Test.kt` | S3 compact phone and wall hit correspondence, insets, orientation, overlapping touches, warning clarity and reduced motion. |
-| `T/audio/SoundCuesTest.kt` | S3 single event playback, mute, interruption and background silence. |
-
-Keep the parent plan's storage, session, board, service, privacy and release tests.
+- `T/hub/` and `T/cockpit/` cover station availability, return navigation, projection, aim, single-shot commitment, indefinite hover, impact boundaries, gesture isolation, pause and replay.
+- `T/game/` and `T/math/` cover corrections, reveals, score ceilings, valid choices, mastery thresholds, unlocks, streaks, assists and boss escape routes.
+- `T/{catching,moon,reactor,bonus}/` cover returning choices, valid platform routes, solvable puzzles, undo/reset and independent bonus rewards as each game lands.
+- `T/{session,storage,board,audio}/` cover durable completion, identity isolation, upgrades, idle boundaries, cue lifecycle and mute. Add compact-phone and wall geometry and accessibility tests in S3.
+- Retain MVP release, shared-service compatibility, family synchronization, recovery, eligibility, deletion and World authorization tests.
 
 ## Verification
 
-No build or runtime test has been performed for this amendment.
-
-- Run the Node 22 repository gate in order with `npm ci`, `npm run lint`, `npm run format:check`, `npm run check:unused`, `npm test` and `dk check`.
-- After approval, use `anu_sync`, await success through `anu_job`, then run `fastCheck` and `androidDebug` serially through `anu_run`. Inspect each revision and report. Defer `fixtureMode` to S5 as chosen. No local Gradle or emulator runs on Valhalla.
-- Verify actual steering, rapid replay, wrong-answer teaching, slow play, muted play, background resume, offline persistence and standing-height reach. Keep all subsequent MVP gates.
+- Run the Node 22 gate in order with `npm ci`, `npm run lint`, `npm run format:check`, `npm run check:unused`, `npm test` and `dk check`. Run `powershell -File scripts/owner/owner-run.test.ps1` when owner scripts change.
+- After approval, use `anu_sync`, await success through `anu_job`, then submit `fastCheck` and `androidDebug` serially through `anu_run`. Inspect each revision, report and artifact. No local Gradle or emulator runs on Valhalla. Retain subsequent MVP staging and release gates.
+- On physical devices verify aiming, uninterrupted thinking, correction, rapid replay, muted and reduced-motion play, background resume, saved bests, standing reach and all three Family HQ exits.
 
 ## Validation
 
-The independent `validator` agent owns these checks under `agents/validator.md`. The orchestrator records baselines before developer dispatch. The greenfield baseline has no playable app.
+The independent `validator` agent owns measurement under `agents/validator.md`. The orchestrator records the pre-change baseline before developer dispatch. There is currently no playable app.
 
-### S1 — immediate arcade play
+### S1 — immediate cockpit play
 
-- Claim: A child can independently play an arithmetic shooting and dodging game on the phone.
-- Metric: Start taps, question of first independent successful dodge, resolved questions, replay taps and unreachable controls.
-- Method: Use the owner's phone in airplane mode with a family member who knows addition within 10. Give no gesture coaching. Observe a complete introductory run, replay, a deliberate wrong answer and a missed dodge. Reopen and compare the saved best.
+- Claim: A child can independently enter the ship, pilot the shooter, answer questions and replay offline.
+- Metric: Start taps, question of first independent successful dodge, resolved questions, replay taps, clipped or unreachable controls and lost saved bests.
+- Method: On the owner's phone in airplane mode, give a family member familiar with addition within 10 the fresh guest launch without gesture coaching. Observe entry through the hub, aiming, firing, dodging and a complete run. Replay, deliberately miss an answer and a dodge, wait on a question, then reopen the app and compare the saved best.
 - Runs: One first-exposure observation per participant and one deterministic completion check per SHA.
-- Target: At most two start taps, independent successful dodge by question three, six resolved questions, one replay tap, zero unreachable controls and no forced arithmetic timeout.
+- Target: At most two taps to start, independent successful dodge by question three, six resolved questions, one replay tap, zero clipped or unreachable controls, zero lost bests and no arithmetic timeout.
 - Baseline: pending
 
-### S3 — physical-device Canvas check
+### S1 and S3 — Canvas performance
 
-- Claim: Compose Canvas sustains responsive arcade play during the busiest encounter.
-- Metric: Percentage of frames reported janky by Android during active play.
-- Method: On the owner's phone and mounted 1080 × 1920 board, reach the actual boss level. Reset counters with `adb -s <serial> shell dumpsys gfxinfo <package> reset`, play twelve questions with continuous steering, claw attacks and normal effects, then collect `adb -s <serial> shell dumpsys gfxinfo <package>`. Record the device, refresh rate, build and reported frame counts.
-- Runs: Three per SHA per device.
-- Target: Median janky frames at most 5% on each device. If exceeded, profile drawing and allocations before expanding effects or changing engines.
+- Claim: The cockpit sustains responsive first-person play on the target hardware.
+- Metric: Percentage of active-play frames Android reports as janky.
+- Method: Use the owner's phone in S1 and both the phone and mounted 1080 × 1920 board in S3. Run `adb -s <serial> shell dumpsys gfxinfo <package> reset`, play continuously through the six-question cockpit in S1 or twelve-question boss in S3, then collect `adb -s <serial> shell dumpsys gfxinfo <package>`. Record build, device, refresh rate and frame counts.
+- Runs: Three per SHA per available target device.
+- Target: Median janky frames at most 5% on each device. If exceeded, profile drawing and allocations, optimize and repeat before considering another renderer.
 - Baseline: pending
 
-Retain the MVP's remaining validation, including the familiar player's twelve-question median of at most 90 seconds, offline retention and physical Family HQ acceptance.
+Retain the MVP validator's later checks for a familiar player's twelve-question median of at most 90 seconds, offline retention, physical kiosk returns, shared family recovery and World privacy.
 
 ## Docs
 
-- `STRUCTURE.md` — declare the action, encounter, art and matching test homes as they land.
-- `docs/ARCHITECTURE.md` — record the resumed simulation clock, gesture ownership and rendering boundary.
-- `docs/DECISIONS.md` — record the approved theme, release name, lane controls and scoring decisions.
-- `docs/FEATURES.md` — describe implemented encounters, learning feedback and accessibility when shipped.
-- `docs/GOTCHAS.md` — document untimed arithmetic, gesture isolation, wall reach and the fixed kiosk deadline.
+- `STRUCTURE.md` and `docs/ARCHITECTURE.md` — point to this design and declare the hub, game modules, simulation, projection and shared-service ownership.
+- `docs/DECISIONS.md` and `docs/GOTCHAS.md` — replace stale provisional identity guidance and record approved controls, untimed arithmetic, engine check and fixed kiosk deadline.
+- `docs/FEATURES.md` and `docs/ROADMAP.md` — distinguish playable stations from planned ones and track the approved slice order.
+- `docs/{family-hq-handoff,shared-service,privacy}.md` — maintain the MVP's installation, service and reviewed data-lifecycle contracts as their slices arrive.
 
 ## Open questions / assumptions
 
-- **Owner approval pending.** Recommend Voltfin Math and the electric-ray concept. Confirm the name, artwork, interaction and first mockup scope together.
-- **Player ages.** Assume addition within 10 for S1. Confirm actual grade coverage before authoring S2.
-- **Arcade pressure.** Assume the counterattack begins only after a correct shot. This keeps the reflex challenge immediate without making slower arithmetic a failure.
-- **Later thematic references.** Substitute underwater word banks and reef collections for the MVP's garden references. All connected-service obligations and release gates remain unchanged.
+- **Owner approval pending.** Review the five-station ship, first-person cockpit, assisted grip controls and both portrait mockup sets together before implementation.
+- **Game order.** Assume Planet Pickup follows the cockpit, then Moon Hop, Reactor Repair and Bonus Run. All five remain in scope.
+- **Player ages.** Addition within 10 is sufficient for S1. Confirm actual grade coverage before S2.
+- **Service dependency.** Assume Star Sling's lead accepts the shared deployment contract. Continue local releases independently if it is delayed. Return any proposed separate service to the owner for a decision.

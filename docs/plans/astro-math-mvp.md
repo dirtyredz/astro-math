@@ -17,7 +17,7 @@ Source for all rows is the owner, 2026-12-25 at approximately 1:10 PM CT, relaye
 
 Written by the project lead after the plan-trimmer pass. **Where this differs from the text below, this section wins.** No owner ask is cut or narrowed: all six rows stay, spread across the slices.
 
-**Action redesign (2026-12-25): [astro-math-action.md](astro-math-action.md) replaces the game concept, art, sound, names, S1–S3 gameplay and mockup list in this plan**, including the garden/moth rows below. Everything else here stands. Its S2 boss, combos and two automatic power-ups are kept: they are what makes it an arcade game.
+**Redesign (2026-12-25): [astro-math-action.md](astro-math-action.md) replaces this plan's game concept, art, sound, names, gameplay slices, mockup list and first slice**, including the rows below about them. Its own Chosen scope wins: first slice is the ship hub plus the cockpit shooter. The connected-service, privacy and release decisions here stand. Working name: Math Hyperdrive.
 
 | Item | Ruling | Why |
 |---|---|---|
