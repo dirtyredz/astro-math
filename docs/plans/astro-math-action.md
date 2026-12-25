@@ -118,7 +118,11 @@ Canvas keeps the app small and the game logic testable. It limits camera freedom
 
 ## Chosen scope
 
-**Owner approval (2026-12-25 1:59 PM CT, Mailbox): "Approve with changes".** S1 may be built. The kettle sidekick is rejected: S1 ships without a sidekick until the owner picks a replacement, and its drawing stays in one file so it can be added. Cadet customization (row 11) and grade choice (row 13) arrive with players in S2; S1 stays addition within 10.
+**Owner approval (2026-12-25 1:59 PM CT, Mailbox): "Approve with changes".** S1 may be built, and **this note wins over the S1 text below** (supervisor direction on the same answer). S1 is the hub plus Sum Patrol, local only, plus:
+- **Grade pick** on the one local player, Kindergarten to 5. It sets the question set: K addition within 5; 1 addition and subtraction within 10; 2 addition and subtraction within 20; 3 multiplication by 2, 5 and 10; 4 multiplication to 10 x 10 and exact division; 5 two-digit addition and subtraction with multiplication and division facts. Adaptation beyond the grade stays in S2.
+- **Basic cadet customization**: hair style, hair colour, eye colour, skin tone and optional emoji-style eyes, saved on the local player and shown wherever the cadet or their hands appear.
+- **No sidekick yet.** The kettle robot is rejected. S1 keeps one drawing slot for the sidekick; the owner picks from a new concept sheet.
+Multiple players stay in S2.
 
 **S1 is a tiny, local-only ship hub and cockpit shooter on one phone.** One guest, one ship interior, one cockpit view, three answer targets, six addition questions within 10, one asteroid pattern, correction, results, replay and a saved best. No accounts, networking, player management, other playable games, boss, power-ups or wall implementation.
 
