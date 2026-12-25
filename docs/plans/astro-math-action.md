@@ -37,15 +37,15 @@ Completed missions restore light to sections of the distant station. The hub bec
 
 | Station | What the player does | What makes it different |
 |---|---|---|
-| **Pilot's chair — Star Patrol** | Aim through the cockpit window, fire at the correct numbered cargo pod and steer clear of incoming debris. | First-person shooting, depth, impact and evasive movement. The flagship. |
-| **Cargo hatch — Planet Pickup** | The ship hovers above the surface displaying an equation. Slide the cadet along the ground to catch the correct falling energy cell in a magnetic basket. | Continuous horizontal movement and catching. Uncaught choices circle back until answered. |
+| **Pilot's chair — Sum Patrol** | Aim through the cockpit window, fire at the correct numbered cargo pod and steer clear of incoming debris. | First-person shooting, depth, impact and evasive movement. The flagship. |
+| **Cargo hatch — Planet Catch** | The ship hovers above the surface displaying an equation. Slide the cadet along the ground to catch the correct falling energy cell in a magnetic basket. | Continuous horizontal movement and catching. Uncaught choices circle back until answered. |
 | **Lunar airlock — Moon Hop** | Read a target number and hop between floating rock platforms labelled with equations that equal it. Collect the indicated number of matching cells. | Low-gravity jumps, route selection and a remaining-match counter. A wrong landing bounces the cadet back safely. |
 | **Reactor — Reactor Repair** | Slide columns of numbers and operators into place to build a true equation that reconnects a circuit. Submit when ready, with undo and reset available. | A deliberate construction puzzle. Editing is free. Only submission counts as an attempt. An elapsed clock is informational. |
-| **Hyperdrive — Bonus Run** | Fly through a luminous tunnel, collecting energy rings marked with numbers matching a displayed rule, such as pairs that make ten. | A short celebratory flying stage with an original bonus banner. Missed rings return. Earn cosmetic stars separately from core scores. |
+| **Hyperdrive — Comet Rush** | Fly through a luminous tunnel, collecting energy rings marked with numbers matching a displayed rule, such as pairs that make ten. | A short celebratory flying stage with an original bonus banner. Missed rings return. Earn cosmetic stars separately from core scores. |
 
 Each game needs its own movement, scenery, feedback and reason to replay. Share the arithmetic and learning rules. Compare scores only within matching games, skills and challenge formats.
 
-### Star Patrol — the cockpit
+### Sum Patrol — the cockpit
 
 **The view.** The player looks out from behind the controls. The upper two-thirds of the portrait screen are a deep starfield framed by the ship's canopy. Asteroids tumble past, distant planets drift and numbered pods grow as they approach. The equation stays high and steady against a dark instrument strip. The centre of the window holds a bright open crosshair that never covers a numeral.
 
@@ -69,11 +69,11 @@ Each game needs its own movement, scenery, feedback and reason to replay. Share 
 
 - **Teach every miss.** Freeze hazards, mark the incorrect choice and keep the equation visible. Show the two addend groups joining, then offer another attempt. After a second miss, illuminate the correct answer and demonstrate the solution. Corrections and reveals advance safely for zero points. Extend the illustrations to removal, equal arrays and sharing into groups.
 - **Keep thinking untimed.** No disappearing question, lost life or forced answer. Catchable objects return, platforms wait and puzzles stay editable. A bonus opportunity may expire after a correct answer. It never affects mathematical mastery.
-- **Score transparently.** Star Patrol awards 10 + 2, with ceilings of 72 for six questions and 144 for twelve. Show first-answer accuracy and action bonuses separately. Other games retain first-answer credit and define their own bounded optional action bonus where appropriate. Keep Bonus Run rewards separate.
+- **Score transparently.** Sum Patrol awards 10 + 2, with ceilings of 72 for six questions and 144 for twelve. Show first-answer accuracy and action bonuses separately. Other games retain first-answer credit and define their own bounded optional action bonus where appropriate. Keep Comet Rush rewards separate.
 - **Adapt per player and skill.** After ten first attempts, use the latest ten. Eight or more correct moves difficulty up one step, five or fewer moves it down one, otherwise hold. Apply at the next level start within the selected band. Never use motor speed, rank or bonus results. Allow replay and explicit easier choices.
 - **Teach progressively.** Begin with addition and subtraction within 10, then 20, larger whole-number sums and differences, multiplication families and exact division. Generate exact problems with plausible distinct choices and one intended answer. Exclude beginner negative results, zero divisors and unintended remainders. Confirm bands against the children's ages. Grade never establishes age eligibility.
 - **Keep levels short.** Start with three cockpit levels per band, containing six, twelve and twelve questions. Unlock at 5/6 or 9/12 first-answer successes. Retain previous unlocks. Use a 1.8-second dodge for younger players, adjustable up to 2.4 seconds, with a standard 1.2-second option.
-- **Reward streaks in Star Patrol.** Consecutive first-try hits illuminate the console. A wrong answer resets the chain. Every third hit automatically arms the next counterattack with alternating time warp (+600 ms) and a one-impact magnetic shield. A shield prevents the impact animation without granting a free bonus. No multipliers.
+- **Reward streaks in Sum Patrol.** Consecutive first-try hits illuminate the console. A wrong answer resets the chain. Every third hit automatically arms the next counterattack with alternating time warp (+600 ms) and a one-impact magnetic shield. A shield prevents the impact animation without granting a free bonus. No multipliers.
 - **Boss every third cockpit level.** A two-clawed salvage rig blocks the station. Each first-try hit breaks one of nine armour fasteners. Twin warnings leave one clearly marked escape route. Resolve all twelve questions. Nine hits restore power, otherwise show progress and offer replay.
 
 ### Art and sound
@@ -134,10 +134,10 @@ Produce static HTML/SVG sheets with PNG exports at **412 × 915 phone** and **10
 | 3. First-person cockpit | Full canopy view, approaching pods and asteroids, crosshair, hands, grip, score, energy and shield instruments. |
 | 4. Aim, shoot and evade | Consecutive frames covering thumb movement, lock, fire, debris warning, successful dodge and collision. |
 | 5. Teaching | Incorrect shot, grouped explanation, retry, second miss and revealed equation. |
-| 6. Planet Pickup | Hovering ship, equation, surface movement, falling choices and successful catch. |
+| 6. Planet Catch | Hovering ship, equation, surface movement, falling choices and successful catch. |
 | 7. Moon Hop | Target, equation platforms, remaining count, jump, wrong landing and collection. |
 | 8. Reactor Repair | Number and operator columns, editing, undo, reset, elapsed clock and completed circuit. |
-| 9. Bonus Run | Bonus announcement, matching rings, collection and return to the ship. |
+| 9. Comet Rush | Bonus announcement, matching rings, collection and return to the ship. |
 | 10. Arcade progression | Streak, both assists, salvage rig, escape route and station restoration. |
 | 11. Pause and results | Mute, reduced motion, larger symbols, accuracy, bonus, best, offline save, replay, next mission and device scores. |
 | 12. Family HQ | Tile destination, standing-height controls, restricted settings, persistent return, idle warning and exit. |
@@ -145,7 +145,7 @@ Produce static HTML/SVG sheets with PNG exports at **412 × 915 phone** and **10
 
 Record owner approval of the reviewed revisions, interaction, visual direction and scope. Detailed connected flows receive separate approval before their own slices.
 
-### S1 — ship hub and Star Patrol — essential
+### S1 — ship hub and Sum Patrol — essential
 
 1. Establish the MVP Android debug setup, SDK 36/JDK 21 ANU profile, minimum SDK 26 and JVM 17 baseline. Add `fastCheck` and `androidDebug`.
 2. Open `MathApp` into `ShipHub`. The illuminated pilot's chair starts guest play immediately. Use a brief animated grip hint on the first question.
@@ -160,10 +160,10 @@ Add stable local player IDs, original pictures, transactional SQLite completion 
 
 Introduce each subsequent game through `StationCatalog` and `MathApp`. Complete a playable phone level, teaching flow, results and return to the hub before beginning the next.
 
-- **S2a — Planet Pickup — essential.** Build the surface catching game and returning answer drops.
+- **S2a — Planet Catch — essential.** Build the surface catching game and returning answer drops.
 - **S2b — Moon Hop — essential.** Build low-gravity platform selection and remaining-match objectives.
 - **S2c — Reactor Repair — essential.** Build solvable equation puzzles with reversible editing.
-- **S2d — Bonus Run — essential.** Build the ring flight, bonus celebration and separate rewards.
+- **S2d — Comet Rush — essential.** Build the ring flight, bonus celebration and separate rewards.
 
 ### S3 — finished portrait experience and board session — essential
 
@@ -240,6 +240,6 @@ Retain the MVP validator's later checks for a familiar player's twelve-question 
 ## Open questions / assumptions
 
 - **Owner approval pending.** Review the five-station ship, first-person cockpit, assisted grip controls and both portrait mockup sets together before implementation.
-- **Game order.** Assume Planet Pickup follows the cockpit, then Moon Hop, Reactor Repair and Bonus Run. All five remain in scope.
+- **Game order.** Assume Planet Catch follows the cockpit, then Moon Hop, Reactor Repair and Comet Rush. All five remain in scope.
 - **Player ages.** Addition within 10 is sufficient for S1. Confirm actual grade coverage before S2.
 - **Service dependency.** Assume Star Sling's lead accepts the shared deployment contract. Continue local releases independently if it is delayed. Return any proposed separate service to the owner for a decision.
