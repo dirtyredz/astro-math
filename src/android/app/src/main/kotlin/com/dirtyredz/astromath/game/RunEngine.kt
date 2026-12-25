@@ -39,6 +39,13 @@ class RunEngine(private val questions: List<Problem>) {
         return result
     }
 
+    fun restart() {
+        index = 0
+        hits = 0
+        wrong = null
+        resolved = false
+    }
+
     fun advance(): Boolean {
         check(resolved)
         resolved = false

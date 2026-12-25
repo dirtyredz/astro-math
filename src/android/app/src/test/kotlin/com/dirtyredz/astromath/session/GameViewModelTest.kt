@@ -29,6 +29,40 @@ class GameViewModelTest {
     private fun session() = GameViewModel(store, { time }, Dispatchers.Unconfined,
         CoroutineScope(Dispatchers.Unconfined))
 
+    @Test fun losingLastShieldOnFinalQuestionRestartsWithoutSaving() {
+        val vm = session()
+        vm.visibility(true)
+        vm.start()
+        val first = vm.flight.run.current
+        fun shoot(correct: Boolean) {
+            val question = vm.flight.run.current
+            val choice = question.choices.indexOfFirst { (it == question.answer) == correct }
+            vm.update { down(1, choice); up(1) }
+            time += if (correct) 900L else 1000L
+            vm.update()
+        }
+        shoot(false)
+        vm.update { proceed() }
+        shoot(true)
+        repeat(4) { shoot(true) }
+        assertEquals(5, vm.flight.run.index)
+        shoot(false)
+        vm.update { proceed() }
+        shoot(false)
+        assertEquals(0, vm.flight.shield)
+        vm.pause()
+        time += 5000
+        vm.resume()
+        vm.update()
+        assertEquals(0, vm.flight.shield)
+        time += 1500
+        vm.update()
+        assertEquals(Screen.FLIGHT, vm.screen)
+        assertSame(first, vm.flight.run.current)
+        assertEquals(3, vm.flight.shield)
+        assertTrue(store.scores.isEmpty())
+    }
+
     @Test fun olderBestsDisplayInWholeHitsWithinThePatrolCeiling() {
         store.scores[1] = 72
         store.scores[2] = 48

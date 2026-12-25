@@ -88,7 +88,7 @@ class GameViewModel(
         when (phase) {
             Phase.HIT, Phase.CORRECTED -> audio.play(Cue.BOLT)
             Phase.MISS -> audio.play(Cue.MISS)
-            Phase.RETRY, Phase.REVEAL -> audio.play(Cue.KNOCK)
+            Phase.RETRY, Phase.REVEAL, Phase.GAME_OVER -> audio.play(Cue.KNOCK)
             Phase.DONE -> save()
             Phase.AIM -> Unit
         }

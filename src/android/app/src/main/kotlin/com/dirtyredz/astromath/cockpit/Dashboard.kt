@@ -31,16 +31,22 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     box(122f, 0f, 168f, 75f, 14f, INK, STEEL)
     label("S C O R E", 206f, 13f, 13f, SOFT)
     pixel(f.run.score, 146f, 25f, 8f)
-    fun gauge(x: Float, name: String, count: Int, color: Int) {
-        label(name, x, 26f, 14f, color)
-        box(x - 47, 40f, 94f, 27f, 8f, INK, STEEL, 2f)
-        repeat(6) { box(x - 42 + it * 14.3f, 45f, 12f, 17f, 3f, if (it < count) color else STEEL) }
+    label("SHIELDS", 61f, 26f, 14f, if (f.shield <= 1) HOT else MINT)
+    box(14f, 38f, 94f, 32f, 8f, INK, STEEL, 2f)
+    repeat(f.shield) { i ->
+        group(32f + i * 29f, 54f) {
+            path("M0 -12L11 -8L10 1Q9 8 0 13Q-9 8 -10 1L-11 -8Z", MINT)
+            path("M0 -8L7 -5L6 1Q5 5 0 9Z", BLUE)
+            path("M-7 0L-7 -5L-2 -7", ICE, 2f)
+        }
     }
-    gauge(61f, "SHIELD", f.shield, if (f.shield < 6 || f.phase == Phase.MISS) HOT else MINT)
-    gauge(351f, "ENERGY", f.run.index + when (f.phase) {
-        Phase.AIM, Phase.MISS, Phase.RETRY -> 0
+    val energy = f.run.index + when (f.phase) {
+        Phase.AIM, Phase.MISS, Phase.RETRY, Phase.GAME_OVER -> 0
         else -> 1
-    }, GOLD)
+    }
+    label("ENERGY", 351f, 26f, 14f, GOLD)
+    box(304f, 40f, 94f, 27f, 8f, INK, STEEL, 2f)
+    repeat(6) { box(309f + it * 14.3f, 45f, 12f, 17f, 3f, if (it < energy) GOLD else STEEL) }
     dot(206f, 173f, 80f, INK)
     dot(206f, 173f, 61f, MINT, 3f)
     box(185f, 112f, 42f, 80f, 9f, ICE, INK, 5f, SOFT)
@@ -55,7 +61,7 @@ fun Art.dashboard(f: CockpitEngine, p: Cadet) = group(0f, 665f) {
     val title = when (f.phase) {
         Phase.RETRY -> "Try again ↻"
         Phase.REVEAL -> "Continue ▶"
-        Phase.MISS -> "Shield up!"
+        Phase.MISS -> "Incoming!"
         Phase.AIM -> "Tap a number to fire"
         else -> "Sum Patrol"
     }

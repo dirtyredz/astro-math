@@ -7,9 +7,11 @@
   The Sound switch controls effects in both the locker and pause menu.
 - ProblemGenerator creates six distinct prompts by grade. RunEngine owns answers and points.
   CockpitEngine owns gestures, deadlines and phase transitions. Drawing and hit testing share
-  the projected pod positions. Correct shots advance after the burst. A miss moves
-  the selected pod to the shield over one second. RunEngine determines whether the teaching
-  screen waits for Try again or Continue. The shield recharges independently of input.
+  the projected pod positions. Correct shots advance after the burst. On a miss an asteroid
+  travels from the selected pod to the shield over one second. CockpitEngine deducts one
+  shield on impact. With shields left, RunEngine determines whether to retry or continue.
+  The third impact enters GAME_OVER for 1.5 seconds, then resets RunEngine on the same
+  question list and restores three shields. Only DONE triggers a save.
 - The single cadet and settings live in private preferences. GameDatabase updates the SQLite
   maximum per grade in a transaction on an IO dispatcher. A failed save offers a retry.
   Only completed scores persist across process death.

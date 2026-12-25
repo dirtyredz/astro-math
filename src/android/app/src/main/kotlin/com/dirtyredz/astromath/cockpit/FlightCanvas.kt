@@ -13,7 +13,7 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
     sky(time)
     canopy()
     val p = f.run.current
-    val missed = phase == Phase.MISS || phase == Phase.RETRY || phase == Phase.REVEAL
+    val missed = phase == Phase.MISS || phase == Phase.RETRY || phase == Phase.REVEAL || phase == Phase.GAME_OVER
     val prompt = if (phase == Phase.AIM) "${p.prompt} = ?" else "${p.prompt} = ${p.answer}"
     box(12f, 25f, 222f, 68f, 21f, GLASS, if (missed) HOT else MINT, 3f, INK)
     label(prompt, 123f, 57f, 42f, ICE, 206f)
@@ -25,6 +25,7 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
     val message = when (phase) {
         Phase.AIM -> null
         Phase.MISS, Phase.RETRY, Phase.REVEAL -> f.missMessage
+        Phase.GAME_OVER -> null
         Phase.HIT -> "Direct hit!"
         Phase.CORRECTED -> "You got it!"
         Phase.DONE -> return
@@ -56,6 +57,11 @@ fun Art.flightView(f: CockpitEngine, player: Cadet) {
                     glow(pos.x + (206 - pos.x) * travel, pos.y * (1 - travel) + 115 * travel, 27f, GOLD)
                 }
             }
+        }
+        Phase.GAME_OVER -> {
+            box(45f, 310f, 322f, 124f, 22f, INK, HOT, 4f)
+            label("Shields down!", 206f, 352f, 38f, GOLD, 292f)
+            label("Restarting Sum Patrol", 206f, 400f, 22f, ICE)
         }
         Phase.MISS -> shieldHit(f, progress, reduced)
         Phase.RETRY, Phase.REVEAL -> {
@@ -89,5 +95,25 @@ private fun Art.shieldHit(f: CockpitEngine, progress: Float, reduced: Boolean) {
     if (impact && !reduced) {
         group(206f, 512f, .4f + f.age / 550f) { burst() }
     }
-    group(x, y, scale) { pod(checkNotNull(f.run.wrong), true) }
+    group(x, y, scale, if (reduced) 0f else progress * 65f) { asteroid() }
+}
+
+private fun Art.asteroid() {
+    val rim = "M-46 -9L-32 -34L-9 -44L5 -40L17 -43L38 -26L45 -5L39 5L41 18L21 39L-3 44L-20 37L-37 33L-45 13Z"
+    path(rim, STEEL)
+    path("M-46 -9L-32 -34L-9 -44L5 -40L17 -43L38 -26L26 -21L17 -27L-17 -19L-32 4L-45 13Z", SOFT)
+    path("M-37 33L-14 24L2 28L26 12L38 -26L45 -5L39 5L41 18L21 39L-3 44L-20 37Z", GLASS)
+    path("M-32 -34L-9 -44L5 -40M-46 -9L-40 -20", ICE, 3f)
+    path(rim, INK, 4f)
+    crater(-15f, -8f, 13f)
+    crater(15f, -17f, 7f)
+    crater(9f, 14f, 9f)
+    crater(-24f, 17f, 4f)
+    path("M24 27L31 17L29 10M-8 34L-3 31", STEEL, 3f)
+}
+
+private fun Art.crater(x: Float, y: Float, radius: Float) {
+    dot(x, y + 2f, radius, SOFT)
+    dot(x, y, radius, INK)
+    dot(x + radius * .16f, y + radius * .25f, radius * .68f, GLASS)
 }
