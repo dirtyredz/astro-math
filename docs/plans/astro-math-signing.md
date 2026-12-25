@@ -1,11 +1,20 @@
-## Chosen scope (amendment: overrides S2 below)
+## Chosen scope (overrides everything below)
 
-Skippy, owner ruling 2026-11-25: no GitHub-hosted runners; copy star-sling's exact pattern.
+Skippy, owner ruling 2026-11-25: no GitHub-hosted runners; copy star-sling's exact pattern. Trimmed 2026-12-25. Where the body below describes a hosted workflow, `workflow_dispatch`, an ANU-job handoff, `androidRelease`, or "no runner registration", it is stale.
 
-- `.github/workflows/android-release.yml` adapts star-sling's: `push` of `v*` tags only (no pull_request or branch triggers), job guarded by `if: github.repository == 'dirtyredz/astro-math'`, `runs-on: [self-hosted, windows, astro-math-ci]`, unsigned `:app:assembleRelease` on that runner, same staging and draft steps.
-- No hosted job, no ANU-job report handoff, no `androidRelease` ANU command. `publish.mjs` verifies the Actions run as star-sling's does.
-- Extra owner-tier step: register the ANU runner with label `astro-math-ci`, the way star-sling's was.
-- Everything else (minSdk 28, v3 lineage, vault profile) stands.
+Kept:
+- **Identity:** `minSdk 28`; release ID `com.dirtyredz.astromath.debug`; debug builds get a `.dev` suffix; version **0.1.4, code 5** (0.1.3/4 is already published); packaging test asserts floor `> 4`, minSdk and both IDs.
+- **Predecessor check:** published 0.1.2 APK's package and certificate match `project-debug.keystore`; a mismatch blocks.
+- **Copy star-sling:** `src/android/releases/{contract,stage,draft-assets,publish}.mjs`, placeholder `signing-certificate.json`, `tests/releases/draft-assets.test.mjs`, `package.json`/`knip.json` entries.
+- **publish.mjs deltas:** skip legacy tags `^v\d+\.\d+\.\d+-s\d+$`; sign with `--lineage`, `--rotation-min-sdk-version 28`, v3 only (v1/v2/v4 off); one assertion that the signed APK's lineage contains the predecessor certificate hash.
+- **Workflow:** star-sling's `android-release.yml`, `push` of `v*` tags only, guarded to `dirtyredz/astro-math`, `runs-on: [self-hosted, windows, astro-math-ci]`; drop star-sling-only env and flags; keep fastCheck, staging, draft, cleanup.
+- **Runner scripts:** star-sling's `scripts/ci-runner/{setup-runner,job-started}.ps1` with new account, root, service and label `astro-math-ci`.
+- **Provisioning:** star-sling's `scripts/release/provision.ps1` as `scripts/owner/provision-signing.ps1`, plus `apksigner rotate` to `signing.lineage` (flags as in S3.1) before the temporary key is deleted.
+- **Docs:** STRUCTURE, GOTCHAS, one DECISIONS entry, short ARCHITECTURE and README notes.
+- **After the release key exists** (Skippy, 2026-12-25; follow-up commit): remove the debug keystore from the repo. Skippy accepted the public-debug-key risk (test builds are family-only).
+
+Cut: `androidRelease` and the hosted handoff (ruling); a `contract.test.mjs` star-sling lacks; verified legacy-release inventory (tag skip instead); old-key rejection and second-upgrade tests; CLAUDE.md ANU release-gate paragraph.
+Deferred: upgrade test on an API 28 emulator (none exists on ANU); owner-device upgrade is the rollout check. Owner ask 3 (public repo, self-hosted runner) is answered by the ruling: tag-only trigger plus the repo's fork-PR approval setting.
 
 ## Owner asks (verbatim)
 
