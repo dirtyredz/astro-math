@@ -1,10 +1,10 @@
 # Astro Math (working title) - structure
 
-No game, app or server code exists yet. The repo holds docs, tooling and the owner's script templates.
+Math Hyperdrive is a local Android arcade game.
 
 ## Architecture at a glance
 
-Planned, not built: a native Android app (phone and family wall board) and a Cloudflare Worker + D1
+The native Android app opens into a ship hub. Later slices connect to a shared Worker + D1
 server, following the sibling project Star Sling. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Layout
@@ -12,6 +12,17 @@ server, following the sibling project Star Sling. See [docs/ARCHITECTURE.md](doc
 ```
 docs/             living docs, plans and Docket items
 docs/mockups/     static portrait review sheets, SVG sources and headless PNG exporter
+anu.commands.json ANU Android gates
+src/android/      Gradle setup, catalog and wrapper
+  app/            application build and version
+    src/main/     manifest and resources
+      kotlin/com/dirtyredz/astromath/
+        MainActivity.kt, MathApp.kt   lifecycle and navigation
+        hub/, players/, results/      ship, cadet locker and debrief
+        math/, game/                 curriculum and run rules
+        cockpit/, learning/          flight simulation, art, input and teaching
+        session/, storage/, audio/   screen state, local saves and sound
+    src/test/     JVM tests mirroring main Kotlin packages
 scripts/owner/    owner-run PowerShell steps
 src/script-run/   Node script wrapper (copied template)
 ```
@@ -23,7 +34,7 @@ src/script-run/   Node script wrapper (copied template)
 - `src/script-run/` - canonical Node script wrapper, `script-run` 1.1.0, copied verbatim; do not edit
 - `knip.json` - unused-code check configuration
 
-Homes for the Worker, its database migrations and the Android app get declared when the plan places them.
+- `src/android/` and `anu.commands.json` - Android client, tests and remote build commands
 
 ## Where to find things
 
