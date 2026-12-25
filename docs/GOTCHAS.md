@@ -9,7 +9,13 @@
   without rewriting records. An old 60 could represent five first hits plus bonuses or six hits.
 - Math Hyperdrive uses provisional ID `com.dirtyredz.astromath` with debug suffix `.debug`.
   Reconfirm before signed distribution.
-- ANU owns Android verification. The Node gate does not compile Kotlin or validate an APK.
+- Android rejects updates signed by a different key. 0.1.0 and 0.1.1 used different debug
+  certificates despite increasing version codes. Moving from either to 0.1.2 requires
+  uninstalling once, losing local saves. Keep the debug ID and project-debug.keystore stable.
+  Anyone can sign with this public key. Only install trusted test builds and never use it
+  for production. See dk-18199fe3 for release migration.
+- Raise versionCode above the last published code and update the floor in packaging.test.mjs.
+  ANU owns Android verification. The Node gate does not compile Kotlin or validate an APK.
 - **`src/script-run/` is a verbatim template copy** -> local edits are lost on the next copy -> change the
   canonical file in `~/.claude/templates/scripts`.
 
