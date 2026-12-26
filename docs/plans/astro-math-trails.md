@@ -12,9 +12,11 @@ Scope: that freeze only. The JUMP transition renders as it did in v0.1.7.
 
 - Baseline: v0.1.7, `af456c3`.
 - Method: emulator recordings of the installed debug APKs with the same scripted miss before and after.
-- Metric (lead amendment, 2026-12-26, reported to Skippy the same hour): a freeze is the trails standing
-  still while other on-screen content keeps changing, during miss or retry. The first wording, motion in
-  every 250 ms window, could not be judged across whole-image emulator stalls and recording gaps.
+- Metric: a freeze is the trails standing still while the rest of the screen changes, during miss or retry.
+  **Amended after the first result** (lead, 2026-12-26; Skippy recorded OK). It replaced "motion in every
+  250 ms window". The owner's bug is the background stopping while the asteroid moves; whole-screen emulator
+  stalls of up to 383 ms are not that bug.
 - Target: the baseline shows the freeze; the candidate shows none of 250 ms or longer.
-- Result on `475877f`: PASS. Freeze present in 3 of 3 baseline runs and 0 of 3 candidate runs.
-  Under the first wording the same recordings were INCONCLUSIVE.
+- Result on `475877f`: old wording INCONCLUSIVE; new wording PASS, freeze in 3 of 3 baseline runs and
+  0 of 3 candidate runs.
+- Final SHA re-check (after the JUMP rendering restore): one miss/freeze run, and JUMP looking like v0.1.7.
