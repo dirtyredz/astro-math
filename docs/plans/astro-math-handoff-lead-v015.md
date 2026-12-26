@@ -40,6 +40,9 @@
 - So the plan must be revised before any build: K to 12 (grades 6 to 12 need new question types, answer
   formats and corrections), a higher per-rank threshold, and asteroid speed as a difficulty lever.
   The mockup job was briefed with K to 5 and 18; redraw ladder-dependent states after the revision.
+- Fresh lead: amend `astro-math-ranks.md` (ranks K to 12, propose the new promotion count, asteroid
+  speed as a difficulty lever) and get the mockups updated. The mockups from this job show the old
+  grade-5 defaults.
 
 ## Next after v0.1.6
 - dk-6381d76f: settings page and in-app update buttons. Not a regression (no settings page ever
