@@ -37,6 +37,11 @@
   target unreachable). The plan on `main` lacks those additions.
 - `docs/mockups/flight.*` on `main` still shows the rejected console.
 
+**Update 2026-12-26 03:30:** the owner rejected A/B/C: "None; redo", "more 3d deeper, like the original but modern
+with stats inside the console", reference https://i0.wp.com/chalkdustmagazine.com/wp-content/uploads/2018/02/asteroids.png
+(style and layout only; art stays original). A second round (D, E, plus `docs/mockups/console/redo.html`) is being
+drawn on `smock2` (output `.tmp/mock6-report.md`); Skippy publishes the folder.
+
 ## Unpushed `main`
 Ahead of `origin/main` (`af456c3`): docs and Docket only (tickets closed, background item filed, owner ask added
 to dk-752c267f, this handoff). They ride the v0.1.8 review.
