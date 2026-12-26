@@ -33,6 +33,14 @@
   owner review page (`scripts/review/publish.ps1 -Project astro-math` in the dirtyredz.com repo), give
   Skippy the URL, and adjust once the owner answers.
 
+## Owner answered the ranks choices (Mailbox, 2026-12-25, operation 5e5a93a2)
+- How high: "Higher than grade 5", note "12th grade, you can also add faster astroids to increase difficulty".
+- Promotion: "More (slower promotion)" than 18 questions; no number given.
+- Existing players: "Yes, everyone starts at Cadet".
+- So the plan must be revised before any build: K to 12 (grades 6 to 12 need new question types, answer
+  formats and corrections), a higher per-rank threshold, and asteroid speed as a difficulty lever.
+  The mockup job was briefed with K to 5 and 18; redraw ladder-dependent states after the revision.
+
 ## Next after v0.1.6
 - dk-6381d76f: settings page and in-app update buttons. Not a regression (no settings page ever
   existed). Copy the Star Sling / Family HQ in-app update pattern; mockups for new screens.
