@@ -441,8 +441,8 @@ The tradeoff is that advanced prompts will sometimes approach more slowly than e
 | Correct first shot | Freeze the approach at release. Retain the 650 ms HIT sequence, score timing and fragment chain. |
 | Corrected shot | Retain the 900 ms CORRECTED sequence and zero additional points. |
 | Inter-wave transition | Retain the existing clear-to-JUMP transition, 1,100 ms JUMP or 360 ms static hold. The next question receives its full deadline after arrival. |
-| Wrong shot | Freeze the original approach. Preserve the 400 ms missed bolt followed by 600 ms asteroid closure and one shield lost at impact. |
-| Wrong shot with Motion OFF | Preserve the 360 ms static missed-shot hold and one shield lost at impact. |
+| Wrong shot | Freeze the original approach. Preserve the 1,000 ms draw-paced missed bolt followed by 600 ms asteroid closure and one shield lost at impact. |
+| Wrong shot with Motion OFF | Preserve the 900 ms static missed-shot hold and one shield lost at impact. |
 | Timeout | Immediate impact without a fabricated shot. Lose one shield. |
 | Retry or reveal | Preserve the initial 500 ms impact presentation and current correction treatment. Teaching and waiting for the player's control consume no AIM time. |
 | Last shield lost | Retain 1,500 ms GAME_OVER, then restart the same six questions with the same rank, durations and three shields. |
@@ -622,7 +622,7 @@ Validation: none (pure modules have no independent installed behaviour until int
 - **Metric:** Active milliseconds from AIM entry to timeout, normalized asteroid position at fixed elapsed times, shields lost per impact and milliseconds spent in missed-shot, restart and transition phases.
 - **Method:** On the same ANU portrait phone and board emulator configurations, capture timestamped screen recordings of real earned patrols at Levels 1, 5, 13, 25, 33, 41, 49 and 52. Allow a question to expire without input. Include familiar review arithmetic and each available timing-floor category. Repeat with Motion OFF. Record an interrupted approach, a wrong shot, a retry, a second miss, a final-shield loss and successful inter-wave transitions. Measure only resumed intervals and compare the recorded frames with the prescribed policy. Repeat representative short and long prompts on the owner devices.
 - **Runs:** Three timed observations per sampled rank, question category and motion mode per SHA. One deterministic traversal of each feedback path per SHA.
-- **Target:** Measured deadlines within two recorded frames of the expected duration, excluding documented capture gaps. Nominal duration decreases from 25 to 20 seconds. No question falls below its floor. Motion OFF remains static with the same deadline. Exactly one shield is lost per impact, missed-shot timing remains 1,000/360 ms, and transitions or teaching consume zero time from the next AIM attempt.
+- **Target:** Measured deadlines within two recorded frames of the expected duration, excluding documented capture gaps. Nominal duration decreases from 25 to 20 seconds. No question falls below its floor. Motion OFF remains static with the same deadline. Exactly one shield is lost per impact, nominal missed-shot timing remains 1,600/900 ms from first draw, and transitions or teaching consume zero time from the next AIM attempt.
 - **Baseline:** pending
 
 ### R6 — Migration and persistence

@@ -146,8 +146,11 @@ class GameDatabaseTest {
                 if (index == 0) {
                     val wrong = question.choices.indexOfFirst { it != question.answer }
                     vm.update { down(1, wrong); up(1) }
-                    clock += 1000
-                    vm.update()
+                    repeat(9) {
+                        vm.missDrawn()
+                        clock += 100
+                        vm.update()
+                    }
                     vm.update { proceed() }
                 }
                 vm.update { down(2, question.choices.indexOf(question.answer)); up(2) }

@@ -15,8 +15,10 @@
   simultaneous bursts. Score and energy update on screen with the bursts. Between waves,
   JUMP previews RunEngine.next for 1,100 ms (360 ms static hold with Motion OFF).
   Only AIM accepts shots. The final burst goes directly to DONE.
-  During MISS the bolt passes the intact target for 400 ms, then the asteroid closes on
-  the shield over 600 ms. Motion OFF holds the missed shot still for 360 ms before impact.
+  During MISS the beam stays on the console lip for 1,000 ms. Its tip reaches past the
+  frozen target at 450 ms. The asteroid then takes 600 ms to hit (1,600 ms total).
+  Motion OFF holds a still beam for 900 ms before impact. Both start on the first
+  MISS draw and allow at most 100 ms of shot time per draw, so stalls extend the shot.
   Expiry hits immediately without a shot. Both cost one shield at impact
   and lead to retry or reveal while shields remain. Each tick changes timed phase at most
   once and starts the next phase at age zero.

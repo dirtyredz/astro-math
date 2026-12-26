@@ -63,14 +63,24 @@ class GameViewModelTest {
             val wrong = q.choices.indexOfFirst { it != q.answer }
             val correct = q.choices.indexOf(q.answer)
             vm.update { down(1, wrong); up(1) }
-            time += 150
+            time += 1100
+            vm.update()
+            assertEquals(0L, vm.flight.age)
+            vm.missDrawn()
+            time += 100
             vm.update { down(2, correct); up(2); proceed() }
             vm.pause()
             time += 5000
             vm.resume()
             vm.update()
-            assertEquals(150L, vm.flight.age)
-            time += if (motion) 849L else 209L
+            assertEquals(100L, vm.flight.age)
+            repeat(if (motion) 9 else 7) {
+                vm.missDrawn()
+                time += 100
+                vm.update()
+            }
+            vm.missDrawn()
+            time += if (motion) 599L else 99L
             vm.update { down(3, correct); up(3); proceed() }
             vm.visibility(false)
             time += 5000
@@ -125,7 +135,15 @@ class GameViewModelTest {
             val question = vm.flight.run.current
             val choice = question.choices.indexOfFirst { (it == question.answer) == correct }
             vm.update { down(1, choice); up(1) }
-            time += vm.phase.duration
+            if (!correct) {
+                repeat(10) {
+                    vm.missDrawn()
+                    time += 100
+                    vm.update()
+                }
+                vm.missDrawn()
+            }
+            time += vm.phase.duration - vm.flight.age
             vm.update()
             if (correct) {
                 time += Phase.JUMP.duration

@@ -159,6 +159,8 @@ class GameViewModel(
         if (foreground) flight.resume(now())
     }
 
+    internal fun missDrawn() = flight.missDrawn(now())
+
     fun update(action: CockpitEngine.() -> Unit = {}) {
         if (!foreground || screen != Screen.FLIGHT) return
         flight.tick(now(), settings.reduced)
