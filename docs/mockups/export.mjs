@@ -11,6 +11,7 @@ import { names, sheet, tempoDef } from './sidekicks.mjs'
 import { defs } from './art.mjs'
 import { title, screen } from './screens.mjs'
 import { pilotSheets, pilotScreen } from './players.mjs'
+import { rankSheets, rankScreen } from './ranks.mjs'
 import { stories, motionFrame, preview } from './motion.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
@@ -70,6 +71,7 @@ const sheets = [
     ...beats.map(([key, label]) =>
       `motion-${id}-${key} ${isNaN(Number(key)) ? '' : key + ' ms · '}${label}`),
   ]),
+  ['Earned ranks · Proposal', ...rankSheets],
 ]
 const frames = new Map()
 function frame(device, state) {
@@ -93,6 +95,7 @@ function frame(device, state) {
     else if (hand) content = cockpit(h, mode)
     else if (pilot) content = pilotScreen((412 * h) / w, mode)
     else if (motion) content = motionFrame((412 * h) / w, mode)
+    else if (mode.startsWith('ranks-')) content = rankScreen((412 * h) / w, mode)
     else if (device) content = screen((412 * h) / w, mode)
     else content = sheet(mode === 'sidekicks' ? -1 : Number(mode.split('-')[1]) - 1)
     const source = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} • ${label}</title>
@@ -108,6 +111,7 @@ const gallery = sheets
   .map(([heading, ...states], i) => {
     const row = (name, device, items) =>
       `<h3>${name}</h3><div>${items.map((state) => frame(device, state)).join('')}</div>`
+    const compact = states.filter((s) => /^s2-|^ranks-(customize|history) /.test(s))
     const story = stories.find(([, name]) => name === heading)
     const link = story ? `<a href="motion-${story[0]}.html">▶ Play animation · Try Motion OFF</a>` : ''
     return `<section id="s${i + 1}"><h2>${String(i + 1).padStart(2, 0)} &nbsp; ${heading}</h2>${link}
@@ -121,7 +125,7 @@ ${
    'Wall · 1080 × 1920',
    'board',
    states.filter((s) => !s.startsWith('world')),
- )}${states[0].startsWith('s2-') ? row('Compact · 360 × 800', 'compact', states) : ''}`
+ )}${compact.length ? row('Compact · 360 × 800', 'compact', compact) : ''}`
 }
 </section>`
   })

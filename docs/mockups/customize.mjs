@@ -146,40 +146,45 @@ function options([label, key, items, selected], y, large = false) {
 export function customize(h, pilot = '') {
   const wall = h < 800
   const large = pilot && !wall
+  return preview(
+    txt(206, pilot ? 44 : wall ? 87 : 52, pilot || 'CUSTOMIZE', 32, gold) +
+      group(
+        206,
+        large ? 134 : wall ? 191 : 194,
+        large ? 1.22 : wall ? 1.29 : 1.8,
+        dot(0, 0, 65, '#111b53', mint, 2) + helmet(true),
+      ) +
+      use('star', 84, 168, 1) +
+      use('star', 313, 131, 0.72) +
+      box(
+        12,
+        large ? 218 : wall ? 290 : 332,
+        388,
+        large ? 602 : wall ? 365 : 485,
+        '#0a1234ed',
+        22,
+        '#465797',
+        2,
+      ) +
+      rows
+        .map((row, i) =>
+          large
+            ? options(row, [288, 380, 532, 684, 776][i], true)
+            : options(row, wall ? 344 + i * 71 : 400 + i * 95),
+        )
+        .join('') +
+      box(46, h - 72, 320, 54, 'url(#brass)', 17, ice, 3) +
+      txt(206, h - 37, 'SAVE CADET', 22, ink),
+  )
+}
+function preview(body) {
   return (
     `<g id="setup" style="${vars}"><style>
  [data-choice]{cursor:pointer}
  [aria-pressed=false]>g:last-child{display:none}
  [aria-pressed=true]>rect:first-child{stroke:#52ffeb;stroke-width:3;fill:#165279}
  </style>` +
-    txt(206, pilot ? 44 : wall ? 87 : 52, pilot || 'CUSTOMIZE', 32, gold) +
-    group(
-      206,
-      large ? 134 : wall ? 191 : 194,
-      large ? 1.22 : wall ? 1.29 : 1.8,
-      dot(0, 0, 65, '#111b53', mint, 2) + helmet(true),
-    ) +
-    use('star', 84, 168, 1) +
-    use('star', 313, 131, 0.72) +
-    box(
-      12,
-      large ? 218 : wall ? 290 : 332,
-      388,
-      large ? 602 : wall ? 365 : 485,
-      '#0a1234ed',
-      22,
-      '#465797',
-      2,
-    ) +
-    rows
-      .map((row, i) =>
-        large
-          ? options(row, [288, 380, 532, 684, 776][i], true)
-          : options(row, wall ? 344 + i * 71 : 400 + i * 95),
-      )
-      .join('') +
-    box(46, h - 72, 320, 54, 'url(#brass)', 17, ice, 3) +
-    txt(206, h - 37, 'SAVE CADET', 22, ink) +
+    body +
     '</g>' +
     `<script>
  const setup=document.getElementById('setup')
@@ -196,5 +201,17 @@ export function customize(h, pilot = '') {
  button.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(button)}}
  }
  </script>`
+  )
+}
+
+export function appearance(large) {
+  return preview(
+    group(78, 0, 0.75, helmet(true)) +
+      rows
+        .filter(([, key]) => key !== 'grade')
+        .map((row, i) =>
+          options(row, (large ? [119, 211, 363, 515] : [103, 180, 257, 334])[i], large),
+        )
+        .join(''),
   )
 }

@@ -2,6 +2,17 @@
 
 [Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 05 has 30 phone frames at 412 × 915 and 24 wall frames at 1080 × 1920. Names and scores are examples.
 
+## Earned ranks · Proposal · dk-f987fad0
+
+[Review the seven states](index.html#s14) on phone and portrait board. These are [proposed defaults](../plans/astro-math-ranks.md#chosen-scope) for owner review. All feedback stays visible with Motion OFF.
+
+- [Guest](phone-ranks-new.png) and newly added pilots start at Cadet I in Kindergarten. Play starts immediately. [Maya](board-ranks-hub.png) has finished 12 of 18 questions and needs six more for Navigator IV. Each saved patrol fills six spaces, including corrected answers.
+- Try the [compact locker](compact-ranks-customize.html). Appearance choices update the helmet. Rank and grade are earned. Sound and Motion apply to every pilot. Navigation and saving are illustrated.
+- Compare [Cadet II](phone-ranks-promotion.png) with [Scout I](phone-ranks-grade.png). The score belongs to Kindergarten in both. Scout I replays in Grade 1. Higher grades revisit two earlier questions per patrol and introduce harder questions gradually.
+- [Earlier records](compact-ranks-history.png) keep the old grade and scores beside the restart explanation. [Admiral IV](board-ranks-final.png) shows all 24 ranks complete after 432 questions. Pilots can still play for a personal best.
+
+[ranks.mjs](ranks.mjs) supplies the 16 HTML/PNG pairs to the [standard exporter](#regenerate).
+
 ## Motion studies · dk-a714e477
 
 Open either standalone preview locally. Pause or scrub to compare with the 412 × 915 phone and 1080 × 1920 board frames. Both previews start with Motion OFF if the system requests reduced motion.
