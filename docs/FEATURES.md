@@ -6,13 +6,15 @@
   Sum Patrol, or tap Switch and then Fly beside another pilot.
 - Add pilots from Switch. Use the locker to rename a pilot, change their picture or
   save a personal grade and appearance. Matching nicknames are allowed.
+  The locker shows the installed version beside the device settings.
 - Fly with [twin handles](mockups/hands.png) and solve the dashboard equation.
   Tap one of three approaching asteroids within 25 seconds of active flight. One correct
   shot splits the selected rock and its fragments destroy both others.
   Each first-try hit earns 10 points, up to 60. Between waves, the debris clears and
   the next sum slides in. The full 25 seconds start once the new rocks settle.
-- On a wrong answer the shot flies past the asteroid. The asteroid hits the ship and
-  takes one of three shields. Motion OFF shows a still shot followed by the hit.
+- On a wrong answer the ship fires a one-second beam past the asteroid. The asteroid
+  then closes in over 600 ms and takes one shield. Motion OFF shows a still beam
+  for 900 ms before the hit.
   A timeout costs one shield immediately and shows “Time’s up!”
   Shields never recharge during a patrol. With shields left, read the worked example and tap
   Try again for a fresh 25 seconds. A second miss on the same question highlights the answer
