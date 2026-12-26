@@ -75,7 +75,7 @@ const pictures = [
     dot(0, 0, 17, 'url(#rock)', ice, 1.5) + line('M-17 -3Q-41 18 0 6T17 -8', mint, 3),
   ],
 ]
-function badge(i, x, y, s = 1) {
+export function badge(i, x, y, s = 1) {
   const [, color, art] = pictures[i]
   return group(x, y, s, dot(0, 0, 31, ink, color, 3) + art)
 }

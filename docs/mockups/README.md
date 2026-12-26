@@ -2,6 +2,17 @@
 
 [Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 05 has 30 phone frames at 412 × 915 and 24 wall frames at 1080 × 1920. Names and scores are examples.
 
+## Cockpit and K–12 ranks · Review 07
+
+[Play the flight](flight.html) or [compare stills](index.html#s15). The ringed planet passes out of view as a blue planet and moons approach. After the solved sum, the next targets grow from a distant point. Answers unlock and the full timer starts at 1,100 ms. Motion OFF holds the reward for 360 ms and cuts to the settled field. Drag the slider to pause at either boundary. The preview loops after a hold.
+
+- [Miss](phone-flight-miss.png) → [impact](phone-flight-hit.png). The beam passes between targets. The 3 hits the ship and costs one shield.
+- [Compact prompt](compact-flight-long.png) → [worked correction](board-ranks-steps.png). Star Marshal IV gets 21.1 seconds. The console holds both lines and the signed targets remain separate.
+- [Review six rank states](index.html#s14) against the [chosen scope](../plans/astro-math-ranks.md#chosen-scope). A new Cadet earns one of six segments per saved patrol, including corrected answers. At 144 questions the last Kindergarten score stays with Kindergarten and the next patrol starts at Scout I. After 1,872 questions Fleet Admiral IV can keep playing for bests.
+- [Try the locker](phone-ranks-customize.html). Appearance choices update the helmet. Grade follows rank. [Before ranks](board-ranks-history.png) keeps prior scores in one list.
+
+Run `node docs/mockups/export.mjs --review` for the 31 PNG/HTML pairs, player, gallery and standalone upload in `.tmp/review-cockpit-ranks/`. [flight.mjs](flight.mjs) draws the shared console, storyboard and player. [ranks.mjs](ranks.mjs) supplies the rank screens. Older studies below retain their original controls and timing.
+
 ## Motion studies · dk-a714e477
 
 Open either standalone preview locally. Pause or scrub to compare with the 412 × 915 phone and 1080 × 1920 board frames. Both previews start with Motion OFF if the system requests reduced motion.
