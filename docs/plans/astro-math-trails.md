@@ -19,4 +19,5 @@ Scope: that freeze only. The JUMP transition renders as it did in v0.1.7.
 - Target: the baseline shows the freeze; the candidate shows none of 250 ms or longer.
 - Result on `475877f`: old wording INCONCLUSIVE; new wording PASS, freeze in 3 of 3 baseline runs and
   0 of 3 candidate runs.
-- Final SHA re-check (after the JUMP rendering restore): one miss/freeze run, and JUMP looking like v0.1.7.
+- Final SHA re-check on `139820a` (after the JUMP rendering restore): PASS. No freeze in the miss run and JUMP
+  draws the tunnel only, as v0.1.7 (`~/projects/.worktrees/astro-math/validation-ssky-final/report.md`).
