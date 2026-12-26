@@ -19,7 +19,8 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
     sky(if (reduced) 0L else f.elapsed)
     val jump = f.jump(reduced)
     if (!reduced) {
-        if (phase == Phase.JUMP) jumpTunnel(jump) else trails(f.approach)
+        trails(f.trailOffset())
+        if (phase == Phase.JUMP) jumpTunnel(jump)
     }
     canopy()
     box(12f, 25f, 222f, 68f, 21f, GLASS, MINT, 3f, INK)

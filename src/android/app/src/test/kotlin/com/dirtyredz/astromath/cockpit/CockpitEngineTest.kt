@@ -11,6 +11,34 @@ class CockpitEngineTest {
         Problem(3, Op.ADD, 4, listOf(8, 7, 5))
     }), 1).apply { resume(0) }
 
+    @Test fun trailsKeepPaceThroughMissImpactAndRetryExceptWhilePaused() = with(engine) {
+        fun checkTravel(ms: Long) {
+            tick(elapsed + ms)
+            assertEquals(elapsed * 134f / 25_000, trailOffset(), .001f)
+        }
+        checkTravel(500)
+        down(1, 0)
+        up(1)
+        repeat(10) {
+            missDrawn(elapsed)
+            checkTravel(100)
+        }
+        checkTravel(300)
+        assertEquals(Phase.MISS, phase)
+        checkTravel(300)
+        assertEquals(Phase.RETRY, phase)
+        checkTravel(700)
+        val before = trailOffset()
+        proceed()
+        assertEquals(before, trailOffset(), 0f)
+        pause()
+        tick(5000)
+        resume(6000)
+        assertEquals(before, trailOffset(), 0f)
+        tick(6100)
+        assertEquals(before + .536f, trailOffset(), .001f)
+    }
+
     @Test fun jumpPreviewsWithoutAcceptingTapsOrSpendingApproachTime() = with(engine) {
         down(1, 1)
         up(1)
@@ -18,6 +46,7 @@ class CockpitEngineTest {
         assertEquals(Chain.SPLIT, chain())
         tick(434)
         assertEquals(Phase.JUMP, phase)
+        assertEquals(434 * 134f / 25_000, trailOffset(), .001f)
         assertEquals(0L, age)
         assertEquals(10, displayScore)
         assertEquals(1, energy)
@@ -29,6 +58,7 @@ class CockpitEngineTest {
         tick(1534)
         up(2)
         assertEquals(Phase.AIM, phase)
+        assertEquals(1534 * 134f / 25_000, trailOffset(), .001f)
         assertEquals(1, run.index)
         assertEquals(0L, age)
         tick(26_533)
