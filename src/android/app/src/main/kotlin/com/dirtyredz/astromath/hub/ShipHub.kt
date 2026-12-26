@@ -3,57 +3,40 @@ package com.dirtyredz.astromath.hub
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.dirtyredz.astromath.Control
 import com.dirtyredz.astromath.cockpit.*
-import com.dirtyredz.astromath.game.RunEngine
+import com.dirtyredz.astromath.players.*
 import com.dirtyredz.astromath.session.GameViewModel
+import com.dirtyredz.astromath.session.Screen
 
 @Composable
 fun ShipHub(vm: GameViewModel) {
-    val p = vm.cadet
+    val player = vm.player
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Illustration(Modifier.fillMaxSize()) {
+        val height = maxHeight.value * 412f / maxWidth.value
+        val deck = height - 328
+        Illustration(Modifier.fillMaxSize(), height) {
             sky()
             canopy()
-            group(96f, 272f, .4f) { rock() }
-            station(Station.PATROL, p)
-            group(321f, 309f, .75f, 10f) { sidekickSlot() }
-            box(16f, 24f, 380f, 66f, 18f, GLASS, STEEL, 3f, INK)
-            group(55f, 57f, .77f) { helmet(p) }
-            label("Cadet  ▾", 133f, 56f, 19f)
-            label("SHIP HUB", 324f, 56f, 19f, MINT)
-            label("MATH HYPERDRIVE", 206f, 128f, 27f, ICE)
-            vm.best?.let {
-                box(114f, 157f, 184f, 39f, 15f, INK, GOLD, 2f)
-                label("BEST  $it / ${RunEngine.MAX_SCORE}", 206f, 176f, 18f, GOLD)
+            label("Math Hyperdrive", 206f, 40f, 30f, GOLD, outline = true)
+            group(206f, (deck + 138) / 2, if (height < 800) 1f else 1.18f) {
+                glow(0f, 0f, 120f, BLUE)
+                group(-108f, -20f, .39f, 17f) { rock() }
+                group(0f, 0f, 2.16f) { helmet(player.cadet) }
+                group(121f, 30f, .92f, 9f) { sidekickSlot() }
+                group(-88f, 43f, 1.2f) { path("M0 -10L2 -2L8 0L2 2L0 10L-2 2L-8 0L-2 -2Z", ICE) }
             }
-            box(55f, 384f, 302f, 54f, 22f, INK, MINT, 2f)
-            label("${p.level}   •   Customize", 206f, 410f, 18f, MINT)
-            path("M0 455L106 494H306L412 455V915H0Z", GLASS)
-            mirror {
-                path("M0 465L106 505", MINT, 3f)
-                repeat(4) { box(9f + it * 17, 495f + it * 5, 11f, 10f, 2f, if (it % 2 == 0) GOLD else MINT, INK, 2f) }
-            }
-            box(81f, 485f, 250f, 99f, 21f, INK, MINT)
-            label("SUM PATROL", 206f, 508f, 30f, GOLD)
-            val skill = listOf("Addition to 5", "Sums to 10", "Sums to 20", "2, 5 & 10 times", "Times & divide", "Mixed facts")
-            label("Cockpit  •  ${skill[p.grade]}", 206f, 537f, 16f)
-            button(558f, "PLAY ▶", true)
-            Station.entries.filterNot { it.playable }.forEachIndexed { i, s ->
-                group(110f + i % 2 * 192, 635f + i / 2 * 139) {
-                    path("M-87 111L-79 15L-61 0H61L79 15L87 111L75 125H-75Z", STEEL)
-                    path("M-87 111L-79 15L-61 0H61L79 15L87 111L75 125H-75Z", INK, 4f)
-                    box(-74f, 11f, 148f, 87f, 14f, GLASS, INK, 3f, INK)
-                    group(0f, 39f) { station(s, p) }
-                    label(s.title, 0f, 80f, 17f, ICE, 138f)
-                    box(-70f, 101f, 140f, 19f, 7f, INK)
-                    label("COMING SOON", 0f, 110f, 12f, SOFT)
-                }
+            group(0f, deck) {
+                path("M0 -35L86 0H326L412 -35V330H0Z", GLASS)
+                box(0f, 10f, 412f, 320f, 0f, GLASS, bottom = INK)
+                path("M0 -26L86 9H326L412 -26", STEEL, 6f)
+                path("M128 9H284", MINT, 4f)
+                label("SUM PATROL", 206f, 53f, 32f, outline = true)
+                label("Tap the answer on a space rock!", 206f, 92f, 17f, SOFT, outline = true)
             }
         }
-        Control(16, 24, 380, 66, "Customize cadet", vm::locker)
-        Control(55, 384, 302, 54, "Change ${p.level} and customize", vm::locker)
-        Control(130, 204, 152, 160, "Start Sum Patrol", vm::start)
-        Control(40, 480, 332, 140, "Play Sum Patrol", vm::start)
+        ActivePilot(76f, player, vm.session.displayName(player), "Switch ›", player.cadet.level) { vm.navigate(Screen.PILOTS) }
+        PilotButton(deck + 129, "PLAY  ▶", primary = true, description = "Play Sum Patrol", action = vm::start)
+        PilotButton(deck + 211, "Locker", 24f, 176f) { vm.navigate(Screen.LOCKER) }
+        PilotButton(deck + 211, "Device bests", 212f, 176f) { vm.navigate(Screen.BESTS) }
     }
 }

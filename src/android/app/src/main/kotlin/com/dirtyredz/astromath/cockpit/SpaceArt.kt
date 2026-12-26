@@ -22,13 +22,13 @@ const val BLUE = -0xf96c28
 const val ORANGE = -0xb8c9
 
 @Composable
-fun Illustration(modifier: Modifier, height: Float = 915f,
+fun Illustration(modifier: Modifier, height: Float = 915f, width: Float = 412f,
                  draw: Art.() -> Unit) {
     val art = remember { Art() }
     ComposeCanvas(modifier) {
         val canvas = drawContext.canvas.nativeCanvas
         canvas.save()
-        canvas.scale(size.width / 412f, size.height / height)
+        canvas.scale(size.width / width, size.height / height)
         art.render(canvas, draw)
         canvas.restore()
     }
@@ -102,11 +102,16 @@ class Art {
         if (edge != 0) c.drawRoundRect(x, y, x + w, y + h, r, r, brush(edge, line))
     }
 
-    fun label(text: String, x: Float, y: Float, size: Float, color: Int = ICE, max: Float = 400f) {
+    fun label(text: String, x: Float, y: Float, size: Float, color: Int = ICE, max: Float = 400f,
+              align: Paint.Align = Paint.Align.CENTER, outline: Boolean = false) {
         val p = brush(color)
         p.textSize = size
         if (p.measureText(text) > max) p.textSize *= max / p.measureText(text)
-        c.drawText(text, x, y - (p.ascent() + p.descent()) / 2, p)
+        p.textAlign = align
+        val baseline = y - (p.ascent() + p.descent()) / 2
+        if (outline) c.drawText(text, x, baseline, brush(INK, 4f))
+        c.drawText(text, x, baseline, brush(color))
+        p.textAlign = Paint.Align.CENTER
     }
 }
 

@@ -2,8 +2,10 @@ package com.dirtyredz.astromath.cockpit
 
 import com.dirtyredz.astromath.game.RunEngine
 import com.dirtyredz.astromath.learning.correction
+import com.dirtyredz.astromath.players.Player
+import com.dirtyredz.astromath.players.helmet
 
-fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry) {
+fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, player: Player) {
     val phase = f.phase
     if (phase == Phase.DONE) return
     val chain = f.chain()
@@ -40,7 +42,7 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry) {
         }
         Phase.DONE -> return
     }
-    group(56f, 611f, .84f, -9f) { sidekickSlot() }
+    group(355f, 602f, .84f, -9f) { sidekickSlot() }
     if (clear || impact) {
         val message = when {
             impact -> "Shield hit!  −1"
@@ -49,6 +51,11 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry) {
         }
         box(91f, 593f, 230f, 41f, 15f, INK, if (impact) HOT else MINT, 2f)
         label(message, 206f, 613f, 21f, if (impact) GOLD else ICE, 214f)
+        group(54f, 606f, .88f) { helmet(player.cadet) }
+    } else {
+        box(25f, 566f, 185f, 75f, 24f, GLASS, STEEL, 2f, INK)
+        group(67f, 603f, .88f) { helmet(player.cadet) }
+        label(player.nickname, 147f, 603f, 21f, MINT, 100f)
     }
     dashboard(f, impact)
 }

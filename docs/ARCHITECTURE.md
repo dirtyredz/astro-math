@@ -16,9 +16,15 @@
   once and starts the next phase at age zero.
   The third impact enters GAME_OVER for 1.5 seconds, then resets RunEngine on the same
   question list and restores three shields. Only DONE triggers a save.
-- The single cadet and settings live in private preferences. GameDatabase updates the SQLite
-  maximum per grade in a transaction on an IO dispatcher. A failed save offers a retry.
-  Only completed scores persist across process death.
+- GameDatabase opens patrol.db v2 on the IO dispatcher. Creation and upgrade both seed one
+  guest from cadet preferences. Upgrade transfers v1 bests in the same SQLiteOpenHelper
+  transaction. Sound and Motion remain device preferences.
+- PlayerSession holds the selected pilot, roster and bests for the selected grade. A pilot
+  write or switch loads this snapshot in the same transaction. Navigation waits for it.
+- PatrolLaunch freezes the pilot, grade, activity, mission, rules and run ID. On DONE,
+  RunCommit adds the score. A transaction stores a unique receipt and updates the best.
+  Results read the committed snapshot. Retry reuses the run ID. Active and failed runs
+  remain in memory only.
 
 ## Android releases
 

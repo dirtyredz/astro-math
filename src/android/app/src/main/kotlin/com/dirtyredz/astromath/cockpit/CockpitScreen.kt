@@ -29,7 +29,7 @@ fun CockpitScreen(vm: GameViewModel) {
                 val x = start.x / density
                 val y = start.y / density
                 if (flight.phase != Phase.AIM) return@awaitEachGesture
-                val choice = geometry.targetAt(x, y, flight.approach, vm.cadet.reduced)
+                val choice = geometry.targetAt(x, y, flight.approach, vm.settings.reduced)
                     ?: return@awaitEachGesture
                 first.consume()
                 flight.down(id, choice)
@@ -61,7 +61,7 @@ fun CockpitScreen(vm: GameViewModel) {
             }
         }) {
             vm.frame
-            flightView(flight, vm.cadet.reduced, geometry)
+            flightView(flight, vm.settings.reduced, geometry, vm.player)
         }
         Control(348, 20, 56, 58, "Pause", vm::pause)
         if (phase == Phase.RETRY || phase == Phase.REVEAL) {

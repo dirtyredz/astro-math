@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.dirtyredz.astromath.cockpit.*
 
 @Composable
-fun CadetSwitches(cadet: Cadet, configure: (Cadet) -> Unit) {
+fun CadetSwitches(cadet: DeviceSettings, configure: (DeviceSettings) -> Unit) {
     SettingSwitch("Sound", !cadet.muted) { configure(cadet.copy(muted = !it)) }
     SettingSwitch("Motion", cadet.motionOn) { configure(cadet.withMotion(it)) }
 }

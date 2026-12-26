@@ -1,26 +1,42 @@
 package com.dirtyredz.astromath.session
 
 import com.dirtyredz.astromath.cockpit.Phase
-import com.dirtyredz.astromath.players.Cadet
-import com.dirtyredz.astromath.storage.GuestStore
+import com.dirtyredz.astromath.players.*
+import com.dirtyredz.astromath.storage.PlayerStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineScope
 import org.junit.Assert.*
 import org.junit.Test
 
 class GameViewModelTest {
-    private class Guest : GuestStore {
-        var profile = Cadet(muted = true)
+    private class Guest : PlayerStore {
+        var profile = Player("Guest", Picture.SHIP)
+        var device = DeviceSettings(muted = true)
         val scores = mutableMapOf<Int, Int>()
-        override fun cadet() = profile
-        override fun save(c: Cadet) { profile = c }
         var unavailable = false
-        override fun records() = if (unavailable) null else scores.toMap()
-        override fun complete(grade: Int, score: Int): Int? {
+        var loadFailed = false
+        val attempts = mutableListOf<RunCommit>()
+        override fun settings() = device
+        override fun configure(settings: DeviceSettings) { device = settings }
+        override fun load(): PlayerSession? {
+            if (loadFailed) return null
+            val points = scores[profile.cadet.grade]
+            val records = if (unavailable || points == null) emptyMap() else mapOf(profile.id to points)
+            return PlayerSession(profile, listOf(profile), records)
+        }
+        override fun select(id: String) = load()
+        override fun save(player: Player): PlayerSession? {
+            profile = player
+            return load()
+        }
+        override fun complete(run: RunCommit): CommittedRun? {
+            attempts.add(run)
             if (unavailable) return null
-            val best = maxOf(score, scores[grade] ?: 0)
+            val grade = run.launch.grade
+            val previous = scores[grade] ?: 0
+            val best = maxOf(run.score, previous)
             scores[grade] = best
-            return best
+            return CommittedRun(run, best, best > previous)
         }
         override fun close() = Unit
     }
@@ -29,6 +45,13 @@ class GameViewModelTest {
     private var time = 0L
     private fun session() = GameViewModel(store, { time }, Dispatchers.Unconfined,
         CoroutineScope(Dispatchers.Unconfined))
+
+    private fun GameViewModel.customize(value: Cadet) {
+        navigate(Screen.LOCKER)
+        navigate(Screen.CUSTOMIZE)
+        savePilot(player.copy(cadet = value))
+        hub()
+    }
 
     @Test fun losingLastShieldOnFinalQuestionRestartsWithoutSaving() {
         val vm = session()
@@ -99,7 +122,7 @@ class GameViewModelTest {
         store.scores[2] = 48
         val vm = session()
         assertEquals(60, vm.best)
-        vm.configure(vm.cadet.copy(grade = 2))
+        vm.customize(vm.cadet.copy(grade = 2))
         assertEquals(40, vm.best)
         vm.visibility(true)
         playPatrol(vm)
@@ -120,7 +143,12 @@ class GameViewModelTest {
         assertEquals(10, store.scores[1])
 
         store.unavailable = false
-        vm.save()
+        vm.hub()
+        vm.navigate(Screen.PILOTS)
+        vm.start()
+        assertEquals(Screen.FAILED, vm.screen)
+        vm.retry()
+        assertSame(store.attempts.first(), store.attempts.last())
         assertEquals(Screen.RESULTS, vm.screen)
         assertEquals(60, vm.best)
         assertEquals(60, store.scores[1])
@@ -129,9 +157,10 @@ class GameViewModelTest {
     @Test fun mutedPatrolReplayAndReopen() {
         val vm = session()
         vm.visibility(true)
-        vm.locker()
-        val pilot = Cadet(5, 2, 3, 3, hearts = true, muted = true, reduced = true)
-        vm.configure(pilot)
+        vm.navigate(Screen.LOCKER)
+        val pilot = Cadet(5, 2, 3, 3, eyes = 5)
+        vm.configure(vm.settings.withMotion(false))
+        vm.customize(pilot)
         vm.hub()
         assertEquals(Screen.HUB, vm.screen)
         playPatrol(vm)
@@ -145,8 +174,57 @@ class GameViewModelTest {
         val restored = session()
         assertEquals(pilot, restored.cadet)
         assertEquals(60, restored.best)
-        restored.configure(pilot.copy(grade = 0))
+        assertFalse(restored.settings.motionOn)
+        restored.customize(pilot.copy(grade = 0))
         assertNull(restored.best)
+    }
+
+    @Test fun delayedLoadAndSaveBlockSwitchingAndBindResultsToLaunch() {
+        val queue = ArrayDeque<Runnable>()
+        val io = object : kotlinx.coroutines.CoroutineDispatcher() {
+            override fun dispatch(context: kotlin.coroutines.CoroutineContext, block: Runnable) {
+                queue.addLast(block)
+            }
+        }
+        store.loadFailed = true
+        val vm = GameViewModel(store, { time }, io, CoroutineScope(Dispatchers.Unconfined))
+        vm.start()
+        assertEquals(Screen.LOADING, vm.screen)
+        queue.removeFirst().run()
+        assertEquals(Screen.LOAD_FAILED, vm.screen)
+        store.loadFailed = false
+        vm.retry()
+        queue.removeFirst().run()
+        val first = vm.player
+        vm.navigate(Screen.PILOTS)
+        vm.navigate(Screen.ADD)
+        val other = Player(first.nickname, Picture.MOON, Cadet(grade = 4))
+        vm.savePilot(other)
+        vm.select(first, true)
+        assertEquals(Screen.LOADING, vm.screen)
+        queue.removeFirst().run()
+        vm.visibility(true)
+        vm.start()
+        vm.navigate(Screen.PILOTS)
+        vm.select(first, true)
+        assertEquals(Screen.FLIGHT, vm.screen)
+        vm.pause()
+        vm.hub()
+        assertTrue(store.attempts.isEmpty())
+        playPatrol(vm)
+        assertEquals(Screen.SAVING, vm.screen)
+        vm.back()
+        vm.select(first, false)
+        vm.retry()
+        assertEquals(Screen.SAVING, vm.screen)
+        queue.removeFirst().run()
+        assertEquals(Screen.RESULTS, vm.screen)
+        assertEquals(other, vm.result.receipt.launch.player)
+        assertEquals(4, vm.result.receipt.launch.grade)
+        assertEquals(1, store.attempts.size)
+        playPatrol(vm)
+        queue.removeFirst().run()
+        assertNotEquals(store.attempts.first().launch.id, vm.result.receipt.launch.id)
     }
 
     private fun playPatrol(vm: GameViewModel) {

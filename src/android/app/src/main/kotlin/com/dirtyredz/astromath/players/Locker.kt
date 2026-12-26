@@ -1,68 +1,32 @@
 package com.dirtyredz.astromath.players
 
-import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.*
 import com.dirtyredz.astromath.cockpit.*
-import com.dirtyredz.astromath.hub.*
 import com.dirtyredz.astromath.session.GameViewModel
+import com.dirtyredz.astromath.session.Screen
 
 @Composable
 fun Locker(vm: GameViewModel) {
-    val p = vm.cadet
-    Illustration(Modifier.fillMaxSize()) { sky() }
-    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Illustration(Modifier.weight(.25f).fillMaxWidth(), height = 210f) {
-            label("CADET LOCKER", 206f, 31f, 26f, GOLD)
-            group(206f, 128f, 2.2f) { helmet(p) }
+    val player = vm.player
+    val settings = vm.settings
+    PilotSheet("Pilot locker") { y ->
+        ActivePilot(y + 76, player, vm.session.displayName(player), "Edit ›", "${player.picture.title} · ${player.cadet.level}") {
+            vm.navigate(Screen.EDIT)
         }
-        Column(Modifier.weight(.75f).fillMaxWidth().background(Color(INK), RoundedCornerShape(20.dp))
-            .padding(8.dp).verticalScroll(rememberScrollState())) {
-            Options("Grade", listOf("K", "1", "2", "3", "4", "5"), p.grade) { vm.configure(p.copy(grade = it)) }
-            Options("Hair style", listOf("Sweep", "Curls", "Spikes"), p.style) { vm.configure(p.copy(style = it)) }
-            Options("Hair color", listOf("Black", "Brown", "Gold", "Purple"), p.hair, hairColors) {
-                vm.configure(p.copy(hair = it))
-            }
-            Options("Skin tone", listOf("Light", "Tan", "Brown", "Deep"), p.skin, skinColors) {
-                vm.configure(p.copy(skin = it))
-            }
-            Options("Eyes", listOf("Dots", "Hearts ♥"), if (p.hearts) 1 else 0) { vm.configure(p.copy(hearts = it == 1)) }
-            CadetSwitches(p, vm::configure)
+        PilotButton(y + 184, "Grade and appearance") { vm.navigate(Screen.CUSTOMIZE) }
+        PilotButton(y + 261, "Switch pilot") { vm.navigate(Screen.PILOTS) }
+        Illustration(place(0f, y + 352, 412f, 150f), 150f) {
+            panel(0f, 150f)
+            label("For everyone on this device", 206f, 30f, 17f, SOFT)
         }
-        Box(Modifier.padding(vertical = 6.dp).fillMaxWidth().height(56.dp)
-            .background(Color(GOLD), RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = vm::hub),
-            contentAlignment = Alignment.Center) {
-            Text("Done  •  ${p.level}", color = Color(INK), fontWeight = FontWeight.Black)
+        PilotButton(y + 414, if (settings.muted) "Sound   OFF" else "Sound   ON", 40f, 158f, on = !settings.muted) {
+            vm.configure(vm.settings.copy(muted = !vm.settings.muted))
         }
-    }
-}
-
-@Composable
-private fun Options(title: String, names: List<String>, current: Int, colors: IntArray? = null,
-                    change: (Int) -> Unit) {
-    Text(title, color = Color(MINT), fontWeight = FontWeight.Bold, modifier = Modifier.padding(4.dp))
-    Row {
-        names.forEachIndexed { i, name ->
-            val shape = RoundedCornerShape(12.dp)
-            val active = i == current
-            Box(Modifier.weight(1f).height(52.dp)
-                .semantics { selected = active; contentDescription = "$title $name" }
-                .clickable(role = Role.RadioButton) { change(i) }
-                .padding(3.dp).background(Color(colors?.get(i) ?: GLASS), shape)
-                .border(if (active) 3.dp else 1.dp, Color(if (active) GOLD else STEEL), shape),
-                contentAlignment = Alignment.Center) {
-                if (colors == null) Text(name, color = Color(ICE), fontWeight = FontWeight.Bold)
-                else if (active) Text("✓", color = Color(ICE), modifier = Modifier.background(Color(INK)))
-            }
+        PilotButton(y + 414, if (settings.motionOn) "Motion   ON" else "Motion   OFF", 214f, 158f, on = settings.motionOn) {
+            vm.configure(vm.settings.withMotion(!vm.settings.motionOn))
         }
+        PilotButton(y + 542, "Back to hub", primary = true, action = vm::hub)
     }
 }

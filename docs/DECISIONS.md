@@ -1,5 +1,12 @@
 # Decisions
 
+## 2026-12-25 - Local pilots
+
+The [approved S2-P scope](plans/astro-math-s2.md#chosen-scope-overrides-everything-below)
+keeps guest play one tap away. Local IDs let children share a nickname, change pictures
+and rename a pilot without losing scores. Grade and appearance belong to each pilot.
+Sound and Motion stay shared so switching pilots cannot re-enable either setting.
+
 ## 2026-12-25 - Preserve family installs through v3 rotation
 
 Keep `com.dirtyredz.astromath.debug` permanently for releases so Android can update the
