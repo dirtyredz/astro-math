@@ -5,12 +5,12 @@ import test from "node:test";
 const app = (name) => readFileSync(new URL(name, import.meta.url));
 const gradle = app("build.gradle.kts").toString();
 
-test("release updates advance beyond 0.1.3", () => {
+test("release updates advance beyond 0.1.5", () => {
   const version = app("version.properties").toString();
   const code = Number(/^versionCode=(\d+)$/m.exec(version)?.[1]);
   assert.ok(
-    Number.isSafeInteger(code) && code > 4,
-    "versionCode must exceed 4",
+    Number.isSafeInteger(code) && code > 6,
+    "versionCode must exceed 6",
   );
   assert.match(
     gradle,
