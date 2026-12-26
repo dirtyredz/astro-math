@@ -14,18 +14,17 @@
   owner's device check: a wrong answer shows the shot missing, then the hit, one shield lost.
 - v0.1.5 was accepted ("Installed, looks good"); dk-a714e477 is done.
 
-## Waiting on the owner: Needs You `astro-math-cockpit-ranks-mockups`
-- No UI is built before approval.
-- Review page: https://dirtyredz.com/review/astro-math/20261226T040809300Z-review-cockpit-ranks/
-- Flight animation on the LAN: http://192.168.1.33:8766/flight.html (hidden node process running
-  `.tmp/mockup-server-cockpit.cjs`, exits 48h after 2026-12-25 10 PM CT).
-- Source: branch `work/dk-f987fad0/smock`, commit `75956c1`, worktree
-  `~/projects/.worktrees/astro-math/rmock`. Merge when approved.
-- Ranks questions sent with it (recommendations): release K–5 first, then 6–12 (yes); test upper grades
-  with a seeded emulator database plus a 312-patrol test (yes); leave fraction answers out, dk-407e0957
-  (yes); 36 questions per promotion (yes).
-- Assumption to confirm on the mockups: "energy requirement" is the ENERGY meter, "hands" are the two
-  handle grips.
+## Owner approval (Mailbox, 2026-12-25, operation 61194c7f, relayed by Skippy)
+- "Does the new cockpit look right to build?": "Yes, build it". Build the cockpit as v0.1.7.
+- "Release grades K–5 first, then 6–12 later?": "No, all at once". Ranks ship as one release.
+- "Leave fraction answers out for now?": "Yes, later" (dk-407e0957).
+- 36 questions per promotion was shown in the ask and not objected to. The mockups with no ENERGY meter and
+  no handle grips were approved.
+- **Not answered:** testing grades 6–12 from a seeded emulator database. Until the owner says yes, the
+  earned-play checks in the ranks plan stand.
+- Mockups: https://dirtyredz.com/review/astro-math/20261226T040809300Z-review-cockpit-ranks/ ; source branch
+  `work/dk-f987fad0/smock` (`75956c1`, worktree `~/projects/.worktrees/astro-math/rmock`), approved, merge it
+  first. LAN animation http://192.168.1.33:8766/flight.html exits 48h after 2026-12-25 10 PM CT.
 
 ## Build order (Large work: each slice gets its plan first)
 1. Cockpit redesign, v0.1.7, dk-752c267f. It needs its own plan; the console's question area must hold a
@@ -40,7 +39,7 @@
 
 ## Branches, worktrees, unpushed
 - `main`: ahead of `origin/main` by `f45e4a6` (floor fix) and this handoff.
-- `work/dk-f987fad0/smock` (`75956c1`, landed nowhere yet, waiting on the owner; worktree `rmock`).
+- `work/dk-f987fad0/smock` (`75956c1`, approved, to be merged by the next lead; worktree `rmock`).
 - No other branches. `validation-9ddceb7/`, `validation-b71750a/` and `validation-b3f91cb/` under
   `.worktrees/astro-math/` are validator evidence, not worktrees. ANU scratch: `G:\astro-math-validate\`.
 

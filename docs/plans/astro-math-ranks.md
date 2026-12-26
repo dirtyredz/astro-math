@@ -13,7 +13,8 @@
 
 ## Chosen scope
 
-Status: awaiting owner approval. Nothing here is built. Where this section differs from the plan below,
+Status: approved by the owner 2026-12-25 (Mailbox operation 61194c7f): all grades in one release, fraction
+answers later. This replaces the two-part release row below. Nothing here is built. Where this section differs from the plan below,
 this section wins. Build order: after v0.1.6 and the cockpit redesign (dk-752c267f); ranks are drawn and
 built on the redesigned cockpit.
 
