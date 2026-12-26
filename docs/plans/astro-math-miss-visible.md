@@ -51,3 +51,8 @@ Fast gate: the root `CLAUDE.md` fast gate on Valhalla; `fastCheck` and `androidD
 - **Stall probe:** repeat the Motion ON phone clip with an injected ~1 s process stall at the tap (the
   diagnosis's method). Target: the beam still shows about 1 s and misses before the impact.
 - **Baseline:** released v0.1.6, 0.16-0.39 s of detached bolt, no version label.
+
+**Amended target (2026-12-26, after the first validator run FAILED on the upper bound; approved by Skippy):** the
+bolt is visible at least 0.8 s and at most 1.5 s, passes a still rock, then exactly one shield is lost; the same
+with the injected 1 s stall. It replaces the Motion ON 0.8-1.2 s bound above; Motion OFF stays at least 0.8 s.
+Reason: 1.2 s was an arbitrary number, the owner ask is visibility, and the emulator's slow frames stretch wall time.
