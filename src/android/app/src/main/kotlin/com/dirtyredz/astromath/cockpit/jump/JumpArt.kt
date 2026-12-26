@@ -6,7 +6,6 @@ import com.dirtyredz.astromath.cockpit.CockpitEngine
 import com.dirtyredz.astromath.cockpit.FlightGeometry
 import com.dirtyredz.astromath.cockpit.ICE
 import com.dirtyredz.astromath.cockpit.MINT
-import com.dirtyredz.astromath.cockpit.equation
 import com.dirtyredz.astromath.cockpit.explosion
 import com.dirtyredz.astromath.cockpit.numbered
 import com.dirtyredz.astromath.cockpit.rock
@@ -73,11 +72,4 @@ internal fun Art.jumpField(f: CockpitEngine, view: FlightGeometry, jump: Jump) {
             }
         }
     }
-}
-
-internal fun Art.jumpPrompt(f: CockpitEngine, jump: Jump) {
-    val question = if (jump.incoming) checkNotNull(f.run.next) else f.run.current
-    val offset = if (jump.incoming) 9 * (1 - jump.enter) else -8 * jump.exit
-    val opacity = if (jump.incoming) 1 - (1 - jump.enter) * (1 - jump.enter) else 1 - jump.exit
-    equation(question, solved = !jump.incoming, slide = offset, opacity = opacity)
 }
