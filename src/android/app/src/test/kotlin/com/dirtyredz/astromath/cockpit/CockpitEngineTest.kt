@@ -23,6 +23,7 @@ class CockpitEngineTest {
             missDrawn(elapsed)
             checkTravel(100)
         }
+        missDrawn(elapsed)
         checkTravel(300)
         assertEquals(Phase.MISS, phase)
         checkTravel(300)
