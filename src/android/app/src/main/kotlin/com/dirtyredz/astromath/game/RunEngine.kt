@@ -16,6 +16,7 @@ class RunEngine(private val questions: List<Problem>) {
     var index = 0
         private set
     val current get() = questions[index]
+    val next get() = questions.getOrNull(index + 1)
     var wrong: Int? = null
         private set
     var hits = 0

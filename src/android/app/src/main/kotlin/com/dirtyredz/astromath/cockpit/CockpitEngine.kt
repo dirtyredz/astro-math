@@ -4,7 +4,7 @@ import com.dirtyredz.astromath.game.Attempt
 import com.dirtyredz.astromath.game.RunEngine
 
 enum class Phase(val duration: Long = Long.MAX_VALUE) {
-    AIM, HIT(650), MISS(1000),
+    AIM, HIT(650), JUMP(1100), MISS(1000),
     RETRY, REVEAL, CORRECTED(900), GAME_OVER(1500), DONE
 }
 
@@ -17,6 +17,8 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
     companion object { const val MAX_SHIELDS = 3 }
 
     var phase = Phase.AIM
+        private set
+    var clearMessage = "All clear!"
         private set
     var fired = 1
         private set
@@ -53,7 +55,7 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
         since = elapsed
     }
 
-    fun tick(now: Long) {
+    fun tick(now: Long, reduced: Boolean = false) {
         val previous = last ?: return
         if (now < previous) return
         last = now
@@ -65,7 +67,11 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
                 run.answer(null)
                 impact()
             }
-            Phase.HIT, Phase.CORRECTED -> if (age >= phase.duration) advance()
+            Phase.HIT, Phase.CORRECTED -> {
+                if (run.next != null && chain() == Chain.CLEAR) enter(Phase.JUMP)
+                else if (age >= phase.duration) advance()
+            }
+            Phase.JUMP -> if (age >= (if (reduced) STATIC_HOLD else phase.duration)) advance()
             Phase.MISS -> if (age >= phase.duration) impact()
             Phase.GAME_OVER -> if (age >= phase.duration) {
                 run.restart()
@@ -108,7 +114,9 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
         cancel()
         fired = target
         shotAge = age
-        enter(when (run.answer(run.current.choices[fired])) {
+        val attempt = run.answer(run.current.choices[fired])
+        clearMessage = if (attempt == Attempt.FIRST) "All clear!  +${RunEngine.HIT_POINTS}" else "All clear!"
+        enter(when (attempt) {
             Attempt.FIRST -> Phase.HIT
             Attempt.RETRY, Attempt.REVEAL -> Phase.MISS
             Attempt.CORRECTED -> Phase.CORRECTED

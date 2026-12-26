@@ -9,7 +9,8 @@
 - Fly with [twin handles](mockups/hands.png) and solve the dashboard equation.
   Tap one of three approaching asteroids within 25 seconds of active flight. One correct
   shot splits the selected rock and its fragments destroy both others.
-  Each first-try hit earns 10 points, up to 60.
+  Each first-try hit earns 10 points, up to 60. Between waves, the debris clears and
+  the next sum slides in. The full 25 seconds start once the new rocks settle.
 - A wrong answer or timeout costs one of three shields. A timeout shows “Time’s up!”
   Shields never recharge during a patrol. With shields left, read the worked example and tap
   Try again for a fresh 25 seconds. A second miss on the same question highlights the answer
@@ -23,6 +24,8 @@
 - Fly with Tempo, the headphone-wearing robot in the hub and cockpit. The locker and pause menu
   share Sound and Motion switches. Sound controls effects only. Motion OFF holds targets at their near
   positions and shows static feedback with the same deadline.
+- Tempo hovers and blinks in the hub. Tap for a hop and heart eyes. With Motion OFF
+  only the eyes change. See the [motion studies](mockups/README.md#motion-studies--dk-a714e477).
 
 Planet Catch, Moon Hop, Reactor Repair, Comet Rush, board mode and connected features are planned.
 

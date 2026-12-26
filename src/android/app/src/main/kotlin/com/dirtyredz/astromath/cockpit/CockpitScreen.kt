@@ -15,7 +15,7 @@ import com.dirtyredz.astromath.session.GameViewModel
 fun CockpitScreen(vm: GameViewModel) {
     val flight = vm.flight
     val phase = vm.phase
-    LaunchedEffect(flight) {
+    if (vm.foreground) LaunchedEffect(flight) {
         while (true) withFrameNanos { vm.update() }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {

@@ -11,12 +11,40 @@ class CockpitEngineTest {
         Problem(3, Op.ADD, 4, listOf(8, 7, 5))
     }), 1).apply { resume(0) }
 
+    @Test fun jumpPreviewsWithoutAcceptingTapsOrSpendingApproachTime() = with(engine) {
+        down(1, 1)
+        up(1)
+        tick(433)
+        assertEquals(Chain.SPLIT, chain())
+        tick(434)
+        assertEquals(Phase.JUMP, phase)
+        assertEquals(0L, age)
+        assertEquals(10, displayScore)
+        assertEquals(1, energy)
+        assertEquals(0, run.index)
+        tick(1533)
+        down(2, 0)
+        tick(1534)
+        up(2)
+        assertEquals(Phase.AIM, phase)
+        assertEquals(1, run.index)
+        assertEquals(0L, age)
+        tick(26_533)
+        assertEquals(Phase.AIM, phase)
+        tick(26_534)
+        assertEquals(Phase.RETRY, phase)
+    }
+
     @Test fun perfectPatrol() = with(engine) {
         repeat(6) {
             down(1, 1)
             up(1)
             assertEquals(Phase.HIT, phase)
             tick(elapsed + 650)
+            if (it < 5) {
+                assertEquals(Phase.JUMP, phase)
+                tick(elapsed + 1100)
+            }
             assertEquals(it + 1, run.index)
             assertEquals(if (it == 5) Phase.DONE else Phase.AIM, phase)
         }
@@ -46,7 +74,8 @@ class CockpitEngineTest {
         assertEquals(1, run.index)
         down(1, 1)
         up(1)
-        tick(elapsed + 650)
+        tick(elapsed + 434)
+        tick(elapsed + 1100)
         assertEquals(2, run.index)
         assertEquals(1, shield)
     }
@@ -55,7 +84,8 @@ class CockpitEngineTest {
         val first = run.current
         down(1, 1)
         up(1)
-        tick(650)
+        tick(434)
+        tick(1534)
         repeat(3) {
             down(1, 0)
             up(1)
@@ -93,10 +123,11 @@ class CockpitEngineTest {
         up(2)
         assertEquals(Phase.CORRECTED, phase)
         tick(1600)
+        assertEquals("All clear!", clearMessage)
         assertEquals(Chain.CLEAR, chain())
         assertEquals(0, displayScore)
         assertEquals(1, energy)
-        tick(1900)
+        tick(2700)
         assertEquals(Phase.AIM, phase)
         assertEquals(1, run.index)
         assertEquals(0, run.score)
@@ -115,8 +146,9 @@ class CockpitEngineTest {
         assertEquals(Phase.AIM, phase)
         up(2)
         up(2)
-        tick(25_648)
-        assertEquals(Phase.HIT, phase)
+        tick(25_433)
+        tick(26_532)
+        assertEquals(Phase.JUMP, phase)
         pause()
         tick(99_000)
         resume(99_000)
@@ -148,6 +180,9 @@ class CockpitEngineTest {
         assertEquals(Phase.CORRECTED, phase)
         assertEquals(0, run.score)
         tick(100_000)
+        assertEquals(Phase.JUMP, phase)
+        assertEquals(0L, age)
+        tick(110_000)
         assertEquals(Phase.AIM, phase)
         assertEquals(0L, age)
         assertEquals(2, shield)

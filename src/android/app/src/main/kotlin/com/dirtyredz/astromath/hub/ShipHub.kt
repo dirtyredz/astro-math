@@ -14,16 +14,15 @@ fun ShipHub(vm: GameViewModel) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val height = maxHeight.value * 412f / maxWidth.value
         val deck = height - 328
+        val center = (deck + 138) / 2
+        val scale = if (height < 800) 1f else 1.18f
         Illustration(Modifier.fillMaxSize(), height) {
             sky()
             canopy()
             label("Math Hyperdrive", 206f, 40f, 30f, GOLD, outline = true)
-            group(206f, (deck + 138) / 2, if (height < 800) 1f else 1.18f) {
+            group(206f, center, scale) {
                 glow(0f, 0f, 120f, BLUE)
-                group(-108f, -20f, .39f, 17f) { rock() }
                 group(0f, 0f, 2.16f) { helmet(player.cadet) }
-                group(121f, 30f, .92f, 9f) { sidekickSlot() }
-                group(-88f, 43f, 1.2f) { path("M0 -10L2 -2L8 0L2 2L0 10L-2 2L-8 0L-2 -2Z", ICE) }
             }
             group(0f, deck) {
                 path("M0 -35L86 0H326L412 -35V330H0Z", GLASS)
@@ -34,6 +33,7 @@ fun ShipHub(vm: GameViewModel) {
                 label("Tap the answer on a space rock!", 206f, 92f, 17f, SOFT, outline = true)
             }
         }
+        TempoLayer(height, center, scale, vm.foreground, vm.settings.reduced)
         ActivePilot(76f, player, vm.session.displayName(player), "Switch ›", player.cadet.level) { vm.navigate(Screen.PILOTS) }
         PilotButton(deck + 129, "PLAY  ▶", primary = true, description = "Play Sum Patrol", action = vm::start)
         PilotButton(deck + 211, "Locker", 24f, 176f) { vm.navigate(Screen.LOCKER) }

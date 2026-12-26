@@ -35,6 +35,7 @@ class FlightGeometry(width: Float, height: Float) {
 enum class Chain { BEAM, SPLIT, CLEAR }
 
 fun CockpitEngine.chain(): Chain? = when {
+    phase == Phase.JUMP -> Chain.CLEAR
     phase != Phase.HIT && phase != Phase.CORRECTED -> null
     age * 3 < phase.duration -> Chain.BEAM
     age * 3 < phase.duration * 2 -> Chain.SPLIT
