@@ -37,10 +37,29 @@
   target unreachable). The plan on `main` lacks those additions.
 - `docs/mockups/flight.*` on `main` still shows the rejected console.
 
-**Update 2026-12-26 03:30:** the owner rejected A/B/C: "None; redo", "more 3d deeper, like the original but modern
-with stats inside the console", reference https://i0.wp.com/chalkdustmagazine.com/wp-content/uploads/2018/02/asteroids.png
-(style and layout only; art stays original). A second round (D, E, plus `docs/mockups/console/redo.html`) is being
-drawn on `smock2` (output `.tmp/mock6-report.md`); Skippy publishes the folder.
+## Latest state (2026-12-26, about 3:40 AM CT). Overrides the sections above and "Jobs" below where they differ.
+
+**Next job 1: console round 3, not yet dispatched.**
+- Round 1 (A/B/C) rejected: "more 3d deeper, like the original but modern with stats inside the console"
+  (reference https://i0.wp.com/chalkdustmagazine.com/wp-content/uploads/2018/02/asteroids.png, style only).
+- Round 2 (D Titanium, E Eclipse; `smock2` `741a1b5`,
+  https://dirtyredz.com/review/astro-math/20261226T093442451Z-review-console-redo/): "Neither; redo",
+  owner verbatim: "soften it more somewhere between the child like we have now and these".
+- Skippy's brief: keep D/E's structure (wraparound window frame, deep layered console, stats inside, shield bars
+  in the towers, asteroids unchanged, no hands or energy meter) and soften toward the current v0.1.7 look:
+  rounder bevels and corners, less harsh metal and grime, warmer friendlier colours, bigger clearer readouts;
+  still 3D, not flat or toy-like. **Two variants** (one nearer current, one nearer D/E), phone and board,
+  comparisons first, a script-free `index.html` showing every image inline. Report the folder to Skippy, who
+  publishes. Build no app code until the owner picks.
+- How: Astra, `decide visual`, on the `smock2` worktree; brief pattern `.tmp/mock6-brief.md` (needs a `Plan:`
+  block or the launcher refuses).
+
+**Next job 2: v0.1.8 background fix, gates not yet reported.**
+- ANU fastCheck `j-my47lo2e5d2221b5` and androidDebug `j-my47lqlu9c71bfc5` were still queued on CPU load at
+  3:32 AM CT. Check with `anu_job` action get; the outgoing session's watcher ends with it.
+- Skippy said at 3:32 AM CT the emulator is free and pre-approved review, push and tag on green: targeted
+  background check (validator lane, before = v0.1.7) on the debug APK, sign-off with the gate's review-launch
+  (`cli.js review-launch codex-review`), merge, push, tag `v0.1.8`, send Skippy the run id.
 
 ## Unpushed `main`
 Ahead of `origin/main` (`af456c3`): docs and Docket only (tickets closed, background item filed, owner ask added
