@@ -20,9 +20,9 @@ src/android/      Gradle setup, catalog and wrapper
     src/main/     manifest and resources
       kotlin/com/dirtyredz/astromath/
         MainActivity.kt, MathApp.kt   lifecycle and navigation
-        hub/, players/, results/      ship, pilot picker/editor, locker and debrief
+        hub/, players/, results/      ship and Tempo motion, pilot picker/editor, locker and debrief
         math/, game/                 curriculum and run rules
-        cockpit/, learning/          flight simulation, art, input and teaching
+        cockpit/, learning/          flight simulation, wave transitions, art, input and teaching
         session/, storage/, audio/   PlayerSession, RunCommit, SQLite saves and sound
     src/test/     JVM tests mirroring main Kotlin packages, including native SQLite under Robolectric
 scripts/owner/    owner-run PowerShell steps and signing provisioning

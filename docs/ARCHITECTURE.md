@@ -7,10 +7,14 @@
   The Sound switch controls effects in both the locker and pause menu.
 - ProblemGenerator creates six distinct prompts by grade. RunEngine owns answers and points.
   RunEngine tracks a missed attempt separately from the optional wrong number.
-  CockpitEngine times each approach by grade on the resumed clock. A release first ticks
+- ShipHub draws Tempo, stars and a drifting rock on a separate layer. TempoMotion advances
+  only on resumed frames. Motion OFF needs frames only while a tap reaction is active.
+- CockpitEngine times each 25-second approach on the resumed clock. A release first ticks
   the clock, so expiry wins a tie. FlightGeometry projects the same numbered asteroids
   for drawing and touch. A correct shot freezes the field for the beam, fragments and
-  simultaneous bursts. Score and energy update on screen with the bursts.
+  simultaneous bursts. Score and energy update on screen with the bursts. Between waves,
+  JUMP previews RunEngine.next for 1,100 ms (360 ms static hold with Motion OFF).
+  Only AIM accepts shots. The final burst goes directly to DONE.
   A wrong shot takes one second to arrive. Expiry hits immediately. Both cost one shield
   and lead to retry or reveal while shields remain. Each tick changes timed phase at most
   once and starts the next phase at age zero.
