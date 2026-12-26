@@ -21,8 +21,7 @@
   It is gone from the tree but stays in git history. Never use it again.
 - Debug builds use the machine's default Android debug key. A `.dev` install signed with a
   different key must be uninstalled first, which deletes its local saves.
-- Dry-run `scripts/owner/provision-signing.ps1` before one-time owner provisioning.
-  `signing.lineage` cannot be recreated without the removed debug key. Retain it on
+- `signing.lineage` cannot be recreated without the removed debug key. Retain it on
   every release and keep rotation at API 28. Only legacy `vX.Y.Z-sN` tags skip signed
   history checks. Verify an in-place update with saved cadet and grade bests on owner
   devices before rollout (dk-18199fe3).

@@ -63,17 +63,11 @@ private fun Art.tempo(pose: TempoMotion, bob: Float) {
     val hop = pose.hop
     group(3 * hop, -12 * bob - 23 * hop, 1 + .08f * hop, 5 * bob - 20 * hop) {
         group(0f, 0f, angle = 9f) {
-            sidekickSlot()
-            if (pose.hearts || pose.blink) {
-                box(-24f, -7f, 48f, 16f, 5f, INK)
-                if (pose.hearts) {
-                    repeat(2) { i ->
-                        group(i * 26f - 13, 0f) {
-                            path("M0 8L-6 2C-12 -5 -4 -10 0 -5C4 -10 12 -5 6 2Z", HOT)
-                        }
-                    }
-                } else path("M-20 2h12M8 2h12", MINT, 4f)
-            }
+            sidekickSlot(when {
+                pose.hearts -> TempoFace.HEARTS
+                pose.blink -> TempoFace.BLINK
+                else -> TempoFace.SMILE
+            })
         }
         val sparks = pose.sparks
         if (sparks > 0f) group(0f, -pose.tapAge / 25f, .75f + pose.tapAge / 1200f) {

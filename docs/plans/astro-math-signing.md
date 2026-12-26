@@ -1,3 +1,7 @@
+## Status
+
+Completed. The published 0.1.2 certificate check, `signing.lineage`, key provisioning and the removal of `project-debug.keystore` are done, and `scripts/owner/provision-signing.ps1` is deleted. Do not repeat those steps below. Release with the "Signing recipe" in [astro-math-handoff-lead-v014.md](astro-math-handoff-lead-v014.md).
+
 ## Chosen scope (overrides everything below)
 
 Skippy, owner ruling 2026-11-25: no GitHub-hosted runners; copy star-sling's exact pattern. Trimmed 2026-12-25. Where the body below describes a hosted workflow, `workflow_dispatch`, an ANU-job handoff, `androidRelease`, or "no runner registration", it is stale.

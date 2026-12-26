@@ -1,5 +1,8 @@
 package com.dirtyredz.astromath.cockpit
 
+import com.dirtyredz.astromath.cockpit.jump.jump
+import com.dirtyredz.astromath.cockpit.jump.jumpField
+import com.dirtyredz.astromath.cockpit.jump.jumpTunnel
 import com.dirtyredz.astromath.game.RunEngine
 import com.dirtyredz.astromath.learning.correction
 import com.dirtyredz.astromath.players.Player
@@ -9,7 +12,7 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
     val phase = f.phase
     if (phase == Phase.DONE) return
     val chain = f.chain()
-    val finalBurst = chain == Chain.CLEAR && phase != Phase.JUMP
+    val finalBurst = chain == Chain.CLEAR
     val impact = phase == Phase.RETRY || phase == Phase.REVEAL || phase == Phase.GAME_OVER
 
     sky(if (reduced) 0L else f.elapsed)

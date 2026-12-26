@@ -35,7 +35,6 @@ class FlightGeometry(width: Float, height: Float) {
 enum class Chain { BEAM, SPLIT, CLEAR }
 
 fun CockpitEngine.chain(): Chain? = when {
-    phase == Phase.JUMP -> Chain.CLEAR
     phase != Phase.HIT && phase != Phase.CORRECTED -> null
     age * 3 < phase.duration -> Chain.BEAM
     age * 3 < phase.duration * 2 -> Chain.SPLIT
@@ -46,6 +45,7 @@ val CockpitEngine.displayScore get() =
     if (phase == Phase.HIT && chain() != Chain.CLEAR) run.score - RunEngine.HIT_POINTS else run.score
 
 val CockpitEngine.energy get() =
-    run.index + if (chain() == Chain.CLEAR || phase == Phase.REVEAL) 1 else 0
+    run.index +
+        if (chain() == Chain.CLEAR || phase == Phase.JUMP || phase == Phase.REVEAL) 1 else 0
 
 fun fragmentTarget(fired: Int, branch: Int) = (fired + branch + 1) % 3

@@ -1,5 +1,7 @@
-package com.dirtyredz.astromath.cockpit
+package com.dirtyredz.astromath.cockpit.jump
 
+import com.dirtyredz.astromath.cockpit.CockpitEngine
+import com.dirtyredz.astromath.cockpit.Phase
 import kotlin.math.PI
 import kotlin.math.sin
 

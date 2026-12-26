@@ -175,7 +175,9 @@ private val tempoShell by lazy {
     LinearGradient(0f, -32f, 0f, 30f, ICE, 0xff86bcff.toInt(), Shader.TileMode.CLAMP)
 }
 
-fun Art.sidekickSlot() {
+enum class TempoFace { SMILE, BLINK, HEARTS }
+
+fun Art.sidekickSlot(face: TempoFace = TempoFace.SMILE) {
     for (sign in listOf(-1f, 1f)) group(0f, 0f) {
         c.scale(sign, 1f)
         val fin = "M20 -1L39 -36L43 -14L29 7Z"
@@ -188,7 +190,15 @@ fun Art.sidekickSlot() {
     path(shell, ICE, shader = tempoShell)
     path(shell, INK, 2.6f)
     box(-28f, -12f, 56f, 34f, 13f, INK)
-    path("M-20 4l6 -6 6 6M8 4l6 -6 6 6", MINT, 4f)
+    when (face) {
+        TempoFace.SMILE -> path("M-20 4l6 -6 6 6M8 4l6 -6 6 6", MINT, 4f)
+        TempoFace.BLINK -> path("M-20 2h12M8 2h12", MINT, 4f)
+        TempoFace.HEARTS -> repeat(2) { i ->
+            group(i * 26f - 13, 0f) {
+                path("M0 8L-6 2C-12 -5 -4 -10 0 -5C4 -10 12 -5 6 2Z", HOT)
+            }
+        }
+    }
     path("M-4 12Q0 17 4 12", HOT, 3f)
     path("M-8 -21h16", HOT, 5f)
     path("M-27 32h3M-16 37h7M9 37h7M24 32h3", MINT, 3f)

@@ -144,7 +144,7 @@ Preserve `approach.png`, the twin-handle study and the seven original companion 
 1. Add earned balance, owned item and equipment persistence in the next additive schema migration. Initialize Tempo as owned and equipped.
 2. Credit completed core-game first-answer points exactly once through `RunCommit`. Include eligible S2-P completion receipts when upgrading. Replays earn their actual score. Abandoned runs, automatic restarts and save retries produce no extra credit.
 3. Build the shop with previews, explicit purchase confirmation, remaining balance and free switching between owned companions. Validate cost and ownership inside one transaction. Prevent negative balances and repeat purchases.
-4. Replace hardcoded `sidekickSlot()` calls in `ShipHub` and `FlightCanvas` with the selected companion. Render the original Ripple, Purl, Fizz, Bud, Prism, Nimbus and Tempo designs.
+4. Replace the hardcoded `sidekickSlot()` calls in the `hub/TempoArt.kt` renderer and `FlightCanvas` with the selected companion. Render the original Ripple, Purl, Fizz, Bud, Prism, Nimbus and Tempo designs.
 
 **Exit:** A child earns enough points through ordinary play, buys a companion and sees it after reopening the game.
 

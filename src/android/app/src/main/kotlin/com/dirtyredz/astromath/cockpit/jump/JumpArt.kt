@@ -1,6 +1,15 @@
-package com.dirtyredz.astromath.cockpit
+package com.dirtyredz.astromath.cockpit.jump
 
-import androidx.core.graphics.ColorUtils
+import com.dirtyredz.astromath.cockpit.Art
+import com.dirtyredz.astromath.cockpit.BLUE
+import com.dirtyredz.astromath.cockpit.CockpitEngine
+import com.dirtyredz.astromath.cockpit.FlightGeometry
+import com.dirtyredz.astromath.cockpit.ICE
+import com.dirtyredz.astromath.cockpit.MINT
+import com.dirtyredz.astromath.cockpit.equation
+import com.dirtyredz.astromath.cockpit.explosion
+import com.dirtyredz.astromath.cockpit.numbered
+import com.dirtyredz.astromath.cockpit.rock
 
 private const val CENTER = 339f
 private val streaks = intArrayOf(MINT, ICE, 0xff958aff.toInt(), 0xff67bcff.toInt())
@@ -70,7 +79,5 @@ internal fun Art.jumpPrompt(f: CockpitEngine, jump: Jump) {
     val question = if (jump.incoming) checkNotNull(f.run.next) else f.run.current
     val offset = if (jump.incoming) 9 * (1 - jump.enter) else -8 * jump.exit
     val opacity = if (jump.incoming) 1 - (1 - jump.enter) * (1 - jump.enter) else 1 - jump.exit
-    val result = if (jump.incoming) "?" else question.answer.toString()
-    label("${question.prompt} = $result", 206f, 47 + offset, 31f,
-        ColorUtils.setAlphaComponent(ICE, (255 * opacity).toInt()), 152f)
+    equation(question, solved = !jump.incoming, slide = offset, opacity = opacity)
 }
