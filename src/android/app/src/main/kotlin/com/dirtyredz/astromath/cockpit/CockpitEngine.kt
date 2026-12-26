@@ -1,6 +1,5 @@
 package com.dirtyredz.astromath.cockpit
 
-import com.dirtyredz.astromath.cockpit.jump.STATIC_HOLD
 import com.dirtyredz.astromath.game.Attempt
 import com.dirtyredz.astromath.game.RunEngine
 
@@ -15,7 +14,10 @@ fun approachDuration(grade: Int): Long = when (grade) {
 }
 
 class CockpitEngine(val run: RunEngine, grade: Int) {
-    companion object { const val MAX_SHIELDS = 3 }
+    companion object {
+        const val MAX_SHIELDS = 3
+        private const val STATIC_HOLD = 360L
+    }
 
     var phase = Phase.AIM
         private set
@@ -72,8 +74,9 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
                 if (run.next != null && chain() == Chain.CLEAR) enter(Phase.JUMP)
                 else if (age >= phase.duration) advance()
             }
-            Phase.JUMP -> if (age >= (if (reduced) STATIC_HOLD else phase.duration)) advance()
-            Phase.MISS -> if (age >= phase.duration) impact()
+            Phase.JUMP, Phase.MISS -> if (age >= (if (reduced) STATIC_HOLD else phase.duration)) {
+                if (phase == Phase.MISS) impact() else advance()
+            }
             Phase.GAME_OVER -> if (age >= phase.duration) {
                 run.restart()
                 shield = MAX_SHIELDS

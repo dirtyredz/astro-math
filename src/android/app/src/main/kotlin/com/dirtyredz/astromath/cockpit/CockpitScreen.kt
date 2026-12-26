@@ -54,7 +54,9 @@ fun CockpitScreen(vm: GameViewModel) {
                     "${flight.deadline / 1000} seconds. ${question.choices.joinToString()}"
             } else if (flight.phase == Phase.GAME_OVER) {
                 contentDescription = "Shields down! Restarting Sum Patrol."
-            } else if (flight.phase == Phase.MISS || flight.phase == Phase.RETRY || flight.phase == Phase.REVEAL) {
+            } else if (flight.phase == Phase.MISS) {
+                contentDescription = "${flight.missMessage}. Asteroid incoming!"
+            } else if (flight.phase == Phase.RETRY || flight.phase == Phase.REVEAL) {
                 contentDescription = "Shield hit! ${flight.missMessage}"
             } else if (flight.phase != Phase.DONE) {
                 contentDescription = "All clear! ${flight.run.current.prompt} = ${flight.run.current.answer}"
