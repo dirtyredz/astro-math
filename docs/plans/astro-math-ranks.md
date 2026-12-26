@@ -33,6 +33,10 @@ built on the redesigned cockpit.
 | Validator: in-place upgrade from the installed release; earned play to 36 and 144 questions with two pilots and an offline restart; timeout timing at levels 1 and 52; one Grade 6–12 pass on a seeded emulator database; one run each | Trimmed, needs owner OK for the seeded pass | The full 312-patrol play-through is 5–9 hours and the JVM test covers reachability. |
 | Release in two parts: K–5 first, then 6–12 | Needs owner OK | The first promotions reach the child sooner. |
 
+Evidence: owner asks 1, 2, 5 and 6 need earned play on the installed app (to 36 and 144 questions). Asks 3 and 4
+above Grade 5 use the seeded emulator database and the 312-patrol JVM test instead, only if the owner approves;
+without that approval their earned-play checks in the table and Validation section stand.
+
 Slices: (1) mockups and owner approval; (2) ladder, curriculum and speed; (3) earned play, records and
 persistence; (4) Grades 6–12. Validation below applies only as trimmed in this table.
 
