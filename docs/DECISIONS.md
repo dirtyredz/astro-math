@@ -7,6 +7,12 @@ keeps guest play one tap away. Local IDs let children share a nickname, change p
 and rename a pilot without losing scores. Grade and appearance belong to each pilot.
 Sound and Motion stay shared so switching pilots cannot re-enable either setting.
 
+## 2026-12-25 - Remove the committed debug keystore
+
+With the release identity provisioned and `signing.lineage` recorded, nothing needs the old
+key. Debug builds use the default Android debug key. History keeps the public key; the owner
+accepted rotating away from it instead of rewriting history.
+
 ## 2026-12-25 - Preserve family installs through v3 rotation
 
 Keep `com.dirtyredz.astromath.debug` permanently for releases so Android can update the

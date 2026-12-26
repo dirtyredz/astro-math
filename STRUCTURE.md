@@ -16,7 +16,7 @@ anu.commands.json ANU Android gates
 knip.json         unused-code check configuration
 src/android/      Gradle setup, catalog and wrapper
   releases/       APK provenance, staging, publication and public signing records
-  app/            application build, version, public debug keystore and Node packaging tests
+  app/            application build, version and Node packaging tests
     src/main/     manifest and resources
       kotlin/com/dirtyredz/astromath/
         MainActivity.kt, MathApp.kt   lifecycle and navigation

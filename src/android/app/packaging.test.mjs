@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -29,26 +28,11 @@ test("API 28 releases keep the published package and debug installs separately",
     const block = new RegExp(variant + "\\s*\\{([^}]*)\\}").exec(gradle)[1];
     const suffix = /applicationIdSuffix = "([^"]+)"/.exec(block)[1];
     assert.equal(base + suffix, expected);
-    if (variant === "release") assert.doesNotMatch(block, /signingConfig/);
   }
 });
 
-test("debug builds use the shared project signer", () => {
-  const signing =
-    /signingConfigs\s*\{\s*getByName\("debug"\)\s*\{([^}]*)\}/.exec(gradle);
-  assert.ok(signing, "missing debug signing configuration");
-  assert.match(
-    signing[1],
-    /^\s*storeFile = file\("project-debug\.keystore"\)\s*$/m,
-  );
-  assert.match(
-    gradle,
-    /buildTypes\s*\{\s*debug\s*\{[^}]*signingConfig = signingConfigs\.getByName\("debug"\)/,
-  );
-  assert.equal(
-    createHash("sha256").update(app("project-debug.keystore")).digest("hex"),
-    "e71713c05e9b7d1229eefc8a6ddb8398848b3ef815f13442cb6fc7a632f2c82a",
-  );
+test("no build type configures a committed signer", () => {
+  assert.doesNotMatch(gradle, /signingConfig|storeFile/);
 });
 
 test("both launcher entries use the adaptive icon", () => {
