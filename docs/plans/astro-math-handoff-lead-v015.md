@@ -48,9 +48,9 @@
 - Commit `d41caab` on `work/dk-f987fad0/smock` (not merged, not pushed): 16 PNGs and HTML previews,
   gallery section `#s14`. They show the old grade-5, 18-question defaults.
 - PNGs: `~/projects/.worktrees/astro-math/rmock/docs/mockups/{phone,board,compact}-ranks-*.png`.
-- Upload folder ready for the review page: `.tmp/review-ranks/` (16 PNGs and `index.md`). Publish with
-  `dirtyredz.com/docs/REVIEW.md` (`publish.ps1 -Project astro-math -Path <that folder> -Live` through
-  `run_with_secrets`).
+- Published (draft: K–5 / 18-question defaults, expires in 60 days):
+  https://dirtyredz.com/review/astro-math/20261226T032739346Z-review-ranks/
+  Upload folder: `.tmp/review-ranks/`.
 
 ## Next after v0.1.6
 - dk-6381d76f: settings page and in-app update buttons. Not a regression (no settings page ever
