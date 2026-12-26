@@ -64,6 +64,7 @@ fun CockpitScreen(vm: GameViewModel) {
         }) {
             vm.frame
             flightView(flight, vm.settings.reduced, geometry, vm.player)
+            if (flight.phase == Phase.MISS) vm.missDrawn()
         }
         Control(348, 20, 56, 58, "Pause", vm::pause)
         if (phase == Phase.RETRY || phase == Phase.REVEAL) {

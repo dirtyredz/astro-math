@@ -24,13 +24,17 @@ the Locker screen, their tests, `app` version, `app/packaging.test.mjs`, the doc
   to past the rock in about 450 ms, then holds. The rocks do not approach during the shot. The existing 600 ms
   approach and impact follow (impact at 1600 ms).
 - Motion OFF: the still beam holds 900 ms, then the hit.
+- Stall resilience (Skippy): the shot clock starts at the first drawn MISS frame and each drawn frame advances it
+  by at most 100 ms, so a stall before or during the shot cannot consume it. The asteroid holds until the beam has
+  been drawn for its full duration. Motion OFF starts its hold at the first draw. No shield change before impact,
+  and exactly one. If the shot uses anything that loads lazily (shader, bitmap, text layout), prewarm it at level
+  load; if nothing does, say so in the report.
 - Keep the pilot card and console from covering the beam.
 - Show the installed version (`v0.1.7`, read from the package, not typed twice) on the Locker screen.
 - Version 0.1.7, code 8. Packaging version floor moves to 7.
 - Unchanged: correct-shot, timeout, score, one shield per wrong answer, input lock during the miss.
 
-Out of scope: the draw-acknowledgement clamp proposed by the diagnosis (only an injected stall needed it;
-revisit if the owner still cannot see the shot), the cockpit redesign (v0.1.8), settings and update buttons.
+Out of scope: the cockpit redesign (v0.1.8), settings and update buttons.
 
 Acceptance: the validation below, plus one shield lost at impact and unchanged retry flow.
 
@@ -44,4 +48,11 @@ Fast gate: the root `CLAUDE.md` fast gate on Valhalla; `fastCheck` and `androidD
   timestamps with ffprobe. After signing, repeat one phone Motion ON clip on the signed release APK.
 - **Target:** Motion ON beam 0.8-1.2 s, head past the rock, rock still until the beam ends, then shield loss.
   Motion OFF beam at least 0.8 s before shield loss. A wrong retry behaves the same. Version label reads 0.1.7.
+- **Stall probe:** repeat the Motion ON phone clip with an injected ~1 s process stall at the tap (the
+  diagnosis's method). Target: the beam still shows about 1 s and misses before the impact.
 - **Baseline:** released v0.1.6, 0.16-0.39 s of detached bolt, no version label.
+
+**Amended target (2026-12-26, after the first validator run FAILED on the upper bound; approved by Skippy):** the
+bolt is visible at least 0.8 s and at most 1.5 s, passes a still rock, then exactly one shield is lost; the same
+with the injected 1 s stall. It replaces the Motion ON 0.8-1.2 s bound above; Motion OFF stays at least 0.8 s.
+Reason: 1.2 s was an arbitrary number, the owner ask is visibility, and the emulator's slow frames stretch wall time.

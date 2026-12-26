@@ -98,15 +98,16 @@ fun Art.asteroids(f: CockpitEngine, view: FlightGeometry, reduced: Boolean, chai
     if (chain == Chain.SPLIT) explosion(source, .55f, 0f)
 }
 
-fun Art.shieldHit(f: CockpitEngine, view: FlightGeometry, reduced: Boolean) {
+internal fun Art.missedShot(bolt: Bolt) {
+    streak(bolt.x, bolt.y, bolt.tailX, bolt.tailY)
+    glow(bolt.x, bolt.y, 26f, MINT)
+    dot(bolt.x, bolt.y, 7f, ICE)
+}
+
+internal fun Art.shieldHit(f: CockpitEngine, view: FlightGeometry, reduced: Boolean): Bolt? {
     val miss = if (f.phase == Phase.MISS) Miss(f.age, reduced) else null
     val impact = miss == null
     val start = view.project(f.fired, f.approach, reduced)
-    miss?.bolt(start)?.let { bolt ->
-        streak(bolt.x, bolt.y, bolt.tailX, bolt.tailY)
-        glow(bolt.x, bolt.y, 26f, MINT)
-        dot(bolt.x, bolt.y, 7f, ICE)
-    }
     val travel = miss?.travel ?: 1f
     val pos = Asteroid(start.x + (206 - start.x) * travel, start.y + (417 - start.y) * travel,
         start.scale + (1.48f - start.scale) * travel)
@@ -125,4 +126,5 @@ fun Art.shieldHit(f: CockpitEngine, view: FlightGeometry, reduced: Boolean) {
         path("M206 510L184 535L189 544L163 560M206 510L227 527L223 537L243 549", ICE, 4f)
         group(206f, 508f, .57f) { burst() }
     }
+    return miss?.bolt(start)
 }

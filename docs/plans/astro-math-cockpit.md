@@ -8,7 +8,7 @@ signed upgrade test starts from v0.1.7. **Do not build until v0.1.7 is delivered
 |---|---|---|
 | Uniform 412-wide viewport, mockup console, borderless rocks, no ENERGY or grips | keep | the asks |
 | `ARRIVAL` phase for play, replay, restart, retry; answer clock starts at settlement; Motion OFF skips | keep | ask 6 and timer rule |
-| Missed shot | keep v0.1.7's bolt length, visibility and timing; change only anchors | already delivered; the plan's 400 ms describes the old bolt |
+| Missed shot | keep v0.1.7's bolt length, visibility and timing; change only anchors | see the [v0.1.7 plan](astro-math-miss-visible.md) |
 | Version label | carry over if it sits in the replaced HUD or dashboard | installs must stay confirmable |
 | Scenery | **three** alternating planet views, mirrored, not six procedural ones | owner complained of the same planets; two risks reading the same |
 | Slow approach during AIM | keep | recorded owner-approved approach |
@@ -118,7 +118,7 @@ Use the settled triangle as AIM age zero. Retain gradual approach during the act
 
 Drawing, frozen shots and touch must consume the same projection. Keep every target's minimum 58 × 58 dp touch area with distinct selectable regions, including narrow devices. Preserve choice ordering.
 
-Update `Miss` to aim through a clear gap between targets. Choose the gap on the selected rock's inboard side, with a consistent side for the middle rock. Calculate clearance against all three projected hulls, including the bolt's half-width. Extend the bolt visibly past the field of rocks. Preserve the 400 ms pass and subsequent 600 ms accelerated approach.
+Update `Miss` to aim through a clear gap between targets. Choose the gap on the selected rock's inboard side, with a consistent side for the middle rock. Calculate clearance against all three projected hulls, including the bolt's half-width. Extend the bolt visibly past the field of rocks. Preserve the 1,000 ms pass and subsequent 600 ms accelerated approach.
 
 Move the existing shot sequencing extensions into `ShotSequence.kt`. Update their cockpit callers together. Remove hardcoded 675-unit muzzle and fixed-height projection assumptions from drawing and tests.
 
@@ -203,7 +203,7 @@ Write the timing and geometry boundary tests alongside their respective changes.
 | Suite | Required coverage |
 |---|---|
 | `CockpitEngineTest` | Locked initial arrival at 389 ms and AIM at 390 ms. JUMP at 1,099 ms and AIM at 1,100 ms. Motion OFF at 359/360 ms. Full 24,999/25,000 ms answer boundary after each entry path. Late frames, crossing gestures, pause, direct reveal advancement, corrected success, final question, shield depletion and automatic restart. |
-| `FlightGeometryTest` | Sweep 240, 320, 360, 412 and 768 dp widths and the approved phone and board aspect ratios. Check early, middle and late positions, minimum touch areas, no overlap or off-screen answers, and identical preview/AIM endpoints. Check bolt clearance against every rock for every fired choice throughout the approach. Retain 400/600 ms miss and static-shot assertions. |
+| `FlightGeometryTest` | Sweep 240, 320, 360, 412 and 768 dp widths and the approved phone and board aspect ratios. Check early, middle and late positions, minimum touch areas, no overlap or off-screen answers, and identical preview/AIM endpoints. Check bolt clearance against every rock for every fired choice throughout the approach. Retain 1,000/600 ms miss and static-shot assertions. |
 | `JumpTest` | Exact 0, 100, 370, 540, 709, 710, 850, 970, 1,000, 1,099 and 1,100 ms boundaries. Verify monotonic incoming size, approved intermediate scales, trail disappearance, reward/prompt exclusivity, scenery continuity, OFF holds and standalone arrival equivalence. |
 | `DashboardTest` | Use Robolectric's existing Android graphics support to measure actual text bounds. Check current generated Grade 5 arithmetic, `Kindergarten`, score 60, zero through three shields and both correction actions. Exercise the approved `f(x) = 9x − 9` / `Find f(−9)` two-line example and signed labels as layout fixtures only. Verify no crossing of the question well or instrument strip. |
 | `GameViewModelTest` | Update the patrol-driving helpers to reach AIM before shooting. Cover Play, replay, pause/background during arrival and JUMP, toggling Motion while paused, expiry ties, unchanged miss cues and shield timing, failed-save retry and no premature receipt. |
@@ -304,7 +304,7 @@ Use the same driver, configuration, warm-up and measurement definitions on both 
 - **Metric:** Bolt intersections, milliseconds to impact, shields lost, points awarded, completed saves and unintended restarts.
 - **Method:** Record actual wrong answers targeting each position, a corrected retry, two consecutive misses, untouched expiry, a third impact and a perfect patrol. Inspect consecutive frames of the beam and the selected number from launch to impact. Repeat with Motion OFF and confirm the saved result after reopening.
 - **Runs:** One deterministic traversal of every path per SHA, configuration and motion mode. Three timed misses per SHA and motion mode.
-- **Target:** The bolt passes clear of every intact rock. The selected rock hits after approximately 1,000 ms, comprising 400 ms of shot and 600 ms of approach, within two recorded frames. OFF shows a still miss for 360 ms before impact. Exactly one shield disappears at impact. Expiry has no bolt. Corrections earn zero, six first hits earn 60, the third impact restarts after 1,500 active ms and only completed patrols save. No crash or duplicate advancement.
+- **Target:** The bolt passes clear of every intact rock. The selected rock hits after approximately 1,600 ms from first draw at normal cadence, comprising 1,000 ms of shot and 600 ms of approach, within two recorded frames. OFF shows a still miss for 900 ms before impact. Exactly one shield disappears at impact. Expiry has no bolt. Corrections earn zero, six first hits earn 60, the third impact restarts after 1,500 active ms and only completed patrols save. No crash or duplicate advancement.
 - **Baseline:** pending
 
 ### V5 — Frame pacing, asks 5–6

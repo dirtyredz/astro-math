@@ -13,6 +13,7 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
     if (phase == Phase.DONE) return
     val chain = f.chain()
     val finalBurst = chain == Chain.CLEAR
+    var bolt: Bolt? = null
     val impact = phase == Phase.RETRY || phase == Phase.REVEAL || phase == Phase.GAME_OVER
 
     sky(if (reduced) 0L else f.elapsed)
@@ -33,7 +34,7 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
     when (phase) {
         Phase.AIM, Phase.HIT, Phase.CORRECTED -> asteroids(f, view, reduced, chain)
         Phase.JUMP -> if (!reduced) jumpField(f, view, jump)
-        Phase.MISS -> shieldHit(f, view, reduced)
+        Phase.MISS -> bolt = shieldHit(f, view, reduced)
         Phase.RETRY, Phase.REVEAL -> {
             if (f.age < 500) {
                 shieldHit(f, view, reduced)
@@ -56,10 +57,11 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
         box(91f, 593f, 230f, 41f, 15f, INK, if (impact) HOT else MINT, 2f)
         label(message, 206f, 613f, 21f, if (impact) GOLD else ICE, 214f)
         group(54f, 606f, .88f) { helmet(player.cadet) }
-    } else {
+    } else if (bolt == null) {
         box(25f, 566f, 185f, 75f, 24f, GLASS, STEEL, 2f, INK)
         group(67f, 603f, .88f) { helmet(player.cadet) }
         label(player.nickname, 147f, 603f, 21f, MINT, 100f)
     }
     dashboard(f, impact, jump)
+    if (bolt != null) missedShot(bolt)
 }

@@ -55,27 +55,99 @@ class CockpitEngineTest {
         assertEquals(0, run.assisted)
     }
 
+    @Test fun stallBeforeFirstDrawCannotSkipLaunch() = with(engine) {
+        down(1, 0)
+        up(1)
+        tick(650)
+        assertEquals(0L, age)
+        tick(2100)
+        assertEquals(Phase.MISS, phase)
+        assertEquals(3, shield)
+        assertEquals(0L, age)
+        missDrawn(3100)
+        tick(3116)
+        assertEquals(16L, age)
+        assertEquals(3116L, elapsed)
+    }
+
+    @Test fun midShotStallAndRepeatedTicksSpendOnlyOneDrawStep() = with(engine) {
+        down(1, 2)
+        up(1)
+        repeat(4) {
+            missDrawn(elapsed)
+            tick(elapsed + 100)
+        }
+        missDrawn(elapsed)
+        tick(1500)
+        tick(2600)
+        assertEquals(500L, age)
+        assertEquals(Phase.MISS, phase)
+        assertEquals(3, shield)
+        val rock = FlightGeometry(412f, 915f).project(fired, approach, false)
+        assertTrue(checkNotNull(Miss(age, false).bolt(rock)).y < rock.y - rock.radius)
+        repeat(5) {
+            missDrawn(elapsed)
+            tick(elapsed + 100)
+        }
+        assertEquals(1000L, age)
+        assertEquals(0f, Miss(age, false).travel, 0f)
+        missDrawn(elapsed)
+        tick(elapsed + 599)
+        assertEquals(3, shield)
+        tick(elapsed + 1)
+        assertEquals(Phase.RETRY, phase)
+        assertEquals(2, shield)
+    }
+
+    @Test fun disablingMotionDuringApproachCannotBringBackTheBeamOrHitTwice() = with(engine) {
+        down(1, 0)
+        up(1)
+        drawShot()
+        tick(1200)
+        pause()
+        resume(5000)
+        assertNull(Miss(age, true).bolt(FlightGeometry(412f, 915f).project(fired, approach, true)))
+        tick(5000, reduced = true)
+        assertEquals(Phase.RETRY, phase)
+        tick(7000)
+        assertEquals(2, shield)
+    }
+
+    private fun CockpitEngine.drawShot() {
+        repeat(10) {
+            missDrawn(elapsed)
+            tick(elapsed + 100)
+        }
+        missDrawn(elapsed)
+    }
+
     @Test fun boltPassesClearOfEveryTargetBeforeItClosesOnTheShield() {
         val view = FlightGeometry(240f, 480f)
         for (i in 0..2) for (step in 0..100) {
             val rock = view.project(i, step / 100f, false)
             val launch = checkNotNull(Miss(0, false).bolt(rock))
-            val pass = checkNotNull(Miss(320, false).bolt(rock))
+            val pass = checkNotNull(Miss(450, false).bolt(rock))
             assertTrue(launch.y > rock.y)
             assertTrue(pass.y < rock.y - rock.radius)
-            val dx = pass.x - 206f
-            val dy = pass.y - 675f
-            val clearance = kotlin.math.abs(dx * (rock.y - 675f) - dy * (rock.x - 206f)) /
+            assertTrue(checkNotNull(Miss(225, false).bolt(rock)).y in pass.y..launch.y)
+            assertEquals(pass, Miss(999, false).bolt(rock))
+            assertEquals(206f, launch.tailX, 0f)
+            assertEquals(655f, launch.tailY, 0f)
+            assertEquals(launch.tailX, pass.tailX, 0f)
+            assertEquals(launch.tailY, pass.tailY, 0f)
+            val dx = pass.x - pass.tailX
+            val dy = pass.y - pass.tailY
+            val clearance = kotlin.math.abs(dx * (rock.y - pass.tailY) - dy * (rock.x - pass.tailX)) /
                 kotlin.math.hypot(dx, dy)
             assertTrue(clearance > rock.radius + 5f)
-            assertEquals(0f, Miss(400, false).travel, 0f)
-            assertNull(Miss(400, false).bolt(rock))
-            assertEquals(.25f, Miss(700, false).travel, .001f)
-            assertEquals(1f, Miss(1000, false).travel, 0f)
+            assertEquals(0f, Miss(1000, false).travel, 0f)
+            assertNull(Miss(1000, false).bolt(rock))
+            assertEquals(.25f, Miss(1300, false).travel, .001f)
+            assertEquals(1f, Miss(1600, false).travel, 0f)
             val still = checkNotNull(Miss(0, true).bolt(rock))
             assertTrue(still.y < rock.y - rock.radius)
-            assertEquals(still, Miss(359, true).bolt(rock))
-            assertEquals(0f, Miss(359, true).travel, 0f)
+            assertEquals(still, Miss(899, true).bolt(rock))
+            assertEquals(0f, Miss(899, true).travel, 0f)
         }
     }
 
@@ -84,7 +156,10 @@ class CockpitEngineTest {
             down(1, 0)
             up(1)
             assertEquals("Missed! 3 + 4 = 7", missMessage)
-            tick(elapsed + 999)
+            tick(elapsed + 1100)
+            assertEquals(0L, age)
+            drawShot()
+            tick(elapsed + 599)
             proceed()
             assertEquals(Phase.MISS, phase)
             assertEquals(3 - miss, shield)
@@ -115,7 +190,8 @@ class CockpitEngineTest {
         repeat(3) {
             down(1, 0)
             up(1)
-            tick(elapsed + if (it == 2) 3000L else 1000L)
+            drawShot()
+            tick(elapsed + if (it == 2) 3000L else 600L)
             proceed()
         }
         assertEquals(Phase.GAME_OVER, phase)
@@ -143,17 +219,18 @@ class CockpitEngineTest {
     @Test fun correctedShotDestroysTargetWithoutPoints() = with(engine) {
         down(1, 0)
         up(1)
-        tick(1000)
+        drawShot()
+        tick(1600)
         proceed()
         down(2, 1)
         up(2)
         assertEquals(Phase.CORRECTED, phase)
-        tick(1600)
+        tick(2200)
         assertEquals("All clear!", clearMessage)
         assertEquals(Phase.JUMP, phase)
         assertEquals(0, displayScore)
         assertEquals(1, energy)
-        tick(2700)
+        tick(3300)
         assertEquals(Phase.AIM, phase)
         assertEquals(1, run.index)
         assertEquals(0, run.score)
@@ -217,9 +294,10 @@ class CockpitEngineTest {
     @Test fun wrongThenTimeoutRevealsWithoutGuessing() = with(engine) {
         down(1, 2)
         up(1)
-        tick(1000)
+        drawShot()
+        tick(1600)
         proceed()
-        tick(26_000)
+        tick(26_600)
         assertEquals(Phase.REVEAL, phase)
         assertNull(run.wrong)
         assertEquals(1, shield)

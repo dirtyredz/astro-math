@@ -4,7 +4,7 @@ import com.dirtyredz.astromath.game.Attempt
 import com.dirtyredz.astromath.game.RunEngine
 
 enum class Phase(val duration: Long = Long.MAX_VALUE) {
-    AIM, HIT(650), JUMP(1100), MISS(1000),
+    AIM, HIT(650), JUMP(1100), MISS(PASS_MS + 600),
     RETRY, REVEAL, CORRECTED(900), GAME_OVER(1500), DONE
 }
 
@@ -26,6 +26,7 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
     var fired = 1
         private set
     val deadline = approachDuration(grade)
+    private var drawnMissAge: Long? = null
     private var shotAge = 0L
     private val approachAge get() = if (phase == Phase.AIM) age else shotAge
     val approach get() = approachAge.toFloat() / deadline
@@ -54,8 +55,16 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
 
     private fun enter(next: Phase) {
         cancel()
+        drawnMissAge = null
         phase = next
         since = elapsed
+    }
+
+    internal fun missDrawn(now: Long) {
+        if (phase != Phase.MISS || last == null) return
+        // Include time spent waiting for the canvas in elapsed, but start the shot here.
+        if (drawnMissAge == null) tick(now)
+        drawnMissAge = age
     }
 
     fun tick(now: Long, reduced: Boolean = false) {
@@ -74,8 +83,16 @@ class CockpitEngine(val run: RunEngine, grade: Int) {
                 if (run.next != null && chain() == Chain.CLEAR) enter(Phase.JUMP)
                 else if (age >= phase.duration) advance()
             }
-            Phase.JUMP, Phase.MISS -> if (age >= (if (reduced) STATIC_HOLD else phase.duration)) {
-                if (phase == Phase.MISS) impact() else advance()
+            Phase.JUMP -> if (age >= (if (reduced) STATIC_HOLD else phase.duration)) advance()
+            Phase.MISS -> {
+                val drawn = drawnMissAge
+                // Ticks between draws share one step. Discard stalls only from MISS.
+                if (drawn == null) since = elapsed
+                else if (drawn < PASS_MS) {
+                    val limit = minOf(drawn + 100, PASS_MS)
+                    if (age > limit) since = elapsed - limit
+                }
+                if (age >= (if (reduced) STILL_MISS_MS else phase.duration)) impact()
             }
             Phase.GAME_OVER -> if (age >= phase.duration) {
                 run.restart()
