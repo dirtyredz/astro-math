@@ -23,8 +23,8 @@
 - **Not answered:** testing grades 6–12 from a seeded emulator database. Until the owner says yes, the
   earned-play checks in the ranks plan stand.
 - Mockups: https://dirtyredz.com/review/astro-math/20261226T040809300Z-review-cockpit-ranks/ ; source branch
-  `work/dk-f987fad0/smock` (`75956c1`, worktree `~/projects/.worktrees/astro-math/rmock`), approved, merge it
-  first. LAN animation http://192.168.1.33:8766/flight.html exits 48h after 2026-12-25 10 PM CT.
+  `work/dk-f987fad0/smock` (`75956c1`), approved and merged into local `main`. The animated preview is
+  `docs/mockups/flight.html`; its temporary LAN server is stopped.
 
 ## Build order (Large work: each slice gets its plan first)
 1. Cockpit redesign, v0.1.7, dk-752c267f. It needs its own plan; the console's question area must hold a
@@ -38,9 +38,9 @@
   Raise it to 7 with the next version bump.
 
 ## Branches, worktrees, unpushed
-- `main`: ahead of `origin/main` by `f45e4a6` (floor fix) and this handoff.
-- `work/dk-f987fad0/smock` (`75956c1`, approved, to be merged by the next lead; worktree `rmock`).
-- No other branches. `validation-9ddceb7/`, `validation-b71750a/` and `validation-b3f91cb/` under
+- `main`: ahead of `origin/main`, unpushed: `f45e4a6` (floor fix), the merged mockups (`docs/mockups/`,
+  including its `.mjs` sources) and handoff docs. They ride the next release review.
+- No open branches or worktrees. `validation-9ddceb7/`, `validation-b71750a/` and `validation-b3f91cb/` under
   `.worktrees/astro-math/` are validator evidence, not worktrees. ANU scratch: `G:\astro-math-validate\`.
 
 ## Jobs

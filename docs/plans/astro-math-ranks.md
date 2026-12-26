@@ -14,7 +14,7 @@
 ## Chosen scope
 
 Status: approved by the owner 2026-12-25 (Mailbox operation 61194c7f): all grades in one release, fraction
-answers later. This replaces the two-part release row below. Nothing here is built. Where this section differs from the plan below,
+answers later. The seeded-database pass for grades 6–12 is still not approved. Nothing here is built. Where this section differs from the plan below,
 this section wins. Build order: after v0.1.6 and the cockpit redesign (dk-752c267f); ranks are drawn and
 built on the redesigned cockpit.
 
@@ -32,7 +32,7 @@ built on the redesigned cockpit.
 | Mockups: hub with meter, locker without grade picker, grade promotion, final rank, longest-prompt cockpit (also 360 wide), worked steps; phone and board | Cut to key states | One round together with the cockpit redesign. |
 | Tests: ladder boundaries, every rank over seeds, speed formula, SQLite upgrade and 312 saved patrols, existing tests adapted | Kept, folded | |
 | Validator: in-place upgrade from the installed release; earned play to 36 and 144 questions with two pilots and an offline restart; timeout timing at levels 1 and 52; one Grade 6–12 pass on a seeded emulator database; one run each | Trimmed, needs owner OK for the seeded pass | The full 312-patrol play-through is 5–9 hours and the JVM test covers reachability. |
-| Release in two parts: K–5 first, then 6–12 | Needs owner OK | The first promotions reach the child sooner. |
+| One release, K–12 together | Owner decided: "No, all at once" | Replaces the proposed two-part release. |
 
 Evidence: owner asks 1, 2, 5 and 6 need earned play on the installed app (to 36 and 144 questions). Asks 3 and 4
 above Grade 5 use the seeded emulator database and the 312-patrol JVM test instead, only if the owner approves;
