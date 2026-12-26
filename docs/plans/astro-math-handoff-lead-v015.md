@@ -44,6 +44,14 @@
   speed as a difficulty lever) and get the mockups updated. The mockups from this job show the old
   grade-5 defaults.
 
+## Mockups landed
+- Commit `d41caab` on `work/dk-f987fad0/smock` (not merged, not pushed): 16 PNGs and HTML previews,
+  gallery section `#s14`. They show the old grade-5, 18-question defaults.
+- PNGs: `~/projects/.worktrees/astro-math/rmock/docs/mockups/{phone,board,compact}-ranks-*.png`.
+- Upload folder ready for the review page: `.tmp/review-ranks/` (16 PNGs and `index.md`). Publish with
+  `dirtyredz.com/docs/REVIEW.md` (`publish.ps1 -Project astro-math -Path <that folder> -Live` through
+  `run_with_secrets`).
+
 ## Next after v0.1.6
 - dk-6381d76f: settings page and in-app update buttons. Not a regression (no settings page ever
   existed). Copy the Star Sling / Family HQ in-app update pattern; mockups for new screens.
