@@ -1,5 +1,10 @@
 package com.dirtyredz.astromath.cockpit
 
+import androidx.core.graphics.ColorUtils
+import com.dirtyredz.astromath.cockpit.jump.Jump
+import com.dirtyredz.astromath.cockpit.jump.jumpPrompt
+import com.dirtyredz.astromath.math.Problem
+
 internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = group(0f, 665f) {
     val help = f.phase == Phase.RETRY || f.phase == Phase.REVEAL
     path("M-6 -31L100 0L124 -17H288L312 0L418 -31V260H-6Z", GLASS)
@@ -14,10 +19,7 @@ internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = grou
     box(122f, 0f, 168f, 75f, 14f, GLASS, edge, 3f, INK)
     label("SUM PATROL", 206f, 16f, 13f, edge)
     if (f.phase == Phase.JUMP) jumpPrompt(f, jump)
-    else {
-        val result = if (f.phase == Phase.AIM) "?" else question.answer.toString()
-        label("${question.prompt} = $result", 206f, 47f, 31f, ICE, 152f)
-    }
+    else equation(question, solved = f.phase != Phase.AIM)
     label("SHIELDS", 61f, 26f, 14f, if (f.shield <= 1) HOT else MINT)
     box(14f, 38f, 94f, 32f, 8f, INK, STEEL, 2f)
     repeat(f.shield) { i ->
@@ -48,4 +50,10 @@ internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = grou
         else -> "Sum Patrol"
     }
     label(title, 206f, 214f, 19f, INK)
+}
+
+internal fun Art.equation(question: Problem, solved: Boolean, slide: Float = 0f, opacity: Float = 1f) {
+    val result = if (solved) question.answer.toString() else "?"
+    label("${question.prompt} = $result", 206f, 47 + slide, 31f,
+        ColorUtils.setAlphaComponent(ICE, (255 * opacity).toInt()), 152f)
 }

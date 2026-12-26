@@ -22,7 +22,9 @@ class CockpitEngineTest {
         assertEquals(10, displayScore)
         assertEquals(1, energy)
         assertEquals(0, run.index)
+        assertNull(chain())
         tick(1533)
+        assertEquals(1, energy)
         down(2, 0)
         tick(1534)
         up(2)
@@ -124,7 +126,7 @@ class CockpitEngineTest {
         assertEquals(Phase.CORRECTED, phase)
         tick(1600)
         assertEquals("All clear!", clearMessage)
-        assertEquals(Chain.CLEAR, chain())
+        assertEquals(Phase.JUMP, phase)
         assertEquals(0, displayScore)
         assertEquals(1, energy)
         tick(2700)
@@ -245,7 +247,7 @@ class CockpitEngineTest {
         tick(13_000)
         assertEquals(10, displayScore)
         assertEquals(1, energy)
-        assertEquals(Chain.CLEAR, chain())
+        assertEquals(Phase.JUMP, phase)
         assertEquals(.5f, approach, 0f)
     }
 }

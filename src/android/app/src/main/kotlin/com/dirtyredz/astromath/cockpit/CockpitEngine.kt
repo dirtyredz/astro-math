@@ -1,5 +1,6 @@
 package com.dirtyredz.astromath.cockpit
 
+import com.dirtyredz.astromath.cockpit.jump.STATIC_HOLD
 import com.dirtyredz.astromath.game.Attempt
 import com.dirtyredz.astromath.game.RunEngine
 

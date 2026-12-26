@@ -1,4 +1,4 @@
-package com.dirtyredz.astromath.cockpit
+package com.dirtyredz.astromath.cockpit.jump
 
 import org.junit.Assert.*
 import org.junit.Test
