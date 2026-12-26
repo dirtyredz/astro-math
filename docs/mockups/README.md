@@ -2,16 +2,16 @@
 
 [Open the gallery](index.html) locally. Select a frame for scalable SVG or its PNG link for native pixels. Revision 05 has 30 phone frames at 412 × 915 and 24 wall frames at 1080 × 1920. Names and scores are examples.
 
-## Earned ranks · Proposal · dk-f987fad0
+## Cockpit and K–12 ranks · Review 07
 
-[Review the seven states](index.html#s14) on phone and portrait board. These are [proposed defaults](../plans/astro-math-ranks.md#chosen-scope) for owner review. All feedback stays visible with Motion OFF.
+[Play the flight](flight.html) or [compare stills](index.html#s15). The ringed planet passes out of view as a blue planet and moons approach. After the solved sum, the next targets grow from a distant point. Answers unlock and the full timer starts at 1,100 ms. Motion OFF holds the reward for 360 ms and cuts to the settled field. Drag the slider to pause at either boundary. The preview loops after a hold.
 
-- [Guest](phone-ranks-new.png) and newly added pilots start at Cadet I in Kindergarten. Play starts immediately. [Maya](board-ranks-hub.png) has finished 12 of 18 questions and needs six more for Navigator IV. Each saved patrol fills six spaces, including corrected answers.
-- Try the [compact locker](compact-ranks-customize.html). Appearance choices update the helmet. Rank and grade are earned. Sound and Motion apply to every pilot. Navigation and saving are illustrated.
-- Compare [Cadet II](phone-ranks-promotion.png) with [Scout I](phone-ranks-grade.png). The score belongs to Kindergarten in both. Scout I replays in Grade 1. Higher grades revisit two earlier questions per patrol and introduce harder questions gradually.
-- [Earlier records](compact-ranks-history.png) keep the old grade and scores beside the restart explanation. [Admiral IV](board-ranks-final.png) shows all 24 ranks complete after 432 questions. Pilots can still play for a personal best.
+- [Miss](phone-flight-miss.png) → [impact](phone-flight-hit.png). The beam passes between targets. The 3 hits the ship and costs one shield.
+- [Compact prompt](compact-flight-long.png) → [worked correction](board-ranks-steps.png). Star Marshal IV gets 21.1 seconds. The console holds both lines and the signed targets remain separate.
+- [Review six rank states](index.html#s14) against the [chosen scope](../plans/astro-math-ranks.md#chosen-scope). A new Cadet earns one of six segments per saved patrol, including corrected answers. At 144 questions the last Kindergarten score stays with Kindergarten and the next patrol starts at Scout I. After 1,872 questions Fleet Admiral IV can keep playing for bests.
+- [Try the locker](phone-ranks-customize.html). Appearance choices update the helmet. Grade follows rank. [Before ranks](board-ranks-history.png) keeps prior scores in one list.
 
-[ranks.mjs](ranks.mjs) supplies the 16 HTML/PNG pairs to the [standard exporter](#regenerate).
+Run `node docs/mockups/export.mjs --review` for the 31 PNG/HTML pairs, player, gallery and standalone upload in `.tmp/review-cockpit-ranks/`. [flight.mjs](flight.mjs) draws the shared console, storyboard and player. [ranks.mjs](ranks.mjs) supplies the rank screens. Older studies below retain their original controls and timing.
 
 ## Motion studies · dk-a714e477
 

@@ -9,24 +9,22 @@ import {
   mint,
   path,
   repeat,
-  sky,
   soft,
   txt,
   use,
 } from './art.mjs'
-import { canopy, rock } from './bridge.mjs'
+import { bridge, deck, flightScreen } from './flight.mjs'
 import { appearance } from './customize.mjs'
 import { badge } from './players.mjs'
 import { button, title } from './screens.mjs'
 
 export const rankSheets = [
-  'ranks-new Guest · Cadet I · Kindergarten · 0 of 18',
-  'ranks-hub Maya · Navigator III · Grade 2 · 6 to go',
-  'ranks-customize Pilot locker · Appearance and shared settings',
-  'ranks-promotion Cadet I to Cadet II · Kindergarten',
-  'ranks-grade Cadet IV to Scout I · Next flight in Grade 1',
-  'ranks-history Earlier records · Fresh start at Cadet I',
-  'ranks-final Admiral IV · Grade 5 · All 24 ranks complete',
+  'ranks-new Guest · Cadet I',
+  'ranks-customize Pilot locker · Earned grade',
+  'ranks-grade Cadet IV to Scout I · Grade 1',
+  'ranks-final Fleet Admiral IV · All 52 complete',
+  'ranks-history Before ranks · Personal bests',
+  'ranks-steps Worked correction · Negative values',
 ]
 const glass = 'url(#glass)'
 const edge = '#657bcc'
@@ -58,72 +56,42 @@ function wings(x, y, s, level) {
   )
 }
 
-function meter(y, count, next) {
-  return group(
-    0,
-    y,
-    1,
-    txt(42, 0, `${count}/18 questions`, 17, ice, 'start') +
-      txt(370, 0, `${18 - count} to ${next}`, 16, mint, 'end') +
-      repeat(18, (i) =>
-        box(
-          44 + 18 * i + 2 * Math.floor(i / 6),
-          13,
-          15,
-          17,
-          i < count ? 'url(#aqua)' : ink,
-          4,
-          i < count ? ice : edge,
-          1.4,
-        ),
-      ),
+function meter(y, next) {
+  return (
+    center(y, '0/36 questions  ·  Next up: ' + next, 16, mint) +
+    repeat(6, (i) => box(44 + 55 * i, y + 14, 49, 18, ink, 5, edge, 2)) +
+    center(y + 59, 'Each patrol adds 6 questions.', 16, soft)
   )
 }
-
-function hub(h, mode) {
-  const final = mode === 'ranks-final'
-  const fresh = mode === 'ranks-new'
-  const [level, rank, grade] = final
-    ? [24, 'Admiral IV', 'Grade 5']
-    : fresh
-      ? [1, 'Cadet I', 'Kindergarten']
-      : [11, 'Navigator III', 'Grade 2']
-  const y = h - 382
+function hub(h, final) {
+  const y = h - 394
   return (
-    canopy(h) +
+    bridge(h) +
     center(46, title, 30, gold) +
     panel(68, 78, mint) +
-    badge(fresh ? 2 : 0, 68, 107, 0.86) +
-    txt(111, 116, fresh ? 'Guest' : 'Maya', 25, ice, 'start') +
+    badge(final ? 0 : 2, 68, 107, 0.86) +
+    txt(111, 116, final ? 'Maya' : 'Guest', 25, ice, 'start') +
     txt(363, 114, 'Switch ›', 19, mint, 'end') +
     group(
       206,
-      (146 + y) / 2,
-      h < 800 ? 1 : 1.32,
+      (142 + y) / 2,
+      h < 800 ? 0.95 : 1.28,
       dot(0, 0, 123, 'url(#glow)') +
-        rock(-104, -21, 0.4, 17) +
-        use('helmet', 0, final ? -13 : 0, 1.26) +
-        use('tempo', 114, 21, 0.94, 9) +
-        use('star', -86, 47, 1.2) +
-        use('star', 84, -57, 0.9) +
-        (final ? wings(0, 55, 0.85, 24) : ''),
+        use('helmet', 0, -12, 1.18) +
+        use('tempo', 108, 12, 0.94, 9) +
+        wings(0, 50, 0.83, final ? 52 : 1),
     ) +
-    group(
-      0,
+    deck(
       y,
-      1,
-      path('M0 -32L83 0H329L412 -32V390H0Z', glass, ink, 5) +
-        line('M0 -22L83 9H329L412 -22', edge, 6) +
-        line('M128 9H284', mint, 4) +
-        center(54, rank, 31, gold) +
-        center(84, `Level ${level} of 24  ·  ${grade}`, 18) +
+      center(56, final ? 'Fleet Admiral IV' : 'Cadet I', 31, gold) +
+        center(85, final ? 'Level 52 of 52  ·  Grade 12' : 'Level 1 of 52  ·  Kindergarten', 18) +
         (final
-          ? center(127, 'All 24 ranks complete!', 23, mint) +
-            center(160, 'Keep flying for a new best.', 17)
-          : meter(121, fresh ? 0 : 12, fresh ? 'Cadet II' : 'Navigator IV')) +
-        center(205, 'SUM PATROL', 24) +
-        button(225, 'PLAY  ▶', 'go') +
-        pair(301, 'Locker'),
+          ? center(137, 'All 52 ranks complete!', 23, mint) +
+            center(172, 'Keep flying for a new best.', 17)
+          : meter(122, 'Cadet II')) +
+        center(217, 'SUM PATROL', 22) +
+        button(232, 'PLAY  ▶', 'go') +
+        pair(310, 'Locker'),
     )
   )
 }
@@ -132,7 +100,7 @@ function locker(h) {
   const y = large ? 119 : 110
   const end = large ? 685 : 490
   return (
-    sky(h, true) +
+    bridge(h) +
     center(43, 'Pilot locker', 29, gold) +
     panel(61, end - 73) +
     group(0, y, 1, appearance(large)) +
@@ -140,6 +108,7 @@ function locker(h) {
     txt(363, y - 15, 'Edit ›', 17, mint, 'end') +
     txt(132, y + 13, 'Navigator III', 19, gold, 'start') +
     txt(132, y + 36, 'Level 11  ·  Grade 2', 16, soft, 'start') +
+    deck(end + 14, '') +
     box(65, end - 6, 282, 32, ink, 14) +
     center(end + 16, 'For everyone on this device', 16, soft) +
     button(end + 32, 'Sound   ON', 'on', 24, 176) +
@@ -150,49 +119,38 @@ function locker(h) {
   )
 }
 
-function promotion(h, grade) {
-  const gap = (h - 732) / 4
-  const y = 222 + gap * 2
+function promotion(h) {
+  const y = h - 405
   return (
-    sky(h, true) +
-    center(47 + gap, 'Patrol complete!', 30, gold) +
-    panel(71 + gap, 140) +
-    center(103 + gap, 'Sum Patrol  ·  Kindergarten', 18) +
-    badge(0, 70, 148 + gap, 0.8) +
-    txt(108, 155 + gap, 'Maya', 21, ice, 'start') +
-    txt(360, 160 + gap, '50 / 60', 35, gold, 'end') +
-    center(191 + gap, '6 questions done  ·  Personal best 50', 16, mint) +
+    bridge(h) +
+    center(53, 'Patrol complete!', 32, gold) +
+    center(94, 'Kindergarten  ·  50 / 60', 20) +
     group(
-      0,
-      y,
-      1,
-      dot(206, 67, 122, 'url(#glow)') +
-        repeat(12, (i) => group(206, 65, 1, line('M0 -54V-66', i % 2 ? mint : gold, 4), i * 30)) +
-        wings(206, 65, 1.26, grade ? 5 : 2) +
-        use('star', 68, 38, 1.3) +
-        use('star', 338, 83, 1.6) +
-        center(156, grade ? 'Grade up!' : 'Rank up!', 34, gold) +
-        center(194, grade ? 'Cadet IV  →  Scout I' : 'Cadet I  →  Cadet II', 25) +
-        center(
-          225,
-          grade ? 'Level 5 of 24  ·  Grade 1' : 'Level 2 of 24  ·  Kindergarten',
-          18,
-          mint,
-        ) +
-        panel(247, 83) +
-        meter(279, 0, grade ? 'Scout II' : 'Cadet III'),
+      206,
+      (y + 117) / 2,
+      h < 800 ? 1.55 : 2,
+      dot(0, 0, 109, 'url(#glow)') +
+        wings(0, 0, 1, 5) +
+        use('star', -50, -43, 1.1) +
+        use('star', 54, 29, 0.8),
     ) +
-    button(h - 152, grade ? 'Play again  ·  Grade 1  ▶' : 'Play again  ▶', 'go') +
-    pair(h - 77, 'Hub')
+    deck(
+      y,
+      center(55, 'RANK UP', 18, mint) +
+        center(104, 'Cadet IV  ›  Scout I', 29, gold) +
+        center(139, 'Level 5 of 52  ·  Grade 1', 19) +
+        meter(182, 'Scout II') +
+        button(266, 'Play again  ·  Grade 1  ▶', 'go') +
+        pair(337, 'Hub'),
+    )
   )
 }
-
 function history(h) {
   const gap = (h - 732) / 4
   const row = (y, grade, score) =>
     txt(48, y, grade, 18, ice, 'start') + txt(364, y, score + ' / 60', 20, gold, 'end')
   return (
-    sky(h, true) +
+    bridge(h) +
     center(49 + gap, 'My records', 31, gold) +
     group(
       0,
@@ -202,8 +160,8 @@ function history(h) {
         badge(0, 70, 46, 0.87) +
         txt(113, 54, 'Alexandria', 23, ice, 'start') +
         line('M44 91H368', edge, 2) +
-        center(128, 'Cadet I  ·  Level 1 of 24', 22, gold) +
-        center(159, 'Kindergarten  ·  0/18 questions', 17) +
+        center(128, 'Cadet I  ·  Level 1 of 52', 22, gold) +
+        center(159, 'Kindergarten  ·  0/36 questions', 17) +
         center(193, 'No ranked score yet', 16, soft),
     ) +
     group(
@@ -211,13 +169,14 @@ function history(h) {
       314 + gap * 2,
       1,
       panel(0, 239) +
-        center(39, 'Earlier records', 24, gold) +
+        center(39, 'Before ranks', 24, gold) +
         center(72, 'Sum Patrol  ·  Grade 4 before the update', 16, soft) +
         row(118, 'Grade 2', 40) +
         row(155, 'Grade 3', 60) +
         row(192, 'Grade 4', 50) +
         line('M44 213H368', edge, 2),
     ) +
+    deck(h - 130, '') +
     box(22, 561 + gap * 2, 368, 40, ink, 16) +
     center(587 + gap * 2, 'Everyone starts at Cadet I now.', 16, mint) +
     button(h - 117, 'PLAY  ▶', 'go') +
@@ -228,7 +187,7 @@ function history(h) {
 export function rankScreen(h, mode) {
   if (mode === 'ranks-customize') return locker(h)
   if (mode === 'ranks-history') return history(h)
-  if (mode === 'ranks-grade' || mode === 'ranks-promotion')
-    return promotion(h, mode === 'ranks-grade')
-  return hub(h, mode)
+  if (mode === 'ranks-grade') return promotion(h)
+  if (mode === 'ranks-steps') return flightScreen(h, mode)
+  return hub(h, mode === 'ranks-final')
 }
