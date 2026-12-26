@@ -55,6 +55,30 @@ class CockpitEngineTest {
         assertEquals(0, run.assisted)
     }
 
+    @Test fun boltPassesClearOfEveryTargetBeforeItClosesOnTheShield() {
+        val view = FlightGeometry(240f, 480f)
+        for (i in 0..2) for (step in 0..100) {
+            val rock = view.project(i, step / 100f, false)
+            val launch = checkNotNull(Miss(0, false).bolt(rock))
+            val pass = checkNotNull(Miss(320, false).bolt(rock))
+            assertTrue(launch.y > rock.y)
+            assertTrue(pass.y < rock.y - rock.radius)
+            val dx = pass.x - 206f
+            val dy = pass.y - 675f
+            val clearance = kotlin.math.abs(dx * (rock.y - 675f) - dy * (rock.x - 206f)) /
+                kotlin.math.hypot(dx, dy)
+            assertTrue(clearance > rock.radius + 5f)
+            assertEquals(0f, Miss(400, false).travel, 0f)
+            assertNull(Miss(400, false).bolt(rock))
+            assertEquals(.25f, Miss(700, false).travel, .001f)
+            assertEquals(1f, Miss(1000, false).travel, 0f)
+            val still = checkNotNull(Miss(0, true).bolt(rock))
+            assertTrue(still.y < rock.y - rock.radius)
+            assertEquals(still, Miss(359, true).bolt(rock))
+            assertEquals(0f, Miss(359, true).travel, 0f)
+        }
+    }
+
     @Test fun eachImpactCostsOneShieldWithoutRecharging() = with(engine) {
         repeat(2) { miss ->
             down(1, 0)

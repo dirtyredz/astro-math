@@ -53,6 +53,45 @@ class GameViewModelTest {
         hub()
     }
 
+    @Test fun missLocksInputAndCostsOneShieldOnlyAfterResumedFlight() {
+        for (motion in listOf(true, false)) {
+            val vm = session()
+            vm.configure(vm.settings.withMotion(motion))
+            vm.visibility(true)
+            vm.start()
+            val q = vm.flight.run.current
+            val wrong = q.choices.indexOfFirst { it != q.answer }
+            val correct = q.choices.indexOf(q.answer)
+            vm.update { down(1, wrong); up(1) }
+            time += 150
+            vm.update { down(2, correct); up(2); proceed() }
+            vm.pause()
+            time += 5000
+            vm.resume()
+            vm.update()
+            assertEquals(150L, vm.flight.age)
+            time += if (motion) 849L else 209L
+            vm.update { down(3, correct); up(3); proceed() }
+            vm.visibility(false)
+            time += 5000
+            vm.update()
+            vm.visibility(true)
+            vm.update()
+            assertEquals(Phase.MISS, vm.phase)
+            assertEquals(wrong, vm.flight.fired)
+            assertEquals(3, vm.flight.shield)
+            time++
+            vm.update()
+            assertEquals(Phase.RETRY, vm.phase)
+            assertEquals(0L, vm.flight.age)
+            assertEquals(2, vm.flight.shield)
+            time += 500
+            vm.update()
+            assertEquals(2, vm.flight.shield)
+            assertSame(q, vm.flight.run.current)
+        }
+    }
+
     @Test fun motionOffHoldsOnlyFor360ResumedMilliseconds() {
         val vm = session()
         vm.configure(vm.settings.withMotion(false))

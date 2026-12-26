@@ -11,7 +11,9 @@
   shot splits the selected rock and its fragments destroy both others.
   Each first-try hit earns 10 points, up to 60. Between waves, the debris clears and
   the next sum slides in. The full 25 seconds start once the new rocks settle.
-- A wrong answer or timeout costs one of three shields. A timeout shows “Time’s up!”
+- On a wrong answer the shot flies past the asteroid. The asteroid hits the ship and
+  takes one of three shields. Motion OFF shows a still shot followed by the hit.
+  A timeout costs one shield immediately and shows “Time’s up!”
   Shields never recharge during a patrol. With shields left, read the worked example and tap
   Try again for a fresh 25 seconds. A second miss on the same question highlights the answer
   and offers Continue.

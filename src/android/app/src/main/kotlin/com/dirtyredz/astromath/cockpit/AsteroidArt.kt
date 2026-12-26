@@ -30,10 +30,14 @@ internal fun Art.numbered(pos: Asteroid, number: Int, angle: Float) = group(pos.
     c.drawText(text, 0f, baseline, brush(ICE))
 }
 
+private fun Art.streak(x: Float, y: Float, fromX: Float = MUZZLE_X, fromY: Float = MUZZLE_Y) {
+    c.drawLine(fromX, fromY, x, y, brush(MINT, 10f))
+    c.drawLine(fromX, fromY, x, y, brush(ICE, 4f))
+}
+
 private fun Art.beam(to: Asteroid) {
     val y = to.y + to.scale * 44
-    c.drawLine(206f, 675f, to.x, y, brush(MINT, 10f))
-    c.drawLine(206f, 675f, to.x, y, brush(ICE, 4f))
+    streak(to.x, y)
     group(to.x, y, to.scale) {
         path("M0 0L-23 -18L-20 -34L-52 -52M0 0L26 -23L22 -38L52 -60", GOLD, 4f)
         group(0f, 0f, .44f) { burst() }
@@ -95,14 +99,15 @@ fun Art.asteroids(f: CockpitEngine, view: FlightGeometry, reduced: Boolean, chai
 }
 
 fun Art.shieldHit(f: CockpitEngine, view: FlightGeometry, reduced: Boolean) {
-    val impact = f.phase != Phase.MISS
+    val miss = if (f.phase == Phase.MISS) Miss(f.age, reduced) else null
+    val impact = miss == null
     val start = view.project(f.fired, f.approach, reduced)
-    val progress = when {
-        impact -> 1f
-        reduced -> 0f
-        else -> f.age.toFloat() / Phase.MISS.duration
+    miss?.bolt(start)?.let { bolt ->
+        streak(bolt.x, bolt.y, bolt.tailX, bolt.tailY)
+        glow(bolt.x, bolt.y, 26f, MINT)
+        dot(bolt.x, bolt.y, 7f, ICE)
     }
-    val travel = progress * progress
+    val travel = miss?.travel ?: 1f
     val pos = Asteroid(start.x + (206 - start.x) * travel, start.y + (417 - start.y) * travel,
         start.scale + (1.48f - start.scale) * travel)
     val angle = f.fired * 55 - 25 + 18 * (if (reduced) 1f else f.approach)

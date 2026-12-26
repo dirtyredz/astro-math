@@ -5,8 +5,6 @@ import com.dirtyredz.astromath.cockpit.Phase
 import kotlin.math.PI
 import kotlin.math.sin
 
-internal const val STATIC_HOLD = 360L
-
 @JvmInline
 internal value class Jump(val ms: Long) {
     private fun ramp(start: Int, end: Int) =
