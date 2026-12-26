@@ -1,7 +1,5 @@
 package com.dirtyredz.astromath.cockpit
 
-internal const val MUZZLE_X = 206f
-internal const val MUZZLE_Y = 675f
 private const val PASS_MS = 400L
 
 internal data class Bolt(val x: Float, val y: Float, val tailX: Float, val tailY: Float)

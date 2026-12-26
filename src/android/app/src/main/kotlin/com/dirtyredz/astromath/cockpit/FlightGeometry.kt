@@ -3,6 +3,9 @@ package com.dirtyredz.astromath.cockpit
 import com.dirtyredz.astromath.game.RunEngine
 import kotlin.math.abs
 
+internal const val MUZZLE_X = 206f
+internal const val MUZZLE_Y = 675f
+
 data class Asteroid(val x: Float, val y: Float, val scale: Float) {
     val radius get() = 63f * scale
 }
