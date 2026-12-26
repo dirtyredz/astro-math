@@ -26,8 +26,9 @@
 - Customize grade (K–5), hair style and colour, skin tone and emoji eyes.
   The selected cadet appears in the hub and cockpit.
 - Fly with Tempo, the headphone-wearing robot in the hub and cockpit. The locker and pause menu
-  share Sound and Motion switches. Sound controls effects only. Motion OFF holds targets at their near
-  positions and shows static feedback with the same deadline.
+  share Sound and Motion switches. Sound controls effects only. With Motion ON, the background
+  keeps moving through missed shots, incoming asteroids and retries until you pause.
+  Motion OFF holds targets at their near positions and shows static feedback with the same deadline.
 - Tempo hovers and blinks in the hub. Tap for a hop and heart eyes. With Motion OFF
   only the eyes change. See the [motion studies](mockups/README.md#motion-studies--dk-a714e477).
 

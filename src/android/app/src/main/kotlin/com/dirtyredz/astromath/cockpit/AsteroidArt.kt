@@ -3,9 +3,14 @@ package com.dirtyredz.astromath.cockpit
 import kotlin.math.atan2
 import kotlin.math.hypot
 
-fun Art.trails(approach: Float) {
+private const val TRAIL_SPAN = 221f
+
+// Preserve the original 134 units per 25 seconds across wave and shot boundaries.
+internal fun CockpitEngine.trailOffset() = (elapsed * 134.0 / 25_000 % TRAIL_SPAN).toFloat()
+
+fun Art.trails(offset: Float) {
     repeat(46) { i ->
-        val distance = 55 + (i * 73 + approach * 134) % 221
+        val distance = 55 + (i * 73 + offset) % TRAIL_SPAN
         group(206f, 280f, angle = i * 137.5f) {
             c.drawLine(0f, -distance, 0f, -distance * 1.15f,
                 brush(if (i % 3 == 0) 0xaf52ffeb.toInt() else 0x80b9ceff.toInt(), 1.5f))

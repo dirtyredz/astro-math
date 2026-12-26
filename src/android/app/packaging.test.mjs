@@ -9,8 +9,8 @@ test("release updates advance beyond 0.1.6", () => {
   const version = app("version.properties").toString();
   const code = Number(/^versionCode=(\d+)$/m.exec(version)?.[1]);
   assert.ok(
-    Number.isSafeInteger(code) && code > 7,
-    "versionCode must exceed 7",
+    Number.isSafeInteger(code) && code > 8,
+    "versionCode must exceed 8",
   );
   assert.match(
     gradle,

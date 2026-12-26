@@ -11,7 +11,8 @@
   only on resumed frames. Motion OFF needs frames only while a tap reaction is active.
 - CockpitEngine times each 25-second approach on the resumed clock. A release first ticks
   the clock, so expiry wins a tie. FlightGeometry projects the same numbered asteroids
-  for drawing and touch. A correct shot freezes the field for the beam, fragments and
+  for drawing and touch. With Motion ON, the sky and trails follow resumed flight time
+  across phases. A correct shot freezes the asteroids for the beam, fragments and
   simultaneous bursts. Score and energy update on screen with the bursts. Between waves,
   JUMP previews RunEngine.next for 1,100 ms (360 ms static hold with Motion OFF).
   Only AIM accepts shots. The final burst goes directly to DONE.
