@@ -21,7 +21,8 @@ class GameViewModel(
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
 ) : ViewModel(scope) {
     private val audio = GameAudio()
-    private var foreground = false
+    var foreground by mutableStateOf(false)
+        private set
     var settings by mutableStateOf(store.settings())
         private set
     var screen by mutableStateOf(Screen.LOADING)
@@ -160,7 +161,7 @@ class GameViewModel(
 
     fun update(action: CockpitEngine.() -> Unit = {}) {
         if (!foreground || screen != Screen.FLIGHT) return
-        flight.tick(now())
+        flight.tick(now(), settings.reduced)
         flight.action()
         frame++
         if (phase == flight.phase) return
@@ -173,7 +174,7 @@ class GameViewModel(
                 pending = RunCommit(patrol, flight.run.score)
                 save()
             }
-            Phase.AIM -> Unit
+            Phase.AIM, Phase.JUMP -> Unit
         }
     }
 

@@ -9,22 +9,27 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
     val phase = f.phase
     if (phase == Phase.DONE) return
     val chain = f.chain()
-    val clear = chain == Chain.CLEAR
+    val finalBurst = chain == Chain.CLEAR && phase != Phase.JUMP
     val impact = phase == Phase.RETRY || phase == Phase.REVEAL || phase == Phase.GAME_OVER
 
     sky(if (reduced) 0L else f.elapsed)
-    if (!reduced) trails(f.approach)
+    val jump = f.jump(reduced)
+    if (!reduced) {
+        if (phase == Phase.JUMP) jumpTunnel(jump) else trails(f.approach)
+    }
     canopy()
     box(12f, 25f, 222f, 68f, 21f, GLASS, MINT, 3f, INK)
     label("SCORE", 54f, 58f, 15f, SOFT)
     pixel(f.displayScore, 93f, 39f, 8f)
     box(244f, 25f, 94f, 58f, 14f, INK, MINT, 2f)
     label("SUM PATROL", 291f, 41f, 13f, MINT, 84f)
-    label("${f.run.index + 1} / ${RunEngine.QUESTION_COUNT}", 291f, 65f, 22f)
+    val wave = f.run.index + if (jump.incoming) 2 else 1
+    label("$wave / ${RunEngine.QUESTION_COUNT}", 291f, 65f, 22f)
     box(350f, 25f, 48f, 48f, 15f, INK, SOFT, 2f)
     path("M368 41v16M380 41v16", ICE, 5f)
     when (phase) {
         Phase.AIM, Phase.HIT, Phase.CORRECTED -> asteroids(f, view, reduced, chain)
+        Phase.JUMP -> if (!reduced) jumpField(f, view, jump)
         Phase.MISS -> shieldHit(f, view, reduced)
         Phase.RETRY, Phase.REVEAL -> {
             if (f.age < 500) {
@@ -43,12 +48,8 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
         Phase.DONE -> return
     }
     group(355f, 602f, .84f, -9f) { sidekickSlot() }
-    if (clear || impact) {
-        val message = when {
-            impact -> "Shield hit!  −1"
-            phase == Phase.HIT -> "All clear!  +${RunEngine.HIT_POINTS}"
-            else -> "All clear!"
-        }
+    if (finalBurst || impact) {
+        val message = if (impact) "Shield hit!  −1" else f.clearMessage
         box(91f, 593f, 230f, 41f, 15f, INK, if (impact) HOT else MINT, 2f)
         label(message, 206f, 613f, 21f, if (impact) GOLD else ICE, 214f)
         group(54f, 606f, .88f) { helmet(player.cadet) }
@@ -57,5 +58,5 @@ fun Art.flightView(f: CockpitEngine, reduced: Boolean, view: FlightGeometry, pla
         group(67f, 603f, .88f) { helmet(player.cadet) }
         label(player.nickname, 147f, 603f, 21f, MINT, 100f)
     }
-    dashboard(f, impact)
+    dashboard(f, impact, jump)
 }

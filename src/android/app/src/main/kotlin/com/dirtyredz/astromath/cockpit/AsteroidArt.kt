@@ -13,7 +13,7 @@ fun Art.trails(approach: Float) {
     }
 }
 
-private fun Art.numbered(pos: Asteroid, number: Int, angle: Float) = group(pos.x, pos.y) {
+internal fun Art.numbered(pos: Asteroid, number: Int, angle: Float) = group(pos.x, pos.y) {
     glow(0f, 0f, pos.radius * 1.55f, MINT)
     dot(0f, 0f, pos.radius, INK)
     dot(0f, 0f, pos.radius, MINT, 2.5f)
@@ -56,7 +56,7 @@ private fun Art.fragments(from: Asteroid, to: Asteroid, travel: Float) {
     }
 }
 
-private fun Art.explosion(pos: Asteroid, size: Float, angle: Float) =
+internal fun Art.explosion(pos: Asteroid, size: Float, angle: Float) =
     group(pos.x, pos.y, size, angle) {
         glow(0f, 0f, 103f, MINT)
         group(0f, 0f, .86f) { burst() }

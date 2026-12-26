@@ -2,6 +2,7 @@ package com.dirtyredz.astromath.storage
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import com.dirtyredz.astromath.cockpit.Phase
 import com.dirtyredz.astromath.players.*
 import com.dirtyredz.astromath.session.*
 import kotlinx.coroutines.CoroutineScope
@@ -150,8 +151,12 @@ class GameDatabaseTest {
                     vm.update { proceed() }
                 }
                 vm.update { down(2, question.choices.indexOf(question.answer)); up(2) }
-                clock += 900
+                clock += vm.phase.duration
                 vm.update()
+                if (vm.phase == Phase.JUMP) {
+                    clock += Phase.JUMP.duration
+                    vm.update()
+                }
             }
             assertEquals(Screen.RESULTS, vm.screen)
             assertEquals(other, vm.result.receipt.launch.player)

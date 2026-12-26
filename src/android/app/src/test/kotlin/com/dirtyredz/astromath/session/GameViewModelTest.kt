@@ -53,6 +53,30 @@ class GameViewModelTest {
         hub()
     }
 
+    @Test fun motionOffHoldsOnlyFor360ResumedMilliseconds() {
+        val vm = session()
+        vm.configure(vm.settings.withMotion(false))
+        vm.visibility(true)
+        vm.start()
+        val q = vm.flight.run.current
+        vm.update { down(1, q.choices.indexOf(q.answer)); up(1) }
+        time = 434
+        vm.update()
+        assertEquals(Phase.JUMP, vm.phase)
+        vm.visibility(false)
+        time += 5000
+        vm.visibility(true)
+        time += 359
+        vm.update()
+        assertEquals(Phase.JUMP, vm.phase)
+        assertSame(q, vm.flight.run.current)
+        time++
+        vm.update()
+        assertEquals(Phase.AIM, vm.phase)
+        assertEquals(0L, vm.flight.age)
+        assertEquals(1, vm.flight.run.index)
+    }
+
     @Test fun losingLastShieldOnFinalQuestionRestartsWithoutSaving() {
         val vm = session()
         vm.visibility(true)
@@ -62,8 +86,12 @@ class GameViewModelTest {
             val question = vm.flight.run.current
             val choice = question.choices.indexOfFirst { (it == question.answer) == correct }
             vm.update { down(1, choice); up(1) }
-            time += if (correct) 900L else 1000L
+            time += vm.phase.duration
             vm.update()
+            if (correct) {
+                time += Phase.JUMP.duration
+                vm.update()
+            }
         }
         shoot(false)
         vm.update { proceed() }
@@ -236,8 +264,12 @@ class GameViewModelTest {
                 down(1, choice)
                 up(1)
             }
-            time += 650
+            time += Phase.HIT.duration
             vm.update()
+            if (vm.phase == Phase.JUMP) {
+                time += Phase.JUMP.duration
+                vm.update()
+            }
         }
     }
 }

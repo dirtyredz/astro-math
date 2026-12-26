@@ -1,6 +1,6 @@
 package com.dirtyredz.astromath.cockpit
 
-fun Art.dashboard(f: CockpitEngine, impact: Boolean) = group(0f, 665f) {
+internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = group(0f, 665f) {
     val help = f.phase == Phase.RETRY || f.phase == Phase.REVEAL
     path("M-6 -31L100 0L124 -17H288L312 0L418 -31V260H-6Z", GLASS)
     mirror {
@@ -11,10 +11,13 @@ fun Art.dashboard(f: CockpitEngine, impact: Boolean) = group(0f, 665f) {
     }
     val edge = if (impact) HOT else MINT
     val question = f.run.current
-    val result = if (f.phase == Phase.AIM) "?" else question.answer.toString()
     box(122f, 0f, 168f, 75f, 14f, GLASS, edge, 3f, INK)
     label("SUM PATROL", 206f, 16f, 13f, edge)
-    label("${question.prompt} = $result", 206f, 47f, 31f, ICE, 152f)
+    if (f.phase == Phase.JUMP) jumpPrompt(f, jump)
+    else {
+        val result = if (f.phase == Phase.AIM) "?" else question.answer.toString()
+        label("${question.prompt} = $result", 206f, 47f, 31f, ICE, 152f)
+    }
     label("SHIELDS", 61f, 26f, 14f, if (f.shield <= 1) HOT else MINT)
     box(14f, 38f, 94f, 32f, 8f, INK, STEEL, 2f)
     repeat(f.shield) { i ->
@@ -41,6 +44,7 @@ fun Art.dashboard(f: CockpitEngine, impact: Boolean) = group(0f, 665f) {
         Phase.REVEAL -> "Continue ▶"
         Phase.MISS -> "Incoming!"
         Phase.AIM -> "Tap a number to fire"
+        Phase.JUMP -> f.clearMessage
         else -> "Sum Patrol"
     }
     label(title, 206f, 214f, 19f, INK)
