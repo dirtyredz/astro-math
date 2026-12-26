@@ -23,10 +23,10 @@ src/android/      Gradle setup, catalog and wrapper
         hub/, players/, results/      ship and Tempo motion, pilot picker/editor, locker and debrief
         math/, game/                 curriculum and run rules
         cockpit/, learning/          flight simulation, art, input and teaching
-      cockpit/jump/                wave transition timing and art
+        cockpit/jump/                wave transition timing and art
         session/, storage/, audio/   PlayerSession, RunCommit, SQLite saves and sound
     src/test/     JVM tests mirroring main Kotlin packages, including native SQLite under Robolectric
-scripts/owner/    owner-run PowerShell steps and signing provisioning
+scripts/owner/    owner-run PowerShell steps
 scripts/ci-runner/ Windows runner setup and capacity hook
 .github/workflows/ tag-triggered unsigned Android build
 tests/releases/   draft asset recovery tests

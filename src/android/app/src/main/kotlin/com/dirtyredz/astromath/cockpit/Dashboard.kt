@@ -2,8 +2,6 @@ package com.dirtyredz.astromath.cockpit
 
 import androidx.core.graphics.ColorUtils
 import com.dirtyredz.astromath.cockpit.jump.Jump
-import com.dirtyredz.astromath.cockpit.jump.jumpPrompt
-import com.dirtyredz.astromath.math.Problem
 
 internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = group(0f, 665f) {
     val help = f.phase == Phase.RETRY || f.phase == Phase.REVEAL
@@ -15,11 +13,9 @@ internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = grou
         repeat(3) { box(7f + 18 * it, 98f - 3 * it, 12f, 10f, 3f, if (it == 1) GOLD else MINT, INK, 2f) }
     }
     val edge = if (impact) HOT else MINT
-    val question = f.run.current
     box(122f, 0f, 168f, 75f, 14f, GLASS, edge, 3f, INK)
     label("SUM PATROL", 206f, 16f, 13f, edge)
-    if (f.phase == Phase.JUMP) jumpPrompt(f, jump)
-    else equation(question, solved = f.phase != Phase.AIM)
+    equation(f, jump)
     label("SHIELDS", 61f, 26f, 14f, if (f.shield <= 1) HOT else MINT)
     box(14f, 38f, 94f, 32f, 8f, INK, STEEL, 2f)
     repeat(f.shield) { i ->
@@ -52,8 +48,12 @@ internal fun Art.dashboard(f: CockpitEngine, impact: Boolean, jump: Jump) = grou
     label(title, 206f, 214f, 19f, INK)
 }
 
-internal fun Art.equation(question: Problem, solved: Boolean, slide: Float = 0f, opacity: Float = 1f) {
-    val result = if (solved) question.answer.toString() else "?"
+private fun Art.equation(f: CockpitEngine, jump: Jump) {
+    // Outside the jump, progress is zero: the current question, unmoved and opaque.
+    val question = if (jump.incoming) checkNotNull(f.run.next) else f.run.current
+    val result = if (jump.incoming || f.phase == Phase.AIM) "?" else question.answer.toString()
+    val slide = if (jump.incoming) 9 * (1 - jump.enter) else -8 * jump.exit
+    val opacity = if (jump.incoming) 1 - (1 - jump.enter) * (1 - jump.enter) else 1 - jump.exit
     label("${question.prompt} = $result", 206f, 47 + slide, 31f,
         ColorUtils.setAlphaComponent(ICE, (255 * opacity).toInt()), 152f)
 }
