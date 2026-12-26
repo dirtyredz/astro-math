@@ -1,0 +1,48 @@
+# Lead handoff: Math Hyperdrive after v0.1.6 (2026-12-25)
+
+## Read first
+- This file, then `astro-math-ranks.md` ("Chosen scope" wins) and `docs/items/dk-752c267f.md`.
+- Report to Skippy only. The repo is public: repo-local git email is the GitHub no-reply.
+- Signing recipe and ANU runner notes: `astro-math-handoff-lead-v014.md`.
+
+## Shipped
+- **v0.1.6 (missed shot) is published and verified from the download:** `SHA256SUMS` OK, APK v3 by the
+  release key `656fc72a…`, lineage debug key then release key, `com.dirtyredz.astromath.debug`, code 7,
+  minSdk 28. https://github.com/dirtyredz/astro-math/releases/tag/v0.1.6 (run 51896128656, commit `e7ed7c6`).
+- Validator PASS (`~/projects/.worktrees/astro-math/validation-b3f91cb/report.md`), sign-off PASS.
+- Skippy holds the owner install entry `astro-math-install-0-1-6` (open). dk-ac61970e closes after the
+  owner's device check: a wrong answer shows the shot missing, then the hit, one shield lost.
+- v0.1.5 was accepted ("Installed, looks good"); dk-a714e477 is done.
+
+## Waiting on the owner: Needs You `astro-math-cockpit-ranks-mockups`
+- No UI is built before approval.
+- Review page: https://dirtyredz.com/review/astro-math/20261226T040809300Z-review-cockpit-ranks/
+- Flight animation on the LAN: http://192.168.1.33:8766/flight.html (hidden node process running
+  `.tmp/mockup-server-cockpit.cjs`, exits 48h after 2026-12-25 10 PM CT).
+- Source: branch `work/dk-f987fad0/smock`, commit `75956c1`, worktree
+  `~/projects/.worktrees/astro-math/rmock`. Merge when approved.
+- Ranks questions sent with it (recommendations): release K–5 first, then 6–12 (yes); test upper grades
+  with a seeded emulator database plus a 312-patrol test (yes); leave fraction answers out, dk-407e0957
+  (yes); 36 questions per promotion (yes).
+- Assumption to confirm on the mockups: "energy requirement" is the ENERGY meter, "hands" are the two
+  handle grips.
+
+## Build order (Large work: each slice gets its plan first)
+1. Cockpit redesign, v0.1.7, dk-752c267f. It needs its own plan; the console's question area must hold a
+   two-line prompt and the asteroid fly-in must finish before the answer timer starts. It reworks
+   `cockpit/`, including the v0.1.6 missed shot.
+2. Settings page and in-app update buttons, dk-6381d76f (copy Star Sling / Family HQ).
+3. Ranks, dk-f987fad0, per `astro-math-ranks.md`.
+
+## Carried forward
+- `f45e4a6` raises the `packaging.test.mjs` version floor to 6; unpushed, rides the next release review.
+  Raise it to 7 with the next version bump.
+
+## Branches, worktrees, unpushed
+- `main`: ahead of `origin/main` by `f45e4a6` (floor fix) and this handoff.
+- `work/dk-f987fad0/smock` (`75956c1`, landed nowhere yet, waiting on the owner; worktree `rmock`).
+- No other branches. `validation-9ddceb7/`, `validation-b71750a/` and `validation-b3f91cb/` under
+  `.worktrees/astro-math/` are validator evidence, not worktrees. ANU scratch: `G:\astro-math-validate\`.
+
+## Jobs
+- No ANU jobs or agents running.
