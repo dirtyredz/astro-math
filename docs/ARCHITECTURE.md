@@ -15,7 +15,9 @@
   simultaneous bursts. Score and energy update on screen with the bursts. Between waves,
   JUMP previews RunEngine.next for 1,100 ms (360 ms static hold with Motion OFF).
   Only AIM accepts shots. The final burst goes directly to DONE.
-  A wrong shot takes one second to arrive. Expiry hits immediately. Both cost one shield
+  During MISS the bolt passes the intact target for 400 ms, then the asteroid closes on
+  the shield over 600 ms. Motion OFF holds the missed shot still for 360 ms before impact.
+  Expiry hits immediately without a shot. Both cost one shield at impact
   and lead to retry or reveal while shields remain. Each tick changes timed phase at most
   once and starts the next phase at age zero.
   The third impact enters GAME_OVER for 1.5 seconds, then resets RunEngine on the same
