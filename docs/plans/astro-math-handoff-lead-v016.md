@@ -27,6 +27,9 @@
   `docs/mockups/flight.html`; its temporary LAN server is stopped.
 
 ## Build order (Large work: each slice gets its plan first)
+
+**Superseded 2026-12-26:** v0.1.7 is the missed-shot fix (`astro-math-miss-visible.md`); the cockpit is v0.1.8
+(`astro-math-cockpit.md`, Chosen scope).
 1. Cockpit redesign, v0.1.7, dk-752c267f. It needs its own plan; the console's question area must hold a
    two-line prompt and the asteroid fly-in must finish before the answer timer starts. It reworks
    `cockpit/`, including the v0.1.6 missed shot.
